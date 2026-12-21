@@ -4,7 +4,7 @@
 
 | platform | theme |
 | -------- | ----- |
-| web      | media-intel-2027 |
+| web      | mailpulse |
 | mobile   | -     |
 
 > To switch: update table above. Active path → `./[platform]/[theme]/`
@@ -50,6 +50,7 @@ Load on use: `DESIGN.md`, `variable.css`, `tailwind.css` — skip `design-token.
 | web | bssn | `./web/bssn/` | inactive |
 | web | malut-dashboard | `./web/malut-dashboard/` | inactive |
 | web | bssn-ds | `./web/bssn-ds/` | inactive |
-| web | media-intel-2027 | `./web/media-intel-2027/` | ✓ active |
+| web | media-intel-2027 | `./web/media-intel-2027/` | inactive |
 | web | Event Console | `./web/Event Console/` | inactive |
 | web | raha | `./web/raha/` | inactive |
+| web | mailpulse | `./web/mailpulse/` | ✓ active |

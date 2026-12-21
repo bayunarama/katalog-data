@@ -1,0 +1,1091 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   Design System — CSS Custom Properties
+   Platform: Web | Mode: auto (light/dark)
+   ============================================================ */
+
+:root {
+
+
+  /* ── Base Palette ──────────────────────────────────── */
+
+
+  /* ── Neutral ───────────────────────────────────────── */
+  --base-neutral-900:  #18181B;
+  --base-neutral-800:  #202023;
+  --base-neutral-700:  #2A2A2C;
+  --base-neutral-600:  #454547;
+  --base-neutral-500:  #777779;
+  --base-neutral-400:  #A4A4A6;
+  --base-neutral-300:  #B8B8B9;
+  --base-neutral-200:  #EDEDED;
+  --base-neutral-100:  #F8F8F8;
+  --base-neutral-50:  #FFFFFF;
+
+
+  /* ── Primary ───────────────────────────────────────── */
+  --base-primary-50:  #F2F1F9;
+  --base-primary-100:  #E3DFF2;
+  --base-primary-200:  #CDC4F1;
+  --base-primary-300:  #B2A1F2;
+  --base-primary-400:  #9278F5;
+  --base-primary-500:  #6F4AF9;
+  --base-primary-600:  #3702E5;
+  --base-primary-700:  #2D00B3;
+  --base-primary-800:  #250087;
+  --base-primary-900:  #1B005D;
+
+
+  /* ── Secondary ─────────────────────────────────────── */
+  --base-secondary-50:  #F1F9F4;
+  --base-secondary-100:  #D6EDDE;
+  --base-secondary-200:  #B4E3C5;
+  --base-secondary-300:  #86DDA6;
+  --base-secondary-400:  #4ED981;
+  --base-secondary-500:  #22C55E;
+  --base-secondary-600:  #169548;
+  --base-secondary-700:  #10793B;
+  --base-secondary-800:  #0C6131;
+  --base-secondary-900:  #094926;
+
+
+  /* ── Tertiary ──────────────────────────────────────── */
+  --base-tertiary-50:  #F9F5F1;
+  --base-tertiary-100:  #F0E6DA;
+  --base-tertiary-200:  #EED5B8;
+  --base-tertiary-300:  #EFC18D;
+  --base-tertiary-400:  #F4AB59;
+  --base-tertiary-500:  #F9931F;
+  --base-tertiary-600:  #CB7000;
+  --base-tertiary-700:  #A05C00;
+  --base-tertiary-800:  #7A4900;
+  --base-tertiary-900:  #573600;
+
+
+  /* ── Quaternary ────────────────────────────────────── */
+  --base-quaternary-50:  #F1F4F9;
+  --base-quaternary-100:  #DFE7F2;
+  --base-quaternary-200:  #C4D6F1;
+  --base-quaternary-300:  #A1C2F2;
+  --base-quaternary-400:  #78ABF6;
+  --base-quaternary-500:  #4A92FA;
+  --base-quaternary-600:  #015AE7;
+  --base-quaternary-700:  #0042B3;
+  --base-quaternary-800:  #002F87;
+  --base-quaternary-900:  #001E5D;
+
+
+  /* ── Quinary ───────────────────────────────────────── */
+  --base-quinary-50:  #F2F1F9;
+  --base-quinary-100:  #E7E4F3;
+  --base-quinary-200:  #D6D1F3;
+  --base-quinary-300:  #C1B8F3;
+  --base-quinary-400:  #A99BF5;
+  --base-quinary-500:  #8E7BF7;
+  --base-quinary-600:  #3810F6;
+  --base-quinary-700:  #2A04C4;
+  --base-quinary-800:  #210292;
+  --base-quinary-900:  #180062;
+
+
+  /* ── Success ───────────────────────────────────────── */
+  --base-success-50:  #F2F8F6;
+  --base-success-100:  #CDECE3;
+  --base-success-200:  #99E9D3;
+  --base-success-300:  #56ECC1;
+  --base-success-400:  #0AEEAD;
+  --base-success-500:  #00A878;
+  --base-success-600:  #008360;
+  --base-success-700:  #006D53;
+  --base-success-800:  #005B47;
+  --base-success-900:  #004A3B;
+
+
+  /* ── Warning ───────────────────────────────────────── */
+  --base-warning-50:  #F8F6F2;
+  --base-warning-100:  #EFE6D8;
+  --base-warning-200:  #ECD7B3;
+  --base-warning-300:  #ECC584;
+  --base-warning-400:  #F0B24A;
+  --base-warning-500:  #F59E0B;
+  --base-warning-600:  #B97903;
+  --base-warning-700:  #946400;
+  --base-warning-800:  #745000;
+  --base-warning-900:  #553C00;
+
+
+  /* ── Error ─────────────────────────────────────────── */
+  --base-error-50:  #F7F2F2;
+  --base-error-100:  #F0DEDE;
+  --base-error-200:  #EDC2C2;
+  --base-error-300:  #EC9E9E;
+  --base-error-400:  #ED7373;
+  --base-error-500:  #EF4444;
+  --base-error-600:  #D0110D;
+  --base-error-700:  #A40E08;
+  --base-error-800:  #7D0C05;
+  --base-error-900:  #580A03;
+
+
+  /* ── Info ──────────────────────────────────────────── */
+  --base-info-50:  #F2F4F8;
+  --base-info-100:  #DFE7F2;
+  --base-info-200:  #C4D6F1;
+  --base-info-300:  #A1C2F2;
+  --base-info-400:  #78ABF6;
+  --base-info-500:  #4A92FA;
+  --base-info-600:  #015AE7;
+  --base-info-700:  #0042B3;
+  --base-info-800:  #002F87;
+  --base-info-900:  #001E5D;
+
+
+  /* ── Contrast FG Statics ───────────────────────────── */
+  --white-fg:  #FFFFFF;
+  --black-fg:  #000000;
+
+
+  /* ── Neutral Contrast FG ───────────────────────────── */
+  --base-neutral-50-fg:  var(--black-fg);
+  --base-neutral-100-fg:  var(--black-fg);
+  --base-neutral-200-fg:  var(--black-fg);
+  --base-neutral-300-fg:  var(--black-fg);
+  --base-neutral-400-fg:  var(--black-fg);
+  --base-neutral-500-fg:  var(--white-fg);
+  --base-neutral-600-fg:  var(--white-fg);
+  --base-neutral-700-fg:  var(--white-fg);
+  --base-neutral-800-fg:  var(--white-fg);
+  --base-neutral-900-fg:  var(--white-fg);
+
+
+  /* ── Primary Contrast FG ───────────────────────────── */
+  --base-primary-50-fg:  var(--black-fg);
+  --base-primary-100-fg:  var(--black-fg);
+  --base-primary-200-fg:  var(--black-fg);
+  --base-primary-300-fg:  var(--black-fg);
+  --base-primary-400-fg:  var(--black-fg);
+  --base-primary-500-fg:  var(--white-fg);
+  --base-primary-600-fg:  var(--white-fg);
+  --base-primary-700-fg:  var(--white-fg);
+  --base-primary-800-fg:  var(--white-fg);
+  --base-primary-900-fg:  var(--white-fg);
+
+
+  /* ── Secondary Contrast FG ─────────────────────────── */
+  --base-secondary-50-fg:  var(--black-fg);
+  --base-secondary-100-fg:  var(--black-fg);
+  --base-secondary-200-fg:  var(--black-fg);
+  --base-secondary-300-fg:  var(--black-fg);
+  --base-secondary-400-fg:  var(--black-fg);
+  --base-secondary-500-fg:  var(--black-fg);
+  --base-secondary-600-fg:  var(--black-fg);
+  --base-secondary-700-fg:  var(--white-fg);
+  --base-secondary-800-fg:  var(--white-fg);
+  --base-secondary-900-fg:  var(--white-fg);
+
+
+  /* ── Tertiary Contrast FG ──────────────────────────── */
+  --base-tertiary-50-fg:  var(--black-fg);
+  --base-tertiary-100-fg:  var(--black-fg);
+  --base-tertiary-200-fg:  var(--black-fg);
+  --base-tertiary-300-fg:  var(--black-fg);
+  --base-tertiary-400-fg:  var(--black-fg);
+  --base-tertiary-500-fg:  var(--black-fg);
+  --base-tertiary-600-fg:  var(--black-fg);
+  --base-tertiary-700-fg:  var(--white-fg);
+  --base-tertiary-800-fg:  var(--white-fg);
+  --base-tertiary-900-fg:  var(--white-fg);
+
+
+  /* ── Quaternary Contrast FG ────────────────────────── */
+  --base-quaternary-50-fg:  var(--black-fg);
+  --base-quaternary-100-fg:  var(--black-fg);
+  --base-quaternary-200-fg:  var(--black-fg);
+  --base-quaternary-300-fg:  var(--black-fg);
+  --base-quaternary-400-fg:  var(--black-fg);
+  --base-quaternary-500-fg:  var(--black-fg);
+  --base-quaternary-600-fg:  var(--white-fg);
+  --base-quaternary-700-fg:  var(--white-fg);
+  --base-quaternary-800-fg:  var(--white-fg);
+  --base-quaternary-900-fg:  var(--white-fg);
+
+
+  /* ── Quinary Contrast FG ───────────────────────────── */
+  --base-quinary-50-fg:  var(--black-fg);
+  --base-quinary-100-fg:  var(--black-fg);
+  --base-quinary-200-fg:  var(--black-fg);
+  --base-quinary-300-fg:  var(--black-fg);
+  --base-quinary-400-fg:  var(--black-fg);
+  --base-quinary-500-fg:  var(--black-fg);
+  --base-quinary-600-fg:  var(--white-fg);
+  --base-quinary-700-fg:  var(--white-fg);
+  --base-quinary-800-fg:  var(--white-fg);
+  --base-quinary-900-fg:  var(--white-fg);
+
+
+  /* ── Success Contrast FG ───────────────────────────── */
+  --base-success-50-fg:  var(--black-fg);
+  --base-success-100-fg:  var(--black-fg);
+  --base-success-200-fg:  var(--black-fg);
+  --base-success-300-fg:  var(--black-fg);
+  --base-success-400-fg:  var(--black-fg);
+  --base-success-500-fg:  var(--black-fg);
+  --base-success-600-fg:  var(--white-fg);
+  --base-success-700-fg:  var(--white-fg);
+  --base-success-800-fg:  var(--white-fg);
+  --base-success-900-fg:  var(--white-fg);
+
+
+  /* ── Warning Contrast FG ───────────────────────────── */
+  --base-warning-50-fg:  var(--black-fg);
+  --base-warning-100-fg:  var(--black-fg);
+  --base-warning-200-fg:  var(--black-fg);
+  --base-warning-300-fg:  var(--black-fg);
+  --base-warning-400-fg:  var(--black-fg);
+  --base-warning-500-fg:  var(--black-fg);
+  --base-warning-600-fg:  var(--black-fg);
+  --base-warning-700-fg:  var(--white-fg);
+  --base-warning-800-fg:  var(--white-fg);
+  --base-warning-900-fg:  var(--white-fg);
+
+
+  /* ── Error Contrast FG ─────────────────────────────── */
+  --base-error-50-fg:  var(--black-fg);
+  --base-error-100-fg:  var(--black-fg);
+  --base-error-200-fg:  var(--black-fg);
+  --base-error-300-fg:  var(--black-fg);
+  --base-error-400-fg:  var(--black-fg);
+  --base-error-500-fg:  var(--black-fg);
+  --base-error-600-fg:  var(--white-fg);
+  --base-error-700-fg:  var(--white-fg);
+  --base-error-800-fg:  var(--white-fg);
+  --base-error-900-fg:  var(--white-fg);
+
+
+  /* ── Info Contrast FG ──────────────────────────────── */
+  --base-info-50-fg:  var(--black-fg);
+  --base-info-100-fg:  var(--black-fg);
+  --base-info-200-fg:  var(--black-fg);
+  --base-info-300-fg:  var(--black-fg);
+  --base-info-400-fg:  var(--black-fg);
+  --base-info-500-fg:  var(--black-fg);
+  --base-info-600-fg:  var(--white-fg);
+  --base-info-700-fg:  var(--white-fg);
+  --base-info-800-fg:  var(--white-fg);
+  --base-info-900-fg:  var(--white-fg);
+
+
+  /* ── Surfaces & Borders ────────────────────────────── */
+  --bg-primary:  var(--base-neutral-50);
+  --bg-secondary:  var(--base-neutral-100);
+  --border-primary:  var(--base-neutral-200);
+  --border-secondary:  var(--base-neutral-300);
+
+
+  /* ── Text ──────────────────────────────────────────── */
+  --text-color-primary:  var(--base-neutral-900);
+  --text-color-secondary:  var(--base-neutral-700);
+  --text-color-placeholder:  var(--base-neutral-500);
+  --text-color-disabled:  var(--base-neutral-400);
+  --text-color-on-accent:  var(--base-neutral-50);
+
+
+  /* ── Brand Semantic Grades — Primary ───────────────── */
+  --primary-light: var(--base-primary-50);
+  --primary-light-fg: var(--base-primary-50-fg);
+  --primary-soft: var(--base-primary-200);
+  --primary-soft-fg: var(--base-primary-200-fg);
+  --primary-base: var(--base-primary-500);
+  --primary-base-fg: var(--base-primary-500-fg);
+  --primary-bold: var(--base-primary-700);
+  --primary-bold-fg: var(--base-primary-700-fg);
+  --primary-deep: var(--base-primary-900);
+  --primary-deep-fg: var(--base-primary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Secondary ─────────────── */
+  --secondary-light: var(--base-secondary-50);
+  --secondary-light-fg: var(--base-secondary-50-fg);
+  --secondary-soft: var(--base-secondary-200);
+  --secondary-soft-fg: var(--base-secondary-200-fg);
+  --secondary-base: var(--base-secondary-400);
+  --secondary-base-fg: var(--base-secondary-400-fg);
+  --secondary-bold: var(--base-secondary-600);
+  --secondary-bold-fg: var(--base-secondary-600-fg);
+  --secondary-deep: var(--base-secondary-900);
+  --secondary-deep-fg: var(--base-secondary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Tertiary ──────────────── */
+  --tertiary-light: var(--base-tertiary-50);
+  --tertiary-light-fg: var(--base-tertiary-50-fg);
+  --tertiary-soft: var(--base-tertiary-200);
+  --tertiary-soft-fg: var(--base-tertiary-200-fg);
+  --tertiary-base: var(--base-tertiary-500);
+  --tertiary-base-fg: var(--base-tertiary-500-fg);
+  --tertiary-bold: var(--base-tertiary-700);
+  --tertiary-bold-fg: var(--base-tertiary-700-fg);
+  --tertiary-deep: var(--base-tertiary-900);
+  --tertiary-deep-fg: var(--base-tertiary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Quaternary ────────────── */
+  --quaternary-light: var(--base-quaternary-50);
+  --quaternary-light-fg: var(--base-quaternary-50-fg);
+  --quaternary-soft: var(--base-quaternary-200);
+  --quaternary-soft-fg: var(--base-quaternary-200-fg);
+  --quaternary-base: var(--base-quaternary-500);
+  --quaternary-base-fg: var(--base-quaternary-500-fg);
+  --quaternary-bold: var(--base-quaternary-700);
+  --quaternary-bold-fg: var(--base-quaternary-700-fg);
+  --quaternary-deep: var(--base-quaternary-900);
+  --quaternary-deep-fg: var(--base-quaternary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Quinary ───────────────── */
+  --quinary-light: var(--base-quinary-50);
+  --quinary-light-fg: var(--base-quinary-50-fg);
+  --quinary-soft: var(--base-quinary-200);
+  --quinary-soft-fg: var(--base-quinary-200-fg);
+  --quinary-base: var(--base-quinary-400);
+  --quinary-base-fg: var(--base-quinary-400-fg);
+  --quinary-bold: var(--base-quinary-700);
+  --quinary-bold-fg: var(--base-quinary-700-fg);
+  --quinary-deep: var(--base-quinary-900);
+  --quinary-deep-fg: var(--base-quinary-900-fg);
+
+
+  /* ── Neutral Grades ────────────────────────────────── */
+  --neutral-light: var(--base-neutral-100);
+  --neutral-light-fg: var(--base-neutral-100-fg);
+  --neutral-soft: var(--base-neutral-300);
+  --neutral-soft-fg: var(--base-neutral-300-fg);
+  --neutral-base: var(--base-neutral-500);
+  --neutral-base-fg: var(--base-neutral-500-fg);
+  --neutral-bold: var(--base-neutral-700);
+  --neutral-bold-fg: var(--base-neutral-700-fg);
+  --neutral-deep: var(--base-neutral-900);
+  --neutral-deep-fg: var(--base-neutral-900-fg);
+
+
+  /* ── State — Success ───────────────────────────────── */
+  --success-light: var(--base-success-50);
+  --success-light-fg: var(--base-success-50-fg);
+  --success-soft: var(--base-success-200);
+  --success-soft-fg: var(--base-success-200-fg);
+  --success-base: var(--base-success-500);
+  --success-base-fg: var(--base-success-500-fg);
+  --success-bold: var(--base-success-700);
+  --success-bold-fg: var(--base-success-700-fg);
+  --success-deep: var(--base-success-900);
+  --success-deep-fg: var(--base-success-900-fg);
+
+
+  /* ── State — Warning ───────────────────────────────── */
+  --warning-light: var(--base-warning-50);
+  --warning-light-fg: var(--base-warning-50-fg);
+  --warning-soft: var(--base-warning-200);
+  --warning-soft-fg: var(--base-warning-200-fg);
+  --warning-base: var(--base-warning-400);
+  --warning-base-fg: var(--base-warning-400-fg);
+  --warning-bold: var(--base-warning-600);
+  --warning-bold-fg: var(--base-warning-600-fg);
+  --warning-deep: var(--base-warning-900);
+  --warning-deep-fg: var(--base-warning-900-fg);
+
+
+  /* ── State — Error ─────────────────────────────────── */
+  --error-light: var(--base-error-50);
+  --error-light-fg: var(--base-error-50-fg);
+  --error-soft: var(--base-error-200);
+  --error-soft-fg: var(--base-error-200-fg);
+  --error-base: var(--base-error-500);
+  --error-base-fg: var(--base-error-500-fg);
+  --error-bold: var(--base-error-700);
+  --error-bold-fg: var(--base-error-700-fg);
+  --error-deep: var(--base-error-900);
+  --error-deep-fg: var(--base-error-900-fg);
+
+
+  /* ── State — Info ──────────────────────────────────── */
+  --info-light: var(--base-info-50);
+  --info-light-fg: var(--base-info-50-fg);
+  --info-soft: var(--base-info-200);
+  --info-soft-fg: var(--base-info-200-fg);
+  --info-base: var(--base-info-400);
+  --info-base-fg: var(--base-info-400-fg);
+  --info-bold: var(--base-info-700);
+  --info-bold-fg: var(--base-info-700-fg);
+  --info-deep: var(--base-info-900);
+  --info-deep-fg: var(--base-info-900-fg);
+
+
+  /* ── shadcn/ui Semantic Aliases ────────────────────── */
+  --background: var(--neutral-light);
+  --foreground: var(--neutral-deep);
+  --card: var(--base-neutral-50);
+  --card-foreground: var(--neutral-deep);
+  --popover: var(--base-neutral-50);
+  --popover-foreground: var(--neutral-deep);
+  --primary: var(--primary-base);
+  --primary-foreground: var(--base-neutral-50);
+  --secondary: var(--secondary-base);
+  --secondary-foreground: var(--neutral-deep);
+  --tertiary: var(--tertiary-base);
+  --tertiary-foreground: var(--base-neutral-50);
+  --quaternary: var(--quaternary-base);
+  --quaternary-foreground: var(--neutral-deep);
+  --quinary: var(--quinary-base);
+  --quinary-foreground: var(--base-neutral-50);
+  --muted: var(--neutral-light);
+  --muted-foreground: var(--neutral-bold);
+  --accent: var(--primary-light);
+  --accent-foreground: var(--primary-bold);
+  --destructive: var(--base-error-400);
+  --destructive-foreground: var(--base-neutral-50);
+  --border: var(--border-primary);
+  --input: var(--border-primary);
+  --ring: var(--primary-base);
+
+
+  /* ── Sidebar ───────────────────────────────────────── */
+  --sidebar: var(--base-neutral-50);
+  --sidebar-foreground: var(--neutral-deep);
+  --sidebar-primary: var(--primary-base);
+  --sidebar-primary-foreground: var(--base-neutral-50);
+  --sidebar-accent: var(--primary-light);
+  --sidebar-accent-foreground: var(--primary-bold);
+  --sidebar-border: var(--border-primary);
+  --sidebar-ring: var(--primary-base);
+
+
+  /* ── Chart Series ──────────────────────────────────── */
+  --chart-1: var(--primary-base);
+  --chart-2: var(--secondary-base);
+  --chart-3: var(--tertiary-base);
+  --chart-4: var(--quaternary-base);
+  --chart-5: var(--quinary-base);
+
+
+  /* ── Spacing ───────────────────────────────────────── */
+  --spacing-1:   0.25rem;
+  --spacing-1-5:   0.375rem;
+  --spacing-2:   0.5rem;
+  --spacing-2-5:   0.625rem;
+  --spacing-3:   0.75rem;
+  --spacing-3-5:   0.875rem;
+  --spacing-4:   1rem;
+  --spacing-5:   1.25rem;
+  --spacing-6:   1.5rem;
+  --spacing-8:   2rem;
+  --spacing-10:   2.5rem;
+
+
+  /* ── Border Radius ─────────────────────────────────── */
+  --radius-none:  0px;
+  --radius-sm:  2px;
+  --radius-md:  4px;
+  --radius-lg:  6px;
+  --radius-xl:  8px;
+  --radius-2xl:  8px;
+  --radius-3xl:  8px;
+  --radius-full:  9999px;
+
+
+  /* ── Shadows ───────────────────────────────────────── */
+  --shadow-color: 10 10 10;
+  --shadow-2xs:  0 1px 1px 0 rgb(var(--shadow-color)/0.04);
+  --shadow-xs:  0 1px 2px 0 rgb(var(--shadow-color)/0.05);
+  --shadow-sm:  0 1px 3px 0 rgb(var(--shadow-color)/0.07), 0 1px 2px -1px rgb(var(--shadow-color)/0.04);
+  --shadow-md:  0 4px 8px -1px rgb(var(--shadow-color)/0.08), 0 2px 4px -2px rgb(var(--shadow-color)/0.05);
+  --shadow-lg:  0 8px 16px 0 rgb(var(--shadow-color)/0.10), 0 4px 6px -2px rgb(var(--shadow-color)/0.05);
+  --shadow-xl:  0 8px 36px 0 rgb(var(--shadow-color)/0.16);
+  --shadow-2xl:  0 24px 48px -12px rgb(var(--shadow-color)/0.20);
+  --inset-shadow-2xs:  inset 0 1px 0 0 rgb(var(--shadow-color)/0.05);
+  --inset-shadow-xs:  inset 0 1px 1px 0 rgb(var(--shadow-color)/0.06);
+  --inset-shadow-sm:  inset 0 2px 4px 0 rgb(var(--shadow-color)/0.06);
+
+
+  /* ── Typography ────────────────────────────────────── */
+  --font-main-sans:  'Geist';
+  --font-main-serif:  'Geist';
+  --font-main-mono:  'Geist Mono';
+
+  --font-sans:  var(--font-main-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-serif:  var(--font-main-serif), ui-serif, Georgia, Cambria, serif;
+  --font-mono:  var(--font-main-mono), 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:  500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:  700;
+
+  --text-display:  3.5rem;
+  --text-h1:  2.5rem;
+  --text-h2:  2rem;
+  --text-h3:  1.5rem;
+  --text-h4:  1.25rem;
+  --text-h5:  1.125rem;
+  --text-h6:  1rem;
+  --text-body-lg:  1rem;
+  --text-body-md:  0.9375rem;
+  --text-body-sm:  0.875rem;
+  --text-label-lg:  0.875rem;
+  --text-label-md:  0.8125rem;
+  --text-label-sm:  0.75rem;
+
+  --leading-none:    1;
+  --leading-tight:    1.15;
+  --leading-snug:    1.3;
+  --leading-normal:    1.5;
+  --leading-relaxed:    1.625;
+  --leading-loose:    2;
+
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.12em;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   Dark Mode Overrides
+   Trigger: <html class="dark">
+────────────────────────────────────────────────────────── */
+.dark {
+
+
+  /* ── Dark Palette Overrides ────────────────────────── */
+
+
+  /* ── Neutral ───────────────────────────────────────── */
+  --base-neutral-900:  #FFFFFF;
+  --base-neutral-800:  #F8F8F8;
+  --base-neutral-700:  #EDEDED;
+  --base-neutral-600:  #B8B8B9;
+  --base-neutral-500:  #A4A4A6;
+  --base-neutral-400:  #777779;
+  --base-neutral-300:  #454547;
+  --base-neutral-200:  #2A2A2C;
+  --base-neutral-100:  #202023;
+  --base-neutral-50:  #18181B;
+
+
+  /* ── Primary ───────────────────────────────────────── */
+  --base-primary-50:  #1B005D;
+  --base-primary-100:  #250087;
+  --base-primary-200:  #2D00B3;
+  --base-primary-300:  #3702E5;
+  --base-primary-400:  #6F4AF9;
+  --base-primary-500:  #9278F5;
+  --base-primary-600:  #B2A1F2;
+  --base-primary-700:  #CDC4F1;
+  --base-primary-800:  #E3DFF2;
+  --base-primary-900:  #F2F1F9;
+
+
+  /* ── Secondary ─────────────────────────────────────── */
+  --base-secondary-50:  #094926;
+  --base-secondary-100:  #0C6131;
+  --base-secondary-200:  #10793B;
+  --base-secondary-300:  #169548;
+  --base-secondary-400:  #22C55E;
+  --base-secondary-500:  #4ED981;
+  --base-secondary-600:  #86DDA6;
+  --base-secondary-700:  #B4E3C5;
+  --base-secondary-800:  #D6EDDE;
+  --base-secondary-900:  #F1F9F4;
+
+
+  /* ── Tertiary ──────────────────────────────────────── */
+  --base-tertiary-50:  #573600;
+  --base-tertiary-100:  #7A4900;
+  --base-tertiary-200:  #A05C00;
+  --base-tertiary-300:  #CB7000;
+  --base-tertiary-400:  #F9931F;
+  --base-tertiary-500:  #F4AB59;
+  --base-tertiary-600:  #EFC18D;
+  --base-tertiary-700:  #EED5B8;
+  --base-tertiary-800:  #F0E6DA;
+  --base-tertiary-900:  #F9F5F1;
+
+
+  /* ── Quaternary ────────────────────────────────────── */
+  --base-quaternary-50:  #001E5D;
+  --base-quaternary-100:  #002F87;
+  --base-quaternary-200:  #0042B3;
+  --base-quaternary-300:  #015AE7;
+  --base-quaternary-400:  #4A92FA;
+  --base-quaternary-500:  #78ABF6;
+  --base-quaternary-600:  #A1C2F2;
+  --base-quaternary-700:  #C4D6F1;
+  --base-quaternary-800:  #DFE7F2;
+  --base-quaternary-900:  #F1F4F9;
+
+
+  /* ── Quinary ───────────────────────────────────────── */
+  --base-quinary-50:  #180062;
+  --base-quinary-100:  #210292;
+  --base-quinary-200:  #2A04C4;
+  --base-quinary-300:  #3810F6;
+  --base-quinary-400:  #8E7BF7;
+  --base-quinary-500:  #A99BF5;
+  --base-quinary-600:  #C1B8F3;
+  --base-quinary-700:  #D6D1F3;
+  --base-quinary-800:  #E7E4F3;
+  --base-quinary-900:  #F2F1F9;
+
+
+  /* ── Success ───────────────────────────────────────── */
+  --base-success-50:  #004A3B;
+  --base-success-100:  #005B47;
+  --base-success-200:  #006D53;
+  --base-success-300:  #008360;
+  --base-success-400:  #00A878;
+  --base-success-500:  #0AEEAD;
+  --base-success-600:  #56ECC1;
+  --base-success-700:  #99E9D3;
+  --base-success-800:  #CDECE3;
+  --base-success-900:  #F2F8F6;
+
+
+  /* ── Warning ───────────────────────────────────────── */
+  --base-warning-50:  #553C00;
+  --base-warning-100:  #745000;
+  --base-warning-200:  #946400;
+  --base-warning-300:  #B97903;
+  --base-warning-400:  #F59E0B;
+  --base-warning-500:  #F0B24A;
+  --base-warning-600:  #ECC584;
+  --base-warning-700:  #ECD7B3;
+  --base-warning-800:  #EFE6D8;
+  --base-warning-900:  #F8F6F2;
+
+
+  /* ── Error ─────────────────────────────────────────── */
+  --base-error-50:  #580A03;
+  --base-error-100:  #7D0C05;
+  --base-error-200:  #A40E08;
+  --base-error-300:  #D0110D;
+  --base-error-400:  #EF4444;
+  --base-error-500:  #ED7373;
+  --base-error-600:  #EC9E9E;
+  --base-error-700:  #EDC2C2;
+  --base-error-800:  #F0DEDE;
+  --base-error-900:  #F7F2F2;
+
+
+  /* ── Info ──────────────────────────────────────────── */
+  --base-info-50:  #001E5D;
+  --base-info-100:  #002F87;
+  --base-info-200:  #0042B3;
+  --base-info-300:  #015AE7;
+  --base-info-400:  #4A92FA;
+  --base-info-500:  #78ABF6;
+  --base-info-600:  #A1C2F2;
+  --base-info-700:  #C4D6F1;
+  --base-info-800:  #DFE7F2;
+  --base-info-900:  #F2F4F8;
+
+
+  /* ── Neutral Contrast FG ───────────────────────────── */
+  --base-neutral-50-fg:  var(--white-fg);
+  --base-neutral-100-fg:  var(--white-fg);
+  --base-neutral-200-fg:  var(--white-fg);
+  --base-neutral-300-fg:  var(--white-fg);
+  --base-neutral-400-fg:  var(--white-fg);
+  --base-neutral-500-fg:  var(--black-fg);
+  --base-neutral-600-fg:  var(--black-fg);
+  --base-neutral-700-fg:  var(--black-fg);
+  --base-neutral-800-fg:  var(--black-fg);
+  --base-neutral-900-fg:  var(--black-fg);
+
+
+  /* ── Primary Contrast FG ───────────────────────────── */
+  --base-primary-50-fg:  var(--white-fg);
+  --base-primary-100-fg:  var(--white-fg);
+  --base-primary-200-fg:  var(--white-fg);
+  --base-primary-300-fg:  var(--white-fg);
+  --base-primary-400-fg:  var(--white-fg);
+  --base-primary-500-fg:  var(--black-fg);
+  --base-primary-600-fg:  var(--black-fg);
+  --base-primary-700-fg:  var(--black-fg);
+  --base-primary-800-fg:  var(--black-fg);
+  --base-primary-900-fg:  var(--black-fg);
+
+
+  /* ── Secondary Contrast FG ─────────────────────────── */
+  --base-secondary-50-fg:  var(--white-fg);
+  --base-secondary-100-fg:  var(--white-fg);
+  --base-secondary-200-fg:  var(--white-fg);
+  --base-secondary-300-fg:  var(--black-fg);
+  --base-secondary-400-fg:  var(--black-fg);
+  --base-secondary-500-fg:  var(--black-fg);
+  --base-secondary-600-fg:  var(--black-fg);
+  --base-secondary-700-fg:  var(--black-fg);
+  --base-secondary-800-fg:  var(--black-fg);
+  --base-secondary-900-fg:  var(--black-fg);
+
+
+  /* ── Tertiary Contrast FG ──────────────────────────── */
+  --base-tertiary-50-fg:  var(--white-fg);
+  --base-tertiary-100-fg:  var(--white-fg);
+  --base-tertiary-200-fg:  var(--white-fg);
+  --base-tertiary-300-fg:  var(--black-fg);
+  --base-tertiary-400-fg:  var(--black-fg);
+  --base-tertiary-500-fg:  var(--black-fg);
+  --base-tertiary-600-fg:  var(--black-fg);
+  --base-tertiary-700-fg:  var(--black-fg);
+  --base-tertiary-800-fg:  var(--black-fg);
+  --base-tertiary-900-fg:  var(--black-fg);
+
+
+  /* ── Quaternary Contrast FG ────────────────────────── */
+  --base-quaternary-50-fg:  var(--white-fg);
+  --base-quaternary-100-fg:  var(--white-fg);
+  --base-quaternary-200-fg:  var(--white-fg);
+  --base-quaternary-300-fg:  var(--white-fg);
+  --base-quaternary-400-fg:  var(--black-fg);
+  --base-quaternary-500-fg:  var(--black-fg);
+  --base-quaternary-600-fg:  var(--black-fg);
+  --base-quaternary-700-fg:  var(--black-fg);
+  --base-quaternary-800-fg:  var(--black-fg);
+  --base-quaternary-900-fg:  var(--black-fg);
+
+
+  /* ── Quinary Contrast FG ───────────────────────────── */
+  --base-quinary-50-fg:  var(--white-fg);
+  --base-quinary-100-fg:  var(--white-fg);
+  --base-quinary-200-fg:  var(--white-fg);
+  --base-quinary-300-fg:  var(--white-fg);
+  --base-quinary-400-fg:  var(--black-fg);
+  --base-quinary-500-fg:  var(--black-fg);
+  --base-quinary-600-fg:  var(--black-fg);
+  --base-quinary-700-fg:  var(--black-fg);
+  --base-quinary-800-fg:  var(--black-fg);
+  --base-quinary-900-fg:  var(--black-fg);
+
+
+  /* ── Success Contrast FG ───────────────────────────── */
+  --base-success-50-fg:  var(--white-fg);
+  --base-success-100-fg:  var(--white-fg);
+  --base-success-200-fg:  var(--white-fg);
+  --base-success-300-fg:  var(--white-fg);
+  --base-success-400-fg:  var(--black-fg);
+  --base-success-500-fg:  var(--black-fg);
+  --base-success-600-fg:  var(--black-fg);
+  --base-success-700-fg:  var(--black-fg);
+  --base-success-800-fg:  var(--black-fg);
+  --base-success-900-fg:  var(--black-fg);
+
+
+  /* ── Warning Contrast FG ───────────────────────────── */
+  --base-warning-50-fg:  var(--white-fg);
+  --base-warning-100-fg:  var(--white-fg);
+  --base-warning-200-fg:  var(--white-fg);
+  --base-warning-300-fg:  var(--black-fg);
+  --base-warning-400-fg:  var(--black-fg);
+  --base-warning-500-fg:  var(--black-fg);
+  --base-warning-600-fg:  var(--black-fg);
+  --base-warning-700-fg:  var(--black-fg);
+  --base-warning-800-fg:  var(--black-fg);
+  --base-warning-900-fg:  var(--black-fg);
+
+
+  /* ── Error Contrast FG ─────────────────────────────── */
+  --base-error-50-fg:  var(--white-fg);
+  --base-error-100-fg:  var(--white-fg);
+  --base-error-200-fg:  var(--white-fg);
+  --base-error-300-fg:  var(--white-fg);
+  --base-error-400-fg:  var(--black-fg);
+  --base-error-500-fg:  var(--black-fg);
+  --base-error-600-fg:  var(--black-fg);
+  --base-error-700-fg:  var(--black-fg);
+  --base-error-800-fg:  var(--black-fg);
+  --base-error-900-fg:  var(--black-fg);
+
+
+  /* ── Info Contrast FG ──────────────────────────────── */
+  --base-info-50-fg:  var(--white-fg);
+  --base-info-100-fg:  var(--white-fg);
+  --base-info-200-fg:  var(--white-fg);
+  --base-info-300-fg:  var(--white-fg);
+  --base-info-400-fg:  var(--black-fg);
+  --base-info-500-fg:  var(--black-fg);
+  --base-info-600-fg:  var(--black-fg);
+  --base-info-700-fg:  var(--black-fg);
+  --base-info-800-fg:  var(--black-fg);
+  --base-info-900-fg:  var(--black-fg);
+
+
+  /* ── Surfaces & Borders ────────────────────────────── */
+  --bg-primary:  var(--base-neutral-50);
+  --bg-secondary:  var(--base-neutral-100);
+  --border-primary:  var(--base-neutral-200);
+  --border-secondary:  var(--base-neutral-300);
+
+
+  /* ── Text ──────────────────────────────────────────── */
+
+
+  /* ── Brand Semantic Grades — Primary ───────────────── */
+  --primary-light: var(--base-primary-50);
+  --primary-light-fg: var(--base-primary-50-fg);
+  --primary-soft: var(--base-primary-200);
+  --primary-soft-fg: var(--base-primary-200-fg);
+  --primary-base: var(--base-primary-500);
+  --primary-base-fg: var(--base-primary-500-fg);
+  --primary-bold: var(--base-primary-700);
+  --primary-bold-fg: var(--base-primary-700-fg);
+  --primary-deep: var(--base-primary-900);
+  --primary-deep-fg: var(--base-primary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Secondary ─────────────── */
+  --secondary-light: var(--base-secondary-50);
+  --secondary-light-fg: var(--base-secondary-50-fg);
+  --secondary-soft: var(--base-secondary-200);
+  --secondary-soft-fg: var(--base-secondary-200-fg);
+  --secondary-base: var(--base-secondary-400);
+  --secondary-base-fg: var(--base-secondary-400-fg);
+  --secondary-bold: var(--base-secondary-600);
+  --secondary-bold-fg: var(--base-secondary-600-fg);
+  --secondary-deep: var(--base-secondary-900);
+  --secondary-deep-fg: var(--base-secondary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Tertiary ──────────────── */
+  --tertiary-light: var(--base-tertiary-50);
+  --tertiary-light-fg: var(--base-tertiary-50-fg);
+  --tertiary-soft: var(--base-tertiary-200);
+  --tertiary-soft-fg: var(--base-tertiary-200-fg);
+  --tertiary-base: var(--base-tertiary-500);
+  --tertiary-base-fg: var(--base-tertiary-500-fg);
+  --tertiary-bold: var(--base-tertiary-700);
+  --tertiary-bold-fg: var(--base-tertiary-700-fg);
+  --tertiary-deep: var(--base-tertiary-900);
+  --tertiary-deep-fg: var(--base-tertiary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Quaternary ────────────── */
+  --quaternary-light: var(--base-quaternary-50);
+  --quaternary-light-fg: var(--base-quaternary-50-fg);
+  --quaternary-soft: var(--base-quaternary-200);
+  --quaternary-soft-fg: var(--base-quaternary-200-fg);
+  --quaternary-base: var(--base-quaternary-500);
+  --quaternary-base-fg: var(--base-quaternary-500-fg);
+  --quaternary-bold: var(--base-quaternary-700);
+  --quaternary-bold-fg: var(--base-quaternary-700-fg);
+  --quaternary-deep: var(--base-quaternary-900);
+  --quaternary-deep-fg: var(--base-quaternary-900-fg);
+
+
+  /* ── Brand Semantic Grades — Quinary ───────────────── */
+  --quinary-light: var(--base-quinary-50);
+  --quinary-light-fg: var(--base-quinary-50-fg);
+  --quinary-soft: var(--base-quinary-200);
+  --quinary-soft-fg: var(--base-quinary-200-fg);
+  --quinary-base: var(--base-quinary-400);
+  --quinary-base-fg: var(--base-quinary-400-fg);
+  --quinary-bold: var(--base-quinary-700);
+  --quinary-bold-fg: var(--base-quinary-700-fg);
+  --quinary-deep: var(--base-quinary-900);
+  --quinary-deep-fg: var(--base-quinary-900-fg);
+  --primary-base: #9E85FB;
+
+
+  /* ── Neutral Grades ────────────────────────────────── */
+  --neutral-light: var(--base-neutral-100);
+  --neutral-light-fg: var(--base-neutral-100-fg);
+  --neutral-soft: var(--base-neutral-300);
+  --neutral-soft-fg: var(--base-neutral-300-fg);
+  --neutral-base: var(--base-neutral-500);
+  --neutral-base-fg: var(--base-neutral-500-fg);
+  --neutral-bold: var(--base-neutral-700);
+  --neutral-bold-fg: var(--base-neutral-700-fg);
+  --neutral-deep: var(--base-neutral-900);
+  --neutral-deep-fg: var(--base-neutral-900-fg);
+
+
+  /* ── State — Success ───────────────────────────────── */
+  --success-light: var(--base-success-50);
+  --success-light-fg: var(--base-success-50-fg);
+  --success-soft: var(--base-success-200);
+  --success-soft-fg: var(--base-success-200-fg);
+  --success-base: var(--base-success-500);
+  --success-base-fg: var(--base-success-500-fg);
+  --success-bold: var(--base-success-700);
+  --success-bold-fg: var(--base-success-700-fg);
+  --success-deep: var(--base-success-900);
+  --success-deep-fg: var(--base-success-900-fg);
+
+
+  /* ── State — Warning ───────────────────────────────── */
+  --warning-light: var(--base-warning-50);
+  --warning-light-fg: var(--base-warning-50-fg);
+  --warning-soft: var(--base-warning-200);
+  --warning-soft-fg: var(--base-warning-200-fg);
+  --warning-base: var(--base-warning-400);
+  --warning-base-fg: var(--base-warning-400-fg);
+  --warning-bold: var(--base-warning-600);
+  --warning-bold-fg: var(--base-warning-600-fg);
+  --warning-deep: var(--base-warning-900);
+  --warning-deep-fg: var(--base-warning-900-fg);
+
+
+  /* ── State — Error ─────────────────────────────────── */
+  --error-light: var(--base-error-50);
+  --error-light-fg: var(--base-error-50-fg);
+  --error-soft: var(--base-error-200);
+  --error-soft-fg: var(--base-error-200-fg);
+  --error-base: var(--base-error-500);
+  --error-base-fg: var(--base-error-500-fg);
+  --error-bold: var(--base-error-700);
+  --error-bold-fg: var(--base-error-700-fg);
+  --error-deep: var(--base-error-900);
+  --error-deep-fg: var(--base-error-900-fg);
+
+
+  /* ── State — Info ──────────────────────────────────── */
+  --info-light: var(--base-info-50);
+  --info-light-fg: var(--base-info-50-fg);
+  --info-soft: var(--base-info-200);
+  --info-soft-fg: var(--base-info-200-fg);
+  --info-base: var(--base-info-400);
+  --info-base-fg: var(--base-info-400-fg);
+  --info-bold: var(--base-info-700);
+  --info-bold-fg: var(--base-info-700-fg);
+  --info-deep: var(--base-info-900);
+  --info-deep-fg: var(--base-info-900-fg);
+
+
+  /* ── shadcn/ui Semantic Aliases ────────────────────── */
+  --background: var(--base-neutral-50);
+  --foreground: var(--neutral-deep);
+  --card: var(--neutral-light);
+  --card-foreground: var(--neutral-deep);
+  --popover: var(--neutral-light);
+  --popover-foreground: var(--neutral-deep);
+  --primary: var(--primary-base);
+  --primary-foreground: var(--base-neutral-50);
+  --secondary: var(--secondary-bold);
+  --secondary-foreground: var(--base-neutral-50);
+  --tertiary: var(--tertiary-base);
+  --tertiary-foreground: var(--base-neutral-50);
+  --quaternary: var(--quaternary-base);
+  --quaternary-foreground: var(--base-neutral-50);
+  --quinary: var(--base-quinary-500);
+  --quinary-foreground: var(--base-neutral-50);
+  --muted: var(--neutral-soft);
+  --muted-foreground: var(--base-neutral-600);
+  --accent: var(--primary-light);
+  --accent-foreground: var(--primary-bold);
+  --destructive: var(--base-error-500);
+  --destructive-foreground: var(--base-neutral-50);
+  --border: var(--border-primary);
+  --input: var(--border-secondary);
+  --ring: var(--primary-base);
+
+
+  /* ── Sidebar ───────────────────────────────────────── */
+  --sidebar: var(--base-neutral-50);
+  --sidebar-foreground: var(--neutral-deep);
+  --sidebar-primary: var(--primary-base);
+  --sidebar-primary-foreground: var(--base-neutral-50);
+  --sidebar-accent: var(--primary-light);
+  --sidebar-accent-foreground: var(--primary-bold);
+  --sidebar-border: var(--border-primary);
+  --sidebar-ring: var(--primary-base);
+
+
+  /* ── Chart Series ──────────────────────────────────── */
+  --chart-1: var(--primary-base);
+  --chart-2: var(--secondary-bold);
+  --chart-3: var(--tertiary-base);
+  --chart-4: var(--quaternary-base);
+  --chart-5: var(--base-quinary-500);
+
+
+  /* ── Shadow (dark) ─────────────────────────────────── */
+  --shadow-color: 250 250 250;
+}
+
+/* ============================================================
+   MailPulse — screenshot-exact semantic overrides
+   Source: reference screenshot MailPulse / Automations (2000×1458)
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F3F3F3;
+  --background: #F3F3F3;
+  --card: #FFFFFF;
+  --card-foreground: #18181B;
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
+  --sidebar: #F3F3F3;
+  --sidebar-foreground: #4B5563;
+  --sidebar-accent: #E9E9E9;
+  --sidebar-accent-foreground: #0A0A0A;
+  --sidebar-border: #EAEAEA;
+
+  /* Lines */
+  --border-primary: #EAEAEA;
+  --border-secondary: #D9D9D9;
+  --border: #EAEAEA;
+  --input: #ECECEC;
+
+  /* Text */
+  --text-color-primary: #18181B;
+  --text-color-secondary: #6B7280;
+  --text-color-placeholder: #9CA3AF;
+  --text-color-disabled: #D1D5DB;
+  --text-color-on-accent: #FFFFFF;
+
+  /* Brand */
+  --primary-base: #6F4AF9;
+  --primary-light: #ECE9FC;
+  --primary-soft: #C9BCFD;
+  --primary-bold: #4E2ED1;
+  --primary-deep: #2A1580;
+  --secondary-base: #22C55E;
+  --secondary-light: #E8FBF0;
+  --tertiary-base: #F9931F;
+  --tertiary-light: #FEF2E3;
+  --quaternary-base: #4A92FA;
+  --quaternary-light: #E7F1FC;
+  --quinary-base: #8E7BF7;
+  --quinary-light: #ECE9FC;
+
+  /* Semantic states */
+  --success-light: #E3FFF7;
+  --success-base: #00A878;
+  --success-bold: #007A57;
+  --warning-light: #FEF2E3;
+  --warning-base: #F9931F;
+  --error-base: #EF4444;
+  --info-light: #E7F1FC;
+  --info-base: #4A92FA;
+
+  /* Chart */
+  --chart-1: #6F4AF9;
+  --chart-2: #22C55E;
+  --chart-3: #F9931F;
+  --chart-4: #4A92FA;
+  --chart-5: #8E7BF7;
+
+  /* Radius — screenshot scale */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-full: 9999px;
+
+  /* Focus ring */
+  --ring: #6F4AF9;
+}
