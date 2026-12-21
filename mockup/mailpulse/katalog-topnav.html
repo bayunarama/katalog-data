@@ -243,6 +243,7 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
+    overflow: clip;   /* clip (bukan hidden) agar footer form edit bisa sticky terhadap viewport */
     padding-bottom: 28px;
   }
 
@@ -861,18 +862,18 @@
   /* ───────── Detail accordion (inline, di bawah baris) ───────── */
   .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
   .row--entity.is-open > .acc { grid-template-rows: 1fr; }
-  .acc-inner { min-height: 0; min-width: 0; overflow: hidden; visibility: hidden; background: #F8F8F8; border-radius: 0 0 11px 11px; transition: visibility 0s linear 0.22s; }
+  .acc-inner { min-height: 0; min-width: 0; overflow: hidden; overflow: clip; visibility: hidden; background: #F8F8F8; border-radius: 0 0 11px 11px; transition: visibility 0s linear 0.22s; }
   .row--entity.is-open > .acc > .acc-inner { visibility: visible; transition-delay: 0s; }
   .acc-pad { border-top: 1px solid var(--row-line); min-width: 0; }
   .acc-bar { background: #FFFFFF; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .acc-bar:not(.acc-bar--plain) { gap: 0; }
-  .acc-bar:not(.acc-bar--plain) > .acc-top { padding: 14px 15px; border-bottom: 1px solid var(--row-line); }
-  .acc-bar--plain { padding: 14px 15px; border-bottom: 1px solid var(--row-line); }
+  .acc-bar:not(.acc-bar--plain) > .acc-top { padding: 8px 15px; border-bottom: 1px solid var(--row-line); }
+  .acc-bar--plain { padding: 8px 15px; border-bottom: 1px solid var(--row-line); }
   .acc-content { padding: 14px 15px 16px; display: grid; gap: 12px; align-content: start; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .acc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .acc-meta { font-size: 11.5px; color: #9CA3AF; letter-spacing: 0; overflow-wrap: anywhere; min-width: 0; }
   .acc-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-left: auto; }
-  .acc-tabs { display: flex; align-items: flex-end; gap: 26px; padding: 6px 15px 0; overflow-x: auto; border-bottom: 1px solid var(--row-line); scrollbar-width: none; }
+  .acc-tabs { display: flex; align-items: flex-end; gap: 26px; padding: 0 15px; overflow-x: auto; border-bottom: 1px solid var(--row-line); scrollbar-width: none; }
   .acc-tabs::-webkit-scrollbar { display: none; }
   .acc-tab { flex: none; appearance: none; background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 0 9px; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.015em; color: #9CA3AF; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 10px; transition: color 0.15s ease; }
   .acc-tab:hover { color: #6B7280; }
@@ -882,6 +883,123 @@
   .acc-tab:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 4px; }
   .acc-pane { display: grid; gap: 12px; align-content: start; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .acc-body { display: grid; gap: 12px; align-content: start; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  /* ───────── Form edit entitas (inline) ───────── */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-xs { height: 26px; font-size: 12px; padding-left: 10px; padding-right: 10px; }
+  .eform { animation: eform-in 0.2s ease; }
+  @keyframes eform-in { from { opacity: 0; } to { opacity: 1; } }
+  .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .fgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fld { position: relative; min-width: 0; border: 0; padding: 0; margin: 0; }
+  .fld > label, .fld > legend { display: block; padding: 0; margin: 0 0 5px; font-size: 11.5px; line-height: 15px; font-weight: 500; color: #6B7280; }
+  .fld .req { color: #DC2626; }
+  .sec .fhint, .fhint { margin: 4px 0 0; font-size: 11.5px; line-height: 15px; color: #9CA3AF; }
+  .sec .ferr, .ferr { margin: 4px 0 0; font-size: 12px; line-height: 16px; color: #DC2626; }
+  .in { width: 100%; height: 34px; padding: 0 10px; border: 1px solid #E5E5E5; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; letter-spacing: -0.01em; color: var(--ink); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  textarea.in { height: auto; min-height: 56px; padding: 8px 10px; line-height: 1.45; resize: vertical; display: block; }
+  select.in { appearance: none; -webkit-appearance: none; padding-right: 28px; background: #FFFFFF url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px; }
+  .in:hover { border-color: #D5D5D5; }
+  .in:focus { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(111, 74, 249, 0.14); }
+  .in[aria-invalid="true"] { border-color: #DC2626; }
+  .in[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14); }
+  .atools { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .atools .in { height: 30px; font-size: 12.5px; }
+  .atools select.in { padding-right: 22px; background-position: right 8px center; }
+  .aquick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .aquick .seg { cursor: pointer; }
+  .aquick .seg[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); box-shadow: 0 0 0 1px #DADADA; font-weight: 600; }
+  .aquick .seg span { color: #9CA3AF; font-weight: 500; }
+  .aquick .seg.has-bad, .aquick .seg.has-bad span { color: #DC2626; }
+  .aquick .seg.has-bad[aria-pressed="true"] { box-shadow: 0 0 0 1px #F5B5B5; }
+  .abulk { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px; margin-bottom: 8px; border-radius: 10px; background: var(--violet-soft); }
+  .abulk .in { width: auto; height: 26px; font-size: 12px; padding: 0 22px 0 8px; background-position: right 7px center; }
+  .abulk-n { margin-right: auto; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .atbl { min-width: 760px; table-layout: fixed; }
+  .atbl th, .atbl td { padding: 8px 6px; vertical-align: middle; }
+  .atbl th:first-child, .atbl td:first-child { padding-left: 4px; }
+  .atbl .ack { text-align: center; }
+  .atbl input[type="checkbox"] { accent-color: var(--violet); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+  .atbl tbody tr.arow { cursor: pointer; }
+  .atbl tbody tr.arow:hover td { background: #FAFAFA; }
+  .atbl tr.is-new td, .atbl tr.is-mod td { background: #FDFCFF; }
+  .atbl tr.is-editing td { background: #F6F3FF; border-bottom-color: transparent; }
+  .atbl td { overflow-wrap: anywhere; }
+  .aname { color: var(--ink); font-weight: 600; }
+  .aname > span[data-c="alias"] { margin-right: 6px; }
+  .ameta { display: none; font-weight: 400; font-size: 11.5px; color: #6B7280; margin-top: 2px; }
+  .acell { text-align: right; white-space: nowrap; }
+  .acell .ico-btn + .ico-btn { margin-left: 4px; }
+  .deltip { position: fixed; z-index: 60; width: 232px; padding: 12px; background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 10px; box-shadow: 0 8px 24px rgba(24, 24, 27, 0.16); font-size: 12.5px; color: var(--ink); animation: tip-in 0.12s ease; }
+  @keyframes tip-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+  .deltip p { margin: 0 0 10px; font-weight: 500; line-height: 1.4; }
+  .deltip-acts { display: flex; justify-content: flex-end; gap: 8px; }
+  .deltip::before { content: ''; position: absolute; left: var(--ax, 50%); width: 10px; height: 10px; background: #FFFFFF; border: 1px solid #E5E5E5; transform: translateX(-50%) rotate(45deg); }
+  .deltip[data-pos="bottom"]::before { top: -6px; border-right: 0; border-bottom: 0; }
+  .deltip[data-pos="top"]::before { bottom: -6px; border-left: 0; border-top: 0; }
+  dialog.dlg { border: 0; border-radius: 14px; padding: 20px; width: min(400px, calc(100% - 32px)); color: var(--ink); background: #FFFFFF; box-shadow: 0 20px 50px rgba(24, 24, 27, 0.25); }
+  dialog.dlg::backdrop { background: rgba(24, 24, 27, 0.35); }
+  .dlg h3 { margin: 0 0 6px; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .dlg p { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: #4B5563; }
+  .dlg-acts { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-text-danger, .btn-text-danger:hover { color: #DC2626; }
+  .btn-danger { padding: 0 11px; background: #DC2626; color: #FFFFFF; font-weight: 600; border: 0; box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25); }
+  .btn-danger:hover { background: #B91C1C; }
+  .atbl .arow-ed > td { padding: 0 6px 10px; background: #F6F3FF; border-bottom: 1px solid #EAE5FB; }
+  .aed { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 10px 12px; padding: 12px; border: 1px solid #E4DEFC; border-radius: 10px; background: #FFFFFF; }
+  .aed .dates { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+  .ascope .radios { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 6px; }
+  .radio { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .radio input { accent-color: var(--violet); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+  .aed .fld--wide { grid-column: 1 / -1; }
+  .aed-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .aed-btns { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+  .apager { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: #6B7280; }
+  .apager.is-single .apbtns { display: none; }
+  .apbtns { display: inline-flex; gap: 6px; }
+  .arow-bad { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: #FDE8E8; color: #B91C1C; margin-left: 4px; }
+  .arow-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: var(--violet-soft); color: #5B3FD0; }
+  .ico-btn { width: 28px; height: 28px; border: 1px solid #ECECEC; border-radius: 8px; background: #FFFFFF; color: #6B7280; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+  .ico-btn:hover { color: #DC2626; border-color: #F3C4C4; }
+  .ico-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ico-btn i.ph-fill { font-size: 14px; }
+  .sec .asrc, .asrc { margin: 0; font-size: 11.5px; line-height: 16px; color: #9CA3AF; overflow-wrap: anywhere; }
+  .btn-add { margin-top: 10px; }
+  .ros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ro { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F4F4F4; color: #6B7280; font-size: 12px; }
+  .ro b { font-weight: 600; color: #4B5563; }
+  .eform-warn { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border: 1px solid #F3E3A3; border-radius: 10px; background: #FEF7E0; color: #A16207; font-size: 12.5px; line-height: 1.45; }
+  .eform-warn i { font-size: 15px; margin-top: 1px; flex: none; }
+  .foot-n { font-size: 12.5px; color: #6B7280; }
+  :root { --nav-pad: 100px; --stick-top: 0px; }
+  @media (max-width: 1100px) { :root { --nav-pad: 32px; } }
+  @media (max-width: 860px) { :root { --nav-pad: 12px; } }
+  .acc-bar--edit { position: sticky; top: var(--stick-top); z-index: 4; border-top: 1px solid var(--row-line); box-shadow: 0 1px 0 var(--row-line); }
+  .acc-bar--edit .acc-top { width: 100%; }
+  /* Saat menempel di bawah top nav: bar melebar penuh selebar viewport dengan padding kiri-kanan yang sama seperti top nav.
+     Anak .acc-top dilepas jadi fixed (lolos dari overflow: clip panel); induknya tetap jadi placeholder setinggi semula. */
+  .acc-bar--edit .acc-top.is-fixed {
+    position: fixed; z-index: 20; width: auto; margin: 0; background: #FFFFFF;
+    padding: 8px 15px; border-top: 1px solid var(--row-line); border-bottom: 1px solid var(--row-line);
+    transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      padding 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .acc-bar--edit .acc-top.is-fixed.no-anim { transition: none; }
+  .acc-bar--edit .acc-top.is-stuck { padding-left: var(--nav-pad); padding-right: var(--nav-pad); border-top-color: transparent; border-bottom-color: #EAEAEA; box-shadow: 0 8px 18px -14px rgba(16, 24, 40, 0.28); }
+  html[data-theme="dark"] .acc-bar--edit .acc-top.is-fixed { background: #18181B; border-top-color: #2A2A2E; border-bottom-color: #2A2A2E; }
+  html[data-theme="dark"] .acc-bar--edit .acc-top.is-stuck { border-top-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .acc-bar--edit .acc-top.is-fixed { transition: none; } }
+  .spin { width: 12px; height: 12px; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #FFFFFF; border-radius: 50%; display: inline-block; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 640px) {
+    .fgrid, .fgrid--3, .atools, .aed { grid-template-columns: minmax(0, 1fr); }
+    .aed .dates { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+    .atbl { min-width: 0; table-layout: auto; }
+    .atbl colgroup, .atbl th:nth-child(n+3):not(:last-child), .atbl td[data-c="type"], .atbl td[data-c="status"], .atbl td[data-c="policy"], .atbl td[data-c="scope"] { display: none; }
+    .ameta { display: block; }
+    .atbl .ack { width: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .eform, .spin { animation: none !important; } .in { transition: none; } }
   @media (prefers-reduced-motion: reduce) {
     .acc, .acc-inner, .row--entity, .row-head, .row--entity .detail-btn i { transition: none !important; }
   }
@@ -921,9 +1039,6 @@
   .figs span { display: block; font-size: 11.5px; line-height: 1.4; color: #6B7280; margin-top: 2px; }
   .nil { color: #9CA3AF; }
   .empty-f { color: #9CA3AF; font-size: 12.5px; margin: 2px 0; }
-  .json-editor { width: 100%; min-height: 420px; border: 1px solid #ECECEC; border-radius: 10px; background: #FFFFFF; padding: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--ink); resize: vertical; letter-spacing: 0; outline: none; }
-  .json-editor:focus { border-color: #6F4AF9; box-shadow: 0 0 0 2px rgba(111, 74, 249, 0.12); }
-  .err { color: #DC2626; font-size: 12.5px; margin: 6px 0 0; }
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: linear-gradient(180deg, #5C5C5C 0%, #1A1A1A 100%); color: #FFFFFF; padding: 10px 16px; border-radius: 999px; z-index: 60; display: none; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); max-width: calc(100% - 32px); }
   .toast.on { display: flex; }
 
@@ -1402,7 +1517,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"><span id="tmsg"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span></div>
 <input id="imp" type="file" accept=".json,application/json" hidden />
 
 <script type="application/json" id="emb-silver">[
@@ -13625,7 +13740,7 @@
 
   const S = {
     view: 'catalog', tier: 'silver', kind: 'all', q: '', page: 1, rows: 10, sort: 'asc',
-    openIds: new Set(), editIds: new Set(), tabs: new Map(),
+    openIds: new Set(), edits: new Map(), tabs: new Map(),
     items: [], bronze: [], bronzeEmb: null, bronzeCounts: null
   };
 
@@ -13917,7 +14032,7 @@
   }
 
   function render() {
-    S.openIds.clear(); S.editIds.clear(); S.tabs.clear();
+    S.openIds.clear(); S.edits.clear(); S.tabs.clear();
     renderSidebar();
     renderKPIs();
     const isOv = S.view === 'overview';
@@ -14132,7 +14247,7 @@
       aliasSec(e),
       Object.keys(meta).length ? sec('Metadata', kvh(Object.entries(meta).map(([k, v]) => [k, typeof v === 'object' ? JSON.stringify(v) : String(v)]))) : '',
       Object.keys(refs).length ? sec('External Refs', kvh(Object.entries(refs).map(([k, v]) => [k, typeof v === 'object' ? JSON.stringify(v) : String(v)]))) : '',
-      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}</li>`).join('')}</ul>` : '')
+      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}${h.reason ? ' · alasan: ' + esc(h.reason) : ''}</li>`).join('')}</ul>` : '')
     ].join('');
   }
 
@@ -14163,7 +14278,7 @@
       sec('Catatan kualitas data', (e.data_quality_flags || []).length ? (e.data_quality_flags || []).map(f => `<div class="flag">${esc(f)}</div>`).join('') : ''),
       sec('Sumber', (e.sources || []).length ? `<ul class="l src">${e.sources.map(s => `<li>${link(s)}</li>`).join('')}</ul>` : ''),
       mdSec(e),
-      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}</li>`).join('')}</ul>` : '')
+      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}${h.reason ? ' · alasan: ' + esc(h.reason) : ''}</li>`).join('')}</ul>` : '')
     ].join('');
   }
 
@@ -14176,7 +14291,7 @@
       sec('Catatan kualitas data', (e.data_quality_flags || []).length ? (e.data_quality_flags || []).map(f => `<div class="flag">${esc(f)}</div>`).join('') : ''),
       sec('Sumber', (e.sources || []).length ? `<ul class="l src">${e.sources.map(s => `<li>${link(s)}</li>`).join('')}</ul>` : ''),
       mdSec(e),
-      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}</li>`).join('')}</ul>` : '')
+      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}${h.reason ? ' · alasan: ' + esc(h.reason) : ''}</li>`).join('')}</ul>` : '')
     ].join('');
   }
 
@@ -14252,7 +14367,7 @@
         + sub('Anggaran') + tbl(['Tahun', 'Jumlah', 'Catatan', 'Status'], (fund.budget || []).map(b => [esc(b.year), esc(num(b.amount)), esc(b.note) + srcL(b.sources), stb(b.status)]), 'Belum ada data anggaran.')),
       box('Spektrum', tbl(['Tipe', 'Ideologi / Kategori', 'Skor', 'Alasan'], (e.spectrum || []).map(s => [esc(s.type), `<b>${esc(s.ideology)}</b>${s.category ? `<br><span class="nil">${esc(s.category)}</span>` : ''}`, esc(s.score), esc(s.reason)]), 'Belum ada spektrum.')),
       mdSec(e),
-      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}</li>`).join('')}</ul>` : '')
+      sec('Riwayat lapisan', (it.history || []).length ? `<ul class="l">${it.history.slice().reverse().map(h => `<li><span class="nil">${esc(h.at)}</span> — ${esc(h.act)}${h.by ? ' oleh ' + esc(h.by) : ''}${h.reason ? ' · alasan: ' + esc(h.reason) : ''}</li>`).join('')}</ul>` : '')
     ].join('');
   }
 
@@ -14286,6 +14401,13 @@
   function tabsHTML(it) {
     const tpl = document.createElement('template');
     tpl.innerHTML = detailView(it);
+    const qn = (it.enrichment || {}).quality_note;
+    if (qn) {                                       // catatan hasil edit: tambahan saja, hanya tampil bila diisi
+      const noteHTML = `<div class="flag"><b>Catatan:</b> ${esc(qn)}</div>`;
+      const q = [...tpl.content.children].find(el => ((el.querySelector('h4') || {}).textContent || '').trim() === 'Catatan kualitas data');
+      if (q) q.insertAdjacentHTML('beforeend', noteHTML);
+      else { const t2 = document.createElement('template'); t2.innerHTML = `<section class="sec"><h4>Catatan kualitas data</h4>${noteHTML}</section>`; tpl.content.appendChild(t2.content); }
+    }
     const groups = {}, counts = {};
     for (const el of tpl.content.children) {
       const h = el.querySelector('h4');
@@ -14314,13 +14436,8 @@
   function panelHTML(it) {
     const e = it.enrichment;
     const top = `<div class="acc-top">
-      <span class="status status--${tierClass(it.tier)}"><i></i>${TIERS[it.tier].l}</span>
       <span class="acc-meta">${esc(it.kind || e.type || '')} · ${esc(it.id)}${it.updated_at ? ' · diubah ' + esc(it.updated_at) : ''}</span>`;
-    if (S.editIds.has(it.id)) {
-      return `<div class="acc-pad"><div class="acc-bar acc-bar--plain">${top}
-        <div class="acc-acts"><button class="btn btn-dark" type="button" data-act="esave">Simpan perubahan</button><button class="btn btn-outline" type="button" data-act="ecancel">Batal</button></div></div></div></div>
-        <div class="acc-content"><div class="acc-body"><section class="sec"><h4>Edit JSON lengkap</h4><p class="empty-f" style="margin-bottom:10px">Edit seluruh field <code>enrichment</code> secara langsung. Harus JSON yang valid.</p><textarea class="json-editor" spellcheck="false" aria-label="Edit JSON enrichment">${esc(JSON.stringify(e, null, 2))}</textarea><p class="err" role="alert"></p></section></div></div>`;
-    }
+    if (S.edits.has(it.id)) return editPanelHTML(it, S.edits.get(it.id));
     let tierBtns;
     if (it.tier === 'bronze') tierBtns = `<button class="btn btn-dark" type="button" data-mv="silver">Naikkan ke Silver</button>`;
     else if (it.tier === 'silver') tierBtns = `<button class="btn btn-outline" type="button" data-mv="bronze">Turunkan ke Bronze</button><button class="btn btn-dark" type="button" data-mv="gold">Validasi ke Gold</button>`;
@@ -14336,14 +14453,14 @@
     const it = findItem(row.dataset.o);
     const inner = row.querySelector('.acc-inner');
     if (!it || !inner) return null;
-    const editing = S.editIds.has(it.id);
+    const editing = S.edits.has(it.id);
     if (!force && inner.dataset.ready === (editing ? 'edit' : 'read') && inner.firstChild) return it;
     let html;
     if (editing) html = panelHTML(it);
     else { html = panelCache.get(it); if (!html) { html = panelHTML(it); panelCache.set(it, html); } }
     inner.innerHTML = html;
     inner.dataset.ready = editing ? 'edit' : 'read';
-    if (!editing) setTab(row, S.tabs.get(it.id));
+    if (editing) renderAliasList(row); else setTab(row, S.tabs.get(it.id));
     return it;
   }
 
@@ -14371,13 +14488,20 @@
   function closeRow(row) {
     const id = row.dataset.o;
     S.openIds.delete(id);
-    if (S.editIds.delete(id)) {                      // buang draft edit; render ulang mode baca saat dibuka lagi
+    if (S.edits.delete(id)) {                        // buang draft edit; render ulang mode baca saat dibuka lagi
       const inner = row.querySelector('.acc-inner'); if (inner) inner.dataset.ready = '';
     }
     setOpenState(row, false);
   }
 
-  function toggleRow(row) { S.openIds.has(row.dataset.o) ? closeRow(row) : openRow(row); }
+  function toggleRow(row) {
+    const id = row.dataset.o;
+    if (S.openIds.has(id)) {
+      const ed = S.edits.get(id);
+      if (ed && isDirty(ed)) askDiscard(row, () => closeRow(row)); else closeRow(row);
+    } else if (ACCORDION_SINGLE_OPEN) guard(() => openRow(row));
+    else openRow(row);
+  }
 
   /* Segarkan baris + panel di tempat (badge layer, metrik, tombol aksi, riwayat) tanpa menutup accordion. */
   function refreshEntity(id, keepFocusSel) {
@@ -14421,28 +14545,704 @@
     toast(`${n.enrichment.name} dipindah ke ${TIERS[to].l}`);
   }
 
-  function saveEdit(row) {
-    const id = row.dataset.o, it = findItem(id);
-    if (!it) return;
-    const ta = row.querySelector('.json-editor'), err = row.querySelector('.err');
-    if (!ta) return;
-    let j;
-    try { j = JSON.parse(ta.value); } catch (e) { err.textContent = 'JSON tidak valid: ' + e.message; return; }
-    if (!j || typeof j !== 'object' || Array.isArray(j)) { err.textContent = 'Harus berupa objek.'; return; }
-    if (!j.name) { err.textContent = 'Field "name" wajib diisi.'; return; }
-    j.alias = (j.alias_detail || []).length ? j.alias_detail.map(a => a.alias) : (j.alias || []);
-    it.enrichment = j;
-    it.history = [...(it.history || []), { at: nowStamp(), act: 'Data diedit' }];
-    if (it.tier === 'gold') {
-      it.tier = 'silver'; it.validation = null;
-      it.history.push({ at: nowStamp(), act: 'Gold → Silver untuk validasi ulang' });
-    }
-    S.editIds.delete(id);
-    panelCache.delete(it);
-    refreshChrome();
-    refreshEntity(id, '[data-act="edit"]');
-    toast('Perubahan disimpan (lokal)');
+  /* Konfirmasi setiap perpindahan tier (naik / turun / validasi Gold / cabut validasi) berbentuk modal <dialog>. */
+  const TIER_ORDER = { bronze: 0, silver: 1, gold: 2 };
+  function tierDialog() {
+    let d = $('tier-dlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'tier-dlg'; d.className = 'dlg';
+    d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-labelledby', 'tier-t'); d.setAttribute('aria-describedby', 'tier-d');
+    d.innerHTML = `<h3 id="tier-t"></h3><p id="tier-d"></p>
+      <div class="dlg-acts"><button class="btn btn-outline" type="button" data-dlg="batal">Batal</button><button class="btn btn-dark" type="button" data-dlg="ya" autofocus></button></div>`;
+    document.body.appendChild(d);
+    const choose = c => {
+      const id = d.dataset.id, to = d.dataset.to, row = rowEl(id);
+      d.close();
+      if (c === 'ya') move(id, to);
+      else if (row) { const b = row.querySelector('[data-mv]'); if (b) b.focus({ preventScroll: true }); }
+    };
+    d.addEventListener('click', ev => { const b = ev.target.closest('[data-dlg]'); if (b) choose(b.dataset.dlg); else if (ev.target === d) choose('batal'); });
+    d.addEventListener('cancel', ev => { ev.preventDefault(); choose('batal'); });
+    return d;
   }
+  function confirmMove(id, to) {
+    const it = findItem(id);
+    if (!it) return;
+    const from = it.tier, name = it.enrichment.name, up = TIER_ORDER[to] > TIER_ORDER[from];
+    let title, yes, note = '';
+    if (from === 'gold') { title = 'Cabut validasi Gold?'; yes = 'Cabut validasi'; note = ' Status validasi Gold akan dihapus.'; }
+    else if (to === 'gold') { title = 'Validasi ke Gold?'; yes = 'Validasi ke Gold'; }
+    else if (up) { title = `Naikkan ke ${TIERS[to].l}?`; yes = `Naikkan ke ${TIERS[to].l}`; }
+    else { title = `Turunkan ke ${TIERS[to].l}?`; yes = `Turunkan ke ${TIERS[to].l}`; }
+    const d = tierDialog();
+    d.dataset.id = id; d.dataset.to = to;
+    $('tier-t').textContent = title;
+    $('tier-d').textContent = `${name} akan dipindahkan dari ${TIERS[from].l} ke ${TIERS[to].l}.${note}`;
+    d.querySelector('[data-dlg="ya"]').textContent = yes;
+    if (!d.open) d.showModal();
+  }
+
+  /* ---------- form edit entitas (inline di panel accordion) ---------- */
+  const THIS_YEAR = new Date().getFullYear();
+  POL.hidden = 'Sembunyikan';
+  const POL_BASE = [['show', 'Tampil'], ['hidden', 'Sembunyikan']];
+  const STATUS_BASE = ['accepted', 'pending', 'rejected'];
+  const ALIAS_FIELDS = ['alias', 'type', 'status', 'policy', 'scope', 'reason'];
+  let _uid = 0;
+  const uid = () => 'n' + (++_uid);
+  const eq = (a, b) => String(a == null ? '' : a).trim() === String(b == null ? '' : b).trim();
+
+  let _aliasTypes = null;
+  function aliasTypeOptions() {
+    if (!_aliasTypes) {
+      const s = new Set(['person', 'role', 'lainnya']);
+      [...S.items, ...S.bronze].forEach(i => ((i.enrichment || {}).alias_detail || []).forEach(a => { if (a.type) s.add(a.type); }));
+      _aliasTypes = [...s].sort((a, b) => a.localeCompare(b));
+    }
+    return _aliasTypes;
+  }
+  const padDate = s => {
+    s = String(s == null ? '' : s);
+    if (/^\d{4}$/.test(s)) return s + '-01-01';
+    if (/^\d{4}-\d{2}$/.test(s)) return s + '-01';
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    return '';
+  };
+
+  /* Model form dari data entitas (nilai awal). `_o` = objek alias asli, dipakai agar field lain tidak hilang saat disimpan. */
+  function buildModel(it) {
+    const e = it.enrichment || {};
+    const ad = (e.alias_detail || []).length ? e.alias_detail
+      : (e.alias || []).map(a => ({ alias: a, type: '', status: 'accepted', display_policy: 'show', time_scope: { scope: 'timeless' } }));
+    const bd = e.birthdate || (e.metadata && e.metadata.birth_date) || '';
+    const yr = bd ? String(bd).slice(0, 4) : '';
+    return {
+      name: e.name || '', real: e.real_formal_name || '', type: it.kind || e.type || 'person',
+      year: /^\d{4}$/.test(yr) ? yr : '', tier: e.tier != null ? String(e.tier) : '', note: e.quality_note || '',
+      reason: '',
+      aliases: ad.map(a => {
+        const ts = a.time_scope || {};
+        const range = !!ts.scope && ts.scope !== 'timeless';
+        return {
+          k: uid(), alias: a.alias || '', type: a.type || '', status: a.status || 'accepted', policy: a.display_policy || 'show',
+          scope: range ? 'range' : 'timeless', from: range ? padDate(ts.from) : '', to: range ? padDate(ts.to) : '',
+          reason: /^Source:/i.test(a.reason || '') ? '' : (a.reason || ''), _o: a
+        };
+      })
+    };
+  }
+
+  function aliasSourceTxt(a) {
+    const o = a._o;
+    if (!o) return 'Sumber: ditambahkan manual';
+    const parts = [];
+    if (/^Source:/i.test(o.reason || '')) parts.push(o.reason);
+    else if ((o.source || []).length) parts.push('Sumber: ' + o.source.join(', '));
+    if (o.evidence) parts.push('Bukti: ' + o.evidence);
+    return parts.join(' · ');
+  }
+
+  function diff(ed) {
+    const o = ed.orig, d = ed.draft, keys = new Set(), labels = [];
+    let count = 0;
+    [['name', 'nama populer'], ['real', 'nama resmi'], ['type', 'tipe'], ['year', 'tahun lahir'], ['tier', 'tier'], ['note', 'catatan']].forEach(([f, l]) => {
+      if (f === 'year' && d.type !== 'person') return;
+      if (!eq(d[f], o[f])) { keys.add(f); count++; labels.push(l); }
+    });
+    const om = new Map(o.aliases.map(a => [a.k, a]));
+    const seen = new Set(), state = new Map();
+    let add = 0, mod = 0;
+    d.aliases.forEach(a => {
+      seen.add(a.k);
+      const b = om.get(a.k);
+      if (!b) { add++; state.set(a.k, 'new'); return; }
+      const fs = ALIAS_FIELDS.concat(a.scope === 'range' && b.scope === 'range' ? ['from', 'to'] : []);
+      const ch = fs.filter(f => !eq(a[f], b[f]));
+      ch.forEach(f => keys.add(`a:${a.k}:${f}`));
+      if (ch.length) { mod++; state.set(a.k, 'mod'); }
+    });
+    const removed = o.aliases.filter(a => !seen.has(a.k)).length;
+    count += add + mod + removed;
+    if (add || mod || removed) labels.push('alias (' + [add ? '+' + add : '', removed ? '−' + removed : '', mod ? '~' + mod : ''].filter(Boolean).join(' ') + ')');
+    return { count, keys, labels, state, add, mod, removed };
+  }
+  const isDirty = ed => diff(ed).count > 0;
+
+  function validate(ed, df) {
+    const d = ed.draft, er = {};
+    if (!d.name.trim()) er.name = 'Nama populer wajib diisi.';
+    else if (d.name.length > 120) er.name = 'Maksimal 120 karakter.';
+    if (!d.real.trim()) er.real = 'Nama resmi wajib diisi.';
+    else if (d.real.length > 160) er.real = 'Maksimal 160 karakter.';
+    if (!d.type) er.type = 'Tipe entitas wajib dipilih.';
+    if (d.type === 'person' && d.year !== '') {
+      const y = Number(d.year);
+      if (!/^\d{4}$/.test(String(d.year)) || y < 1900 || y > THIS_YEAR) er.year = `Isi 4 digit tahun antara 1900 dan ${THIS_YEAR}.`;
+    }
+    if (d.note.length > 500) er.note = 'Maksimal 500 karakter.';
+    if (!d.reason.trim()) er.reason = 'Alasan perubahan wajib diisi.';
+    const first = new Map();
+    d.aliases.forEach((a, i) => {
+      const p = `a:${a.k}:`;
+      const norm1 = a.alias.trim().toLowerCase();
+      if (!norm1) er[p + 'alias'] = 'Alias wajib diisi.';
+      else if (first.has(norm1)) er[p + 'alias'] = `Alias ini sama dengan alias #${first.get(norm1) + 1}.`;
+      else first.set(norm1, i);
+      const changed = df.state.has(a.k);
+      if (changed && !a.reason.trim() && (a.status !== 'accepted' || a.policy === 'hidden')) er[p + 'reason'] = 'Alasan wajib bila status bukan accepted atau kebijakan Sembunyikan.';
+      if (a.scope === 'range') {
+        if (changed && !a.from) er[p + 'from'] = 'Tanggal “Dari” wajib diisi.';
+        if (a.from && a.to && a.to < a.from) er[p + 'to'] = '“Sampai” harus sama dengan atau setelah “Dari”.';
+      }
+    });
+    return er;
+  }
+
+  /* ---- markup ---- */
+  const fidOf = (pid, key) => 'f-' + pid.replace(/[^\w-]+/g, '-') + '-' + key.replace(/[^\w]+/g, '-');
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`;
+  function selHTML(id, attr, cur, options) {
+    const list = options.slice();
+    if (cur !== '' && cur != null && !list.some(([v]) => v === cur)) list.push([cur, POL[cur] || lbl(cur)]);
+    return `<select class="in" id="${id}" ${attr}>${list.map(([v, l]) => opt(v, l, cur)).join('')}</select>`;
+  }
+  function fld(pid, key, label, control, o = {}) {
+    const id = fidOf(pid, key);
+    return `<div class="fld${o.cls ? ' ' + o.cls : ''}" data-key="${esc(key)}">
+      <label for="${id}"${o.cls && o.cls.includes('fld--t') ? ' class="sr-only"' : ''}>${label}${o.req ? '<span class="req" aria-hidden="true"> *</span>' : ''}<span class="chg sr-only"></span></label>
+      ${control(id)}
+      ${o.hint ? `<p class="fhint" id="${id}-h">${o.hint}</p>` : ''}
+      <p class="ferr" id="${id}-e" hidden></p>
+    </div>`;
+  }
+
+  /* Editor alias untuk daftar panjang (100+): daftar ringkas read-only + cari/filter + paginasi 20 baris
+     + aksi massal; hanya satu alias yang dibuka sebagai editor inline. Semua state ada di draft (ed.draft.aliases). */
+  const ALIAS_PAGE = 20;
+  const scopeTxt2 = a => a.scope === 'range' ? `${a.from ? fdate(a.from) : '?'} – ${a.to ? fdate(a.to) : 'sekarang'}` : 'Tanpa batas waktu';
+
+  function aliasView(ed) {
+    const f = ed.afilter, df = diff(ed), er = validate(ed, df);
+    const badK = new Set(Object.keys(er).filter(k => k.startsWith('a:')).map(k => k.split(':')[1]));
+    const q = f.q.trim().toLowerCase();
+    const list = ed.draft.aliases.filter(a => a.k === ed.editK || (
+      (!q || a.alias.toLowerCase().includes(q) || a.reason.toLowerCase().includes(q))
+      && (!f.status || a.status === f.status) && (!f.policy || a.policy === f.policy) && (!f.type || a.type === f.type)
+      && (f.quick === 'all' || (f.quick === 'new' && df.state.get(a.k) === 'new') || (f.quick === 'mod' && df.state.get(a.k) === 'mod') || (f.quick === 'bad' && badK.has(a.k)))));
+    return { list, badK, df };
+  }
+
+  const aliasMeta = a => [lbl(a.type) || '—', a.status, POL[a.policy] || a.policy, scopeTxt2(a)].join(' · ');
+
+  function aliasRowHTML(pid, a, ed) {
+    const name = a.alias.trim() || '(alias kosong)';
+    const editing = ed.editK === a.k;
+    return `<tr class="arow${editing ? ' is-editing' : ''}" data-ak="${a.k}">
+      <td class="ack"><input type="checkbox" data-asel aria-label="Pilih alias ${esc(name)}"${ed.sel.has(a.k) ? ' checked' : ''}></td>
+      <td class="aname"><span data-c="alias">${esc(name)}</span><span class="arow-badge" hidden></span><span class="arow-bad" hidden>Bermasalah</span><span class="ameta" data-c="meta">${esc(aliasMeta(a))}</span></td>
+      <td data-c="type">${esc(lbl(a.type) || '—')}</td>
+      <td data-c="status">${esc(a.status)}</td>
+      <td data-c="policy">${esc(POL[a.policy] || a.policy)}</td>
+      <td data-c="scope">${esc(scopeTxt2(a))}</td>
+      <td class="acell"><button class="ico-btn ico-btn--edit" type="button" data-act="aedit" aria-expanded="${editing}" aria-label="Edit alias ${esc(name)}"><i class="ph-fill ph-pencil-simple"></i></button><button class="ico-btn" type="button" data-act="adel" aria-haspopup="dialog" aria-expanded="false" aria-label="Hapus alias ${esc(name)}"><i class="ph-fill ph-trash"></i></button></td>
+    </tr>${editing ? aliasEditorHTML(pid, a) : ''}`;
+  }
+
+  function aliasEditorHTML(pid, a) {
+    const p = `a:${a.k}:`;
+    const typeOpts = aliasTypeOptions().map(t => [t, lbl(t)]);
+    const src = aliasSourceTxt(a);
+    return `<tr class="arow-ed" data-edk="${a.k}"><td colspan="7"><div class="aed">
+      ${fld(pid, p + 'alias', 'Alias', id => `<input class="in" type="text" id="${id}" data-af="alias" value="${esc(a.alias)}" maxlength="160" autocomplete="off">`, { req: true })}
+      ${fld(pid, p + 'type', 'Tipe', id => selHTML(id, 'data-af="type"', a.type, typeOpts))}
+      ${fld(pid, p + 'status', 'Status', id => selHTML(id, 'data-af="status"', a.status, STATUS_BASE.map(x => [x, x])))}
+      ${fld(pid, p + 'policy', 'Kebijakan tampil', id => selHTML(id, 'data-af="policy"', a.policy, POL_BASE))}
+      <fieldset class="fld ascope" data-key="${p}scope">
+        <legend>Berlaku<span class="chg sr-only"></span></legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="${fidOf(pid, p + 'scope')}" data-af="scope" value="timeless"${a.scope === 'timeless' ? ' checked' : ''}> Tanpa batas waktu</label>
+          <label class="radio"><input type="radio" name="${fidOf(pid, p + 'scope')}" data-af="scope" value="range"${a.scope === 'range' ? ' checked' : ''}> Rentang tanggal</label>
+        </div>
+      </fieldset>
+      <div class="dates"${a.scope === 'range' ? '' : ' hidden'}>
+        ${fld(pid, p + 'from', 'Dari', id => `<input class="in" type="date" id="${id}" data-af="from" value="${esc(a.from)}">`)}
+        ${fld(pid, p + 'to', 'Sampai', id => `<input class="in" type="date" id="${id}" data-af="to" value="${esc(a.to)}">`, { hint: 'Kosongkan bila masih berlaku.' })}
+      </div>
+      ${fld(pid, p + 'reason', 'Alasan', id => `<textarea class="in" id="${id}" data-af="reason" rows="2" placeholder="Opsional">${esc(a.reason)}</textarea>`, { cls: 'fld--wide' })}
+      <div class="aed-foot">${src ? `<p class="asrc">${esc(src)}</p>` : '<span></span>'}<span class="aed-btns">${a._o === null ? '<button class="btn btn-outline btn-xs" type="button" data-act="acancel">Batal</button>' : ''}<button class="btn btn-dark btn-xs" type="button" data-act="adone">Selesai</button></span></div>
+    </div></td></tr>`;
+  }
+
+  const aliasSkeleton = ed => {
+    const used = (k) => [...new Set(ed.draft.aliases.map(a => a[k]).filter(Boolean))];
+    const stO = [...new Set([...STATUS_BASE, ...used('status')])], poO = [...new Set(['show', 'hidden', ...used('policy')])], tyO = [...new Set([...aliasTypeOptions(), ...used('type')])];
+    const o = (arr, lab) => arr.map(v => `<option value="${esc(v)}">${esc(lab(v))}</option>`).join('');
+    return `<div class="atools">
+        <input class="in atools-q" type="search" data-fa="q" placeholder="Cari alias atau alasan…" aria-label="Cari alias" autocomplete="off">
+        <select class="in" data-fa="status" aria-label="Filter status"><option value="">Semua status</option>${o(stO, v => v)}</select>
+        <select class="in" data-fa="policy" aria-label="Filter kebijakan"><option value="">Semua kebijakan</option>${o(poO, v => POL[v] || v)}</select>
+        <select class="in" data-fa="type" aria-label="Filter tipe"><option value="">Semua tipe</option>${o(tyO, v => lbl(v))}</select>
+      </div>
+      <div class="aquick" role="group" aria-label="Filter cepat">
+        ${[['all', 'Semua'], ['new', 'Baru'], ['mod', 'Diubah'], ['bad', 'Bermasalah']].map(([v, l]) => `<button class="seg" type="button" data-act="aquick" data-v="${v}" aria-pressed="${v === 'all'}">${l} <span data-qc="${v}">0</span></button>`).join('')}
+      </div>
+      <div class="abulk" data-abulk hidden></div>
+      <div class="tblwrap"><table class="dtbl atbl">
+        <colgroup><col style="width:38px"><col style="width:30%"><col style="width:13%"><col style="width:11%"><col style="width:13%"><col style="width:19%"><col style="width:88px"></colgroup>
+        <thead><tr><th class="ack"><input type="checkbox" data-aselall aria-label="Pilih semua hasil filter"></th><th>Alias</th><th>Tipe</th><th>Status</th><th>Kebijakan</th><th>Berlaku</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+        <tbody class="alist"></tbody></table></div>
+      <div class="apager"><span class="apinfo" data-apinfo></span><span class="apbtns"><button class="btn btn-outline btn-xs" type="button" data-act="apage" data-d="-1">‹ Sebelumnya</button><button class="btn btn-outline btn-xs" type="button" data-act="apage" data-d="1">Berikutnya ›</button></span></div>`;
+  };
+
+  /* Render ulang tbody + pager + bar massal untuk halaman aktif (toolbar tidak disentuh, supaya fokus kolom cari aman). */
+  function renderAliasList(row, focusSel) {
+    const id = row.dataset.o, ed = S.edits.get(id);
+    if (!ed) return;
+    const v = aliasView(ed);
+    const pages = Math.max(1, Math.ceil(v.list.length / ALIAS_PAGE));
+    ed.apage = Math.min(Math.max(1, ed.apage), pages);
+    const st = (ed.apage - 1) * ALIAS_PAGE, slice = v.list.slice(st, st + ALIAS_PAGE);
+    const total = ed.draft.aliases.length;
+    row.querySelector('.alist').innerHTML = slice.length ? slice.map(a => aliasRowHTML(id, a, ed)).join('')
+      : `<tr><td colspan="7"><p class="empty-f" data-empty>${total ? 'Tidak ada alias yang cocok dengan filter.' : 'Belum ada alias. Tambahkan dengan tombol di bawah.'}</p></td></tr>`;
+    const f = ed.afilter, filtered = v.list.length !== total;
+    row.querySelector('[data-apinfo]').textContent = v.list.length
+      ? `Menampilkan ${st + 1}–${st + slice.length} dari ${v.list.length}${filtered ? ` (difilter dari ${total})` : ''}`
+      : (total ? `0 dari ${total} alias` : '');
+    const pg = row.querySelector('.apager'); pg.classList.toggle('is-single', pages <= 1);
+    row.querySelector('[data-act="apage"][data-d="-1"]').disabled = ed.apage <= 1;
+    row.querySelector('[data-act="apage"][data-d="1"]').disabled = ed.apage >= pages;
+    // pilihan: buang alias yang sudah tidak ada
+    const have = new Set(ed.draft.aliases.map(a => a.k)); ed.sel.forEach(k => { if (!have.has(k)) ed.sel.delete(k); });
+    renderBulk(row, v);
+    row.querySelectorAll('.aquick [data-act="aquick"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === f.quick)));
+    syncForm(row);
+    if (focusSel) { const t = row.querySelector(focusSel); if (t) t.focus({ preventScroll: false }); }
+  }
+
+  function toggleAliasEditor(row, ed, k) {
+    ed.editK = ed.editK === k ? null : k;
+    if (ed.editK) Object.keys(ed.er || {}).forEach(key => { if (key.startsWith(`a:${k}:`)) ed.touched.add(key); });
+    renderAliasList(row, ed.editK ? aliasFocusSel(k) : `.arow[data-ak="${k}"] [data-act="aedit"]`);
+  }
+
+  /* Konfirmasi hapus berbentuk tooltip (popover) yang menempel di tombol hapus. Posisi fixed agar tidak terpotong tabel. */
+  function placeTip(tip, anchor) {
+    const a = anchor.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const left = Math.min(Math.max(8, a.right - w), window.innerWidth - w - 8);
+    let top = a.bottom + 8, pos = 'bottom';
+    if (top + h > window.innerHeight - 8 && a.top - h - 8 > 8) { top = a.top - h - 8; pos = 'top'; }
+    tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.dataset.pos = pos;
+    tip.style.setProperty('--ax', Math.min(Math.max(14, a.left + a.width / 2 - left), w - 14) + 'px');
+  }
+  const repositionTips = () => document.querySelectorAll('.deltip').forEach(t => { if (t._anchor && t._anchor.isConnected) placeTip(t, t._anchor); else t.remove(); });
+  window.addEventListener('scroll', repositionTips, true);
+  window.addEventListener('resize', repositionTips);
+
+  /* Bar aksi mode edit: menempel di bawah top nav; saat menempel melebar seperti top nav (lihat CSS .acc-top.is-fixed). */
+  let stuckRaf = 0, lastStick = -1;
+  function unfixBar(bar, ch) {
+    ch.classList.remove('is-fixed', 'is-stuck', 'no-anim');
+    ch.style.left = ch.style.right = ch.style.top = '';
+    bar.style.height = '';
+  }
+  function syncStuck() {
+    stuckRaf = 0;
+    const nav = document.getElementById('topnav-wrap');
+    const st = nav ? nav.offsetHeight : 0;
+    if (st !== lastStick) { document.documentElement.style.setProperty('--stick-top', st + 'px'); lastStick = st; }
+    const vw = document.documentElement.clientWidth;
+    document.querySelectorAll('.acc-bar--edit').forEach(bar => {
+      const ch = bar.querySelector('.acc-top'); if (!ch) return;
+      const r = bar.getBoundingClientRect();
+      const stuck = st > 0 && r.top <= st + 0.5;
+      const fixed = ch.classList.contains('is-fixed'), on = ch.classList.contains('is-stuck');
+      const l = r.left + 'px', rt = (vw - r.right) + 'px';
+      if (stuck && !on) {
+        clearTimeout(ch._t);
+        if (!fixed) {
+          bar.style.height = r.height + 'px';
+          ch.classList.add('is-fixed', 'no-anim');
+          ch.style.left = l; ch.style.right = rt; ch.style.top = r.top + 'px';
+          void ch.offsetWidth;
+          ch.classList.remove('no-anim');
+        }
+        ch.classList.add('is-stuck'); ch.style.left = '0px'; ch.style.right = '0px';
+      } else if (!stuck && on) {
+        ch.classList.remove('is-stuck'); ch.style.left = l; ch.style.right = rt;
+        clearTimeout(ch._t);
+        ch._t = setTimeout(() => { if (!ch.classList.contains('is-stuck')) unfixBar(bar, ch); }, reduceMotion() ? 0 : 320);
+      } else if (!stuck && fixed) { ch.style.left = l; ch.style.right = rt; }
+      if (ch.classList.contains('is-fixed')) ch.style.top = r.top + 'px';
+    });
+  }
+  const scheduleStuck = () => { if (!stuckRaf) stuckRaf = requestAnimationFrame(syncStuck); };
+  window.addEventListener('scroll', scheduleStuck, { passive: true });
+  window.addEventListener('resize', scheduleStuck);
+  scheduleStuck();
+
+  function renderDelTip(row) {
+    const ed = S.edits.get(row.dataset.o), form = row.querySelector('[data-eform]');
+    row.querySelectorAll('.deltip').forEach(t => t.remove());
+    if (!ed || !form) return;
+    let anchor = null, msg = '', kind = '';
+    if (ed.confirmDel) {
+      anchor = row.querySelector(`tr.arow[data-ak="${ed.confirmDel}"] [data-act="adel"]`);
+      msg = 'Hapus alias ini?'; kind = 'adel'; if (!anchor) ed.confirmDel = null;
+    } else if (ed.bulkDel) {
+      anchor = row.querySelector('[data-act="abulk-del"]');
+      msg = `Hapus ${ed.sel.size} alias terpilih?`; kind = 'abulk'; if (!anchor) ed.bulkDel = false;
+    }
+    row.querySelectorAll('[data-act="adel"], [data-act="abulk-del"]').forEach(b => b.setAttribute('aria-expanded', String(b === anchor)));
+    if (!anchor) return;
+    const tip = document.createElement('div');
+    tip.className = 'deltip'; tip.setAttribute('role', 'alertdialog'); tip.setAttribute('aria-label', 'Konfirmasi hapus'); tip.dataset.row = row.dataset.o;
+    tip.innerHTML = `<p>${esc(msg)}</p><div class="deltip-acts"><button class="btn btn-outline btn-xs" type="button" data-act="${kind}-no">Batal</button><button class="btn btn-danger btn-xs" type="button" data-act="${kind}-yes">Hapus</button></div>`;
+    tip._anchor = anchor;
+    form.appendChild(tip);
+    placeTip(tip, anchor);
+  }
+  function closeDelTip(row, focusAnchor) {
+    const ed = row && S.edits.get(row.dataset.o); if (!ed) return;
+    const had = row.querySelector('.deltip'), anchor = had && had._anchor;
+    ed.confirmDel = null; ed.bulkDel = false;
+    renderDelTip(row);
+    if (focusAnchor && anchor && anchor.isConnected) anchor.focus({ preventScroll: true });
+  }
+  const focusTip = row => { const b = row.querySelector('.deltip [data-act$="-no"]'); if (b) b.focus({ preventScroll: true }); };
+
+  function renderBulk(row, v) {
+    const ed = S.edits.get(row.dataset.o); if (!ed) return;
+    v = v || aliasView(ed);
+    const bar = row.querySelector('[data-abulk]'), n = ed.sel.size;
+    const all = row.querySelector('[data-aselall]');
+    const selInList = v.list.filter(a => ed.sel.has(a.k)).length;
+    all.checked = v.list.length > 0 && selInList === v.list.length;
+    all.indeterminate = selInList > 0 && selInList < v.list.length;
+    bar.hidden = n === 0;
+    if (!n) { ed.bulkDel = false; bar.innerHTML = ''; renderDelTip(row); return; }
+    const statusOpts = [...new Set([...STATUS_BASE])].map(x => `<option value="${x}">${esc(x)}</option>`).join('');
+    bar.innerHTML = `<span class="abulk-n">${n} dipilih${v.list.length > ALIAS_PAGE && selInList === v.list.length ? ' (semua hasil filter)' : ''}</span>
+         <select class="in" data-bulk="status" aria-label="Ubah status terpilih"><option value="">Ubah status…</option>${statusOpts}</select>
+         <select class="in" data-bulk="policy" aria-label="Ubah kebijakan terpilih"><option value="">Ubah kebijakan…</option>${POL_BASE.map(([x, l]) => `<option value="${x}">${l}</option>`).join('')}</select>
+         <button class="btn btn-outline btn-xs btn-text-danger" type="button" data-act="abulk-del" aria-haspopup="dialog" aria-expanded="false">Hapus terpilih</button>
+         <button class="btn btn-outline btn-xs" type="button" data-act="abulk-clear">Batal pilih</button>`;
+    renderDelTip(row);
+  }
+
+  /* Buka alias di editor inline; pindah ke halaman yang memuatnya (filter dilonggarkan bila perlu). */
+  function revealAlias(ed, k) {
+    const f = ed.afilter;
+    ed.editK = k;
+    const idx0 = aliasView(ed).list.findIndex(a => a.k === k);
+    if (idx0 < 0) { Object.assign(f, { q: '', status: '', policy: '', type: '', quick: 'all' }); }
+    const idx = aliasView(ed).list.findIndex(a => a.k === k);
+    ed.apage = Math.floor(Math.max(0, idx) / ALIAS_PAGE) + 1;
+  }
+  const aliasFocusSel = k => `.arow-ed[data-edk="${k}"] [data-af="alias"]`;
+
+  function editPanelHTML(it, ed) {
+    const e = it.enrichment, d = ed.draft, pid = String(it.id);
+    const meta = `<div class="acc-top">
+      <span class="acc-meta">${esc(it.kind || e.type || '')} · ${esc(it.id)}${it.updated_at ? ' · diubah ' + esc(it.updated_at) : ''}</span>`;
+    const typeOpts = [['person', 'person'], ['organization', 'organization'], ['location', 'location']];
+    const tierOpts = [['', '— tidak diatur —'], ['1', '1'], ['2', '2'], ['3', '3']];
+    return `<div class="acc-bar acc-bar--plain acc-bar--edit">${meta}
+        <span class="foot-n" data-footn>Belum ada perubahan</span>
+        <div class="acc-acts"><button class="btn btn-outline" type="button" data-act="ecancel">Batal</button><button class="btn btn-dark" type="button" data-act="esave" disabled>Simpan perubahan</button></div></div>
+      </div>
+      <div class="acc-content eform" role="form" aria-label="Edit entitas ${esc(e.name)}" data-eform>
+        ${it.tier === 'gold' ? `<div class="eform-warn" role="note"><i class="ph-fill ph-warning"></i><span>Entitas ini sudah divalidasi (Gold). Perubahan akan tercatat di riwayat dan mungkin perlu validasi ulang.</span></div>` : ''}
+        <section class="sec"><h4>Identitas</h4>
+          <div class="fgrid">
+            ${fld(pid, 'name', 'Nama populer', id => `<input class="in" type="text" id="${id}" data-f="name" value="${esc(d.name)}" maxlength="120" autocomplete="off">`, { req: true })}
+            ${fld(pid, 'real', 'Nama resmi', id => `<input class="in" type="text" id="${id}" data-f="real" value="${esc(d.real)}" maxlength="160" autocomplete="off">`, { req: true })}
+          </div>
+          <div class="fgrid fgrid--3" style="margin-top:12px">
+            ${fld(pid, 'type', 'Tipe entitas', id => selHTML(id, 'data-f="type"', d.type, typeOpts), { req: true })}
+            ${fld(pid, 'year', 'Tahun lahir', id => `<input class="in" type="number" inputmode="numeric" id="${id}" data-f="year" min="1900" max="${THIS_YEAR}" step="1" value="${esc(d.year)}">`, { hint: `1900–${THIS_YEAR}`, cls: 'fld-year' })}
+            ${fld(pid, 'tier', 'Tier', id => selHTML(id, 'data-f="tier"', d.tier, tierOpts), { hint: 'Prioritas 1–3 (opsional)' })}
+          </div>
+        </section>
+        <section class="sec"><h4><span>Alias (<span data-acount>${d.aliases.length}</span>)</span></h4>
+          ${aliasSkeleton(ed)}
+          <button class="btn btn-outline btn-add" type="button" data-act="aadd"><i class="ph-fill ph-plus"></i>Tambah alias</button>
+        </section>
+        <section class="sec"><h4>Catatan kualitas data</h4>
+          <div class="ros">
+            <span class="ro" title="Hanya-baca"><span>source_system</span><b>${esc(e.source_system || '—')}</b></span>
+            <span class="ro" title="Hanya-baca"><span>priority_tier</span><b>${esc(e.priority_tier != null ? e.priority_tier : '—')}</b></span>
+          </div>
+          <div style="margin-top:12px">${fld(pid, 'note', 'Catatan', id => `<textarea class="in" id="${id}" data-f="note" rows="3" maxlength="500">${esc(d.note)}</textarea>`, { hint: '<span data-notecount>0</span>/500 karakter' })}</div>
+        </section>
+        <section class="sec"><h4>Alasan perubahan</h4>
+          ${fld(pid, 'reason', 'Mengapa data ini diubah?', id => `<textarea class="in" id="${id}" data-f="reason" rows="2" placeholder="Mengapa data ini diubah?">${esc(d.reason)}</textarea>`, { req: true, hint: 'Dicatat di Riwayat lapisan.' })}
+        </section>
+        <div class="sr-only" role="status" aria-live="polite" data-live></div>
+      </div>`;
+  }
+
+  /* ---- sinkronisasi tampilan form (tanpa render ulang, supaya fokus tidak hilang) ---- */
+  function syncForm(row) {
+    const id = row.dataset.o, ed = S.edits.get(id);
+    const form = row.querySelector('[data-eform]');
+    if (!ed || !form) return;
+    const df = diff(ed), er = validate(ed, df);
+    ed.df = df; ed.er = er;
+    const vis = k => ed.touched.has(k) || ed.showAll;
+    form.querySelectorAll('.fld[data-key]').forEach(w => {
+      const k = w.dataset.key;
+      const changed = df.keys.has(k);
+      w.classList.toggle('is-changed', changed);
+      const chg = w.querySelector(':scope > label .chg, :scope > legend .chg');
+      if (chg) chg.textContent = changed ? ' (diubah)' : '';
+      const msg = er[k] && vis(k) ? er[k] : '';
+      const pe = w.querySelector(':scope > .ferr');
+      if (pe) { pe.textContent = msg; pe.hidden = !msg; }
+      const ctl = w.querySelector(':scope > [data-f], :scope > [data-af]');
+      if (ctl) {
+        ctl.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        const h = w.querySelector(':scope > .fhint');
+        const ids = [h ? h.id : '', msg && pe ? pe.id : ''].filter(Boolean).join(' ');
+        if (ids) ctl.setAttribute('aria-describedby', ids); else ctl.removeAttribute('aria-describedby');
+      }
+    });
+    const yw = form.querySelector('.fld-year'); if (yw) yw.hidden = ed.draft.type !== 'person';
+    const nc = form.querySelector('[data-notecount]'); if (nc) nc.textContent = ed.draft.note.length;
+    const ac = form.querySelector('[data-acount]'); if (ac) ac.textContent = ed.draft.aliases.length;
+    const badK = new Set(Object.keys(er).filter(k => k.startsWith('a:')).map(k => k.split(':')[1]));
+    form.querySelectorAll('tr.arow[data-ak]').forEach(c => {
+      const k = c.dataset.ak, a = ed.draft.aliases.find(x => x.k === k); if (!a) return;
+      const st = df.state.get(k);
+      c.classList.toggle('is-new', st === 'new'); c.classList.toggle('is-mod', st === 'mod');
+      const b = c.querySelector('.arow-badge'); b.hidden = !st; b.textContent = st === 'new' ? 'Baru' : 'Diubah';
+      c.querySelector('.arow-bad').hidden = !badK.has(k);
+      const set = (n, v) => { const e = c.querySelector(`[data-c="${n}"]`); if (e && e.textContent !== v) e.textContent = v; };
+      set('alias', a.alias.trim() || '(alias kosong)'); set('type', lbl(a.type) || '—'); set('status', a.status);
+      set('policy', POL[a.policy] || a.policy); set('scope', scopeTxt2(a)); set('meta', aliasMeta(a));
+    });
+    form.querySelectorAll('.arow-ed[data-edk]').forEach(c => {
+      const a = ed.draft.aliases.find(x => x.k === c.dataset.edk); if (!a) return;
+      const need = a.status !== 'accepted' || a.policy === 'hidden';
+      const rt = c.querySelector('[data-af="reason"]'); if (rt) { rt.placeholder = need ? 'Wajib diisi' : 'Opsional'; rt.setAttribute('aria-required', need ? 'true' : 'false'); }
+      c.querySelector('.dates').hidden = a.scope !== 'range';
+    });
+    const qc = { all: ed.draft.aliases.length, new: df.add, mod: df.mod, bad: badK.size };
+    Object.keys(qc).forEach(q => { const e = form.querySelector(`[data-qc="${q}"]`); if (e) e.textContent = qc[q]; });
+    const bq = form.querySelector('.seg[data-v="bad"]'); if (bq) bq.classList.toggle('has-bad', badK.size > 0);
+    const nerr = Object.keys(er).length;
+    row.querySelector('[data-footn]').textContent = (df.count ? `${df.count} perubahan` : 'Belum ada perubahan') + (df.count && nerr ? ` · ${nerr} isian perlu diperbaiki` : '');
+    const sv = row.querySelector('[data-act="esave"]');
+    sv.disabled = !df.count || nerr > 0 || ed.saving;
+    const state = ed.saving ? 'saving' : 'idle';
+    if (sv.dataset.state !== state) { sv.dataset.state = state; sv.innerHTML = ed.saving ? '<span class="spin" aria-hidden="true"></span>Menyimpan…' : 'Simpan perubahan'; }
+    row.querySelectorAll('[data-act="ecancel"]').forEach(b => { b.disabled = ed.saving; });
+  }
+  const live = (row, msg) => { const l = row.querySelector('[data-live]'); if (l) l.textContent = msg; };
+
+
+  /* Ganti isi panel dengan transisi tinggi yang halus. */
+  function swapPanel(row, fn) {
+    const inner = row.querySelector('.acc-inner');
+    if (!inner || reduceMotion() || !row.classList.contains('is-open')) { fn(); return; }
+    const h0 = inner.getBoundingClientRect().height;
+    inner.style.transition = 'none'; inner.style.height = h0 + 'px';
+    fn();
+    const h1 = [...inner.children].reduce((s, c) => s + c.getBoundingClientRect().height, 0);
+    inner.getBoundingClientRect();
+    inner.style.transition = 'height 0.22s ease'; inner.style.height = h1 + 'px';
+    let done = false;
+    const end = () => { if (done) return; done = true; inner.style.height = ''; inner.style.transition = ''; inner.removeEventListener('transitionend', onEnd); };
+    const onEnd = ev => { if (ev.target === inner && ev.propertyName === 'height') end(); };
+    inner.addEventListener('transitionend', onEnd);
+    setTimeout(end, 320);
+  }
+
+  function focusEditBtn(row) { const b = row.querySelector('[data-act="edit"]'); if (b) b.focus({ preventScroll: true }); }
+
+  function startEdit(row) {
+    const it = findItem(row.dataset.o);
+    if (!it || S.edits.has(it.id)) return;
+    const m = buildModel(it);
+    S.edits.set(it.id, { orig: clone(m), draft: m, touched: new Set(), showAll: false, confirmDel: null, confirm: null, saving: false,
+      apage: 1, editK: null, sel: new Set(), bulkDel: false, afilter: { q: '', status: '', policy: '', type: '', quick: 'all' } });
+    swapPanel(row, () => fillPanel(row, true));
+    scheduleStuck();
+    const n = row.querySelector('[data-f="name"]');
+    if (n) n.focus({ preventScroll: true });
+  }
+
+  function exitEdit(row) {
+    S.edits.delete(row.dataset.o);
+    swapPanel(row, () => fillPanel(row, true));
+    focusEditBtn(row);
+  }
+
+  /* Konfirmasi "perubahan belum disimpan" berbentuk modal (<dialog>): fokus terkunci, Esc / klik latar = Lanjut mengedit. */
+  function discardDialog() {
+    let d = $('discard-dlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'discard-dlg'; d.className = 'dlg';
+    d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-labelledby', 'discard-t'); d.setAttribute('aria-describedby', 'discard-d');
+    d.innerHTML = `<h3 id="discard-t">Buang perubahan?</h3>
+      <p id="discard-d">Perubahan belum disimpan. Jika dibuang, semua isian yang sudah diubah akan hilang.</p>
+      <div class="dlg-acts"><button class="btn btn-outline" type="button" data-dlg="buang">Buang</button><button class="btn btn-dark" type="button" data-dlg="lanjut" autofocus>Lanjut mengedit</button></div>`;
+    document.body.appendChild(d);
+    const choose = c => {
+      const row = rowEl(d.dataset.row);
+      d.close();
+      if (!row) return;
+      if (c === 'buang') doDiscard(row);
+      else { hideConfirm(row); const f = row.querySelector('[data-f="name"]'); if (f) f.focus({ preventScroll: true }); }
+    };
+    d.addEventListener('click', ev => { const b = ev.target.closest('[data-dlg]'); if (b) choose(b.dataset.dlg); else if (ev.target === d) choose('lanjut'); });
+    d.addEventListener('cancel', ev => { ev.preventDefault(); choose('lanjut'); });
+    return d;
+  }
+  function askDiscard(row, proceed) {
+    const ed = S.edits.get(row.dataset.o);
+    if (!ed) { if (proceed) proceed(); return; }
+    ed.confirm = { proceed: proceed || null };
+    const d = discardDialog();
+    d.dataset.row = row.dataset.o;
+    if (!d.open) d.showModal();
+  }
+  function hideConfirm(row) {
+    const ed = S.edits.get(row.dataset.o); if (ed) ed.confirm = null;
+  }
+  function doDiscard(row) {
+    const ed = S.edits.get(row.dataset.o);
+    const p = ed && ed.confirm && ed.confirm.proceed;
+    S.edits.delete(row.dataset.o);
+    if (p) { const inner = row.querySelector('.acc-inner'); if (inner) inner.dataset.ready = ''; p(); }
+    else { swapPanel(row, () => fillPanel(row, true)); focusEditBtn(row); }
+  }
+  function cancelEdit(row) {
+    const ed = S.edits.get(row.dataset.o);
+    if (ed && isDirty(ed)) askDiscard(row, null); else exitEdit(row);
+  }
+
+  /* Baris yang sedang diedit dan belum disimpan (bila ada). */
+  function dirtyRow() {
+    for (const [id, ed] of S.edits) { const r = rowEl(id); if (r && S.openIds.has(id) && isDirty(ed)) return r; }
+    return null;
+  }
+  function guard(proceed) {
+    const r = dirtyRow();
+    if (r) askDiscard(r, proceed); else proceed();
+  }
+
+  function trySave(row) {
+    const id = row.dataset.o, ed = S.edits.get(id);
+    if (!ed || ed.saving) return;
+    const df = diff(ed), er = validate(ed, df);
+    const keys = Object.keys(er);
+    if (keys.length) {
+      ed.showAll = true; syncForm(row);
+      live(row, `${keys.length} isian perlu diperbaiki.`);
+      const w = [...row.querySelectorAll('.fld[data-key]')].find(x => er[x.dataset.key] && x.querySelector(':scope > [data-f], :scope > [data-af]'));
+      const c = w && w.querySelector(':scope > [data-f], :scope > [data-af]'); if (c) c.focus();
+      return;
+    }
+    if (!df.count) return;
+    ed.saving = true; syncForm(row); live(row, 'Menyimpan perubahan…');
+    setTimeout(() => commitEdit(id), 600);
+  }
+
+  function commitEdit(id) {
+    const it = findItem(id), ed = S.edits.get(id);
+    if (!it || !ed) return;
+    const d = ed.draft, df = diff(ed), e = it.enrichment;
+    e.name = d.name.trim(); e.real_formal_name = d.real.trim();
+    if (e.identity) { e.identity.short_name = e.name; e.identity.official_name = e.real_formal_name; }
+    if (d.type !== ed.orig.type) { e.type = d.type; it.kind = d.type; }
+    if (d.type === 'person' && !eq(d.year, ed.orig.year)) {
+      const rest = e.birthdate ? String(e.birthdate).slice(4) : (e.metadata && e.metadata.birth_date ? String(e.metadata.birth_date).slice(4) : '-01-01');
+      e.birthdate = d.year === '' ? null : d.year + rest;
+      if (e.metadata && e.metadata.birth_date) e.metadata.birth_date = d.year === '' ? null : d.year + String(e.metadata.birth_date).slice(4);
+    }
+    if (!eq(d.tier, ed.orig.tier)) e.tier = d.tier === '' ? null : Number(d.tier);
+    if (!eq(d.note, ed.orig.note)) { if (d.note.trim()) e.quality_note = d.note.trim(); else delete e.quality_note; }
+    e.alias_detail = d.aliases.map(a => {
+      const o = a._o ? clone(a._o) : {};
+      o.alias = a.alias.trim(); o.type = a.type; o.status = a.status; o.display_policy = a.policy;
+      const b = ed.orig.aliases.find(x => x.k === a.k);
+      o.reason = a.reason.trim() || (a._o && /^Source:/i.test(a._o.reason || '') ? a._o.reason : '') || (a._o ? '' : 'Ditambahkan manual');
+      const ots = (a._o && a._o.time_scope) || {};
+      if (a.scope === 'timeless') {
+        if (b && b.scope === 'range' || !a._o) o.time_scope = { scope: 'timeless', note: 'Tidak terikat jabatan/periode.' };
+      } else {
+        const wasRange = !!ots.scope && ots.scope !== 'timeless';
+        const ts = wasRange ? { ...ots } : { scope: 'period_bound' };
+        if (!b || b.scope !== 'range' || !eq(a.from, b.from)) ts.from = a.from || null;
+        if (!b || b.scope !== 'range' || !eq(a.to, b.to)) ts.to = a.to || null;
+        ts.is_current = !ts.to;
+        o.time_scope = ts;
+      }
+      return o;
+    });
+    e.alias = e.alias_detail.map(a => a.alias);
+    if (e.identity && Array.isArray(e.identity.aliases)) { const keep = new Set(e.alias); e.identity.aliases = e.identity.aliases.filter(r => keep.has(r.alias)); }
+    it.updated_at = nowStamp();
+    it.history = [...(it.history || []), { at: nowStamp(), act: `Diedit: ${df.labels.join(', ')}`, reason: d.reason.trim() }];
+    panelCache.delete(it);
+    S.edits.delete(id);
+    refreshChrome();
+    const row = rowEl(id);
+    if (row) {
+      swapPanel(row, () => { row.querySelector('.row-head').innerHTML = rowHeadHTML(it); fillPanel(row, true); });
+      focusEditBtn(row);
+    }
+    toast('Perubahan disimpan');
+  }
+
+  /* ---- event form ---- */
+  document.addEventListener('input', ev => {
+    const t = ev.target, row = rowOf(t);
+    if (!row || !t.closest('[data-eform]')) return;
+    const ed = S.edits.get(row.dataset.o); if (!ed) return;
+    if (t.dataset.fa) { ed.afilter[t.dataset.fa] = t.value; ed.apage = 1; renderAliasList(row); return; }
+    if (t.dataset.asel !== undefined) {
+      const k = t.closest('.arow').dataset.ak;
+      if (t.checked) ed.sel.add(k); else ed.sel.delete(k);
+      ed.bulkDel = false; renderBulk(row); return;
+    }
+    if (t.dataset.aselall !== undefined) {
+      const list = aliasView(ed).list;
+      if (t.checked) list.forEach(a => ed.sel.add(a.k)); else list.forEach(a => ed.sel.delete(a.k));
+      ed.bulkDel = false; renderAliasList(row); return;
+    }
+    if (t.dataset.bulk) {
+      if (!t.value) return;
+      const f = t.dataset.bulk === 'status' ? 'status' : 'policy';
+      let n = 0;
+      ed.draft.aliases.forEach(a => { if (ed.sel.has(a.k) && a[f] !== t.value) { a[f] = t.value; n++; } });
+      renderAliasList(row);
+      live(row, `${n} alias diubah.`);
+      return;
+    }
+    if (t.dataset.f) { ed.draft[t.dataset.f] = t.value; ed.touched.add(t.dataset.f); }
+    else if (t.dataset.af) {
+      const card = t.closest('[data-edk], tr.arow'), a = card && ed.draft.aliases.find(x => x.k === (card.dataset.edk || card.dataset.ak));
+      if (!a) return;
+      a[t.dataset.af] = t.value;
+      ed.touched.add(`a:${a.k}:${t.dataset.af}`);
+    } else return;
+    syncForm(row);
+  });
+  /* Batal alias baru: jangan ambil fokus dari input, supaya pesan error blur tidak menggeser tombol sebelum klik selesai. */
+  document.addEventListener('mousedown', ev => { if (ev.target.closest && ev.target.closest('[data-act="acancel"]')) ev.preventDefault(); });
+  document.addEventListener('focusout', ev => {
+    const t = ev.target, row = rowOf(t);
+    if (!row || !t.closest || !t.closest('[data-eform]') || !(t.dataset.f || t.dataset.af)) return;
+    const ed = S.edits.get(row.dataset.o), w = t.closest('.fld[data-key]');
+    if (!ed || !w) return;
+    ed.touched.add(w.dataset.key);
+    syncForm(row);
+  });
 
   /* ---------- toast / export / import ---------- */
   let tt;
@@ -14488,28 +15288,72 @@
       toggleRow(rowOf(head));
       return;
     }
+    const openTip = document.querySelector('.deltip');
+    if (openTip && !ev.target.closest('.deltip') && !ev.target.closest('[data-act="adel"], [data-act="abulk-del"]')) closeDelTip(rowEl(openTip.dataset.row));
+    const arow = ev.target.closest('tr.arow[data-ak]');
+    if (arow && !ev.target.closest('button, input, select, textarea, a, label')) {
+      const frow = rowOf(arow), fed = frow && S.edits.get(frow.dataset.o);
+      if (fed) { toggleAliasEditor(frow, fed, arow.dataset.ak); return; }
+    }
     const t = ev.target.closest('button, [data-tier], [data-view], [data-k]');
     if (!t) return;
-    if (t.dataset.view) { S.view = t.dataset.view; render(); return; }
-    if (t.dataset.tier) { S.view = 'catalog'; S.tier = t.dataset.tier; S.kind = 'all'; S.page = 1; render(); return; }
-    if (t.dataset.k) { S.kind = t.dataset.k; S.page = 1; render(); return; }
+    if (t.dataset.view) { guard(() => { S.view = t.dataset.view; render(); }); return; }
+    if (t.dataset.tier) { guard(() => { S.view = 'catalog'; S.tier = t.dataset.tier; S.kind = 'all'; S.page = 1; render(); }); return; }
+    if (t.dataset.k) { guard(() => { S.kind = t.dataset.k; S.page = 1; render(); }); return; }
     const row = rowOf(t);
     if (t.dataset.tab && row) { setTab(row, t.dataset.tab); return; }
-    if (t.dataset.mv && row) { move(row.dataset.o, t.dataset.mv); return; }
+    if (t.dataset.mv && row) { confirmMove(row.dataset.o, t.dataset.mv); return; }
     if (t.dataset.act && row) {
-      const id = row.dataset.o;
-      if (t.dataset.act === 'edit') { S.editIds.add(id); fillPanel(row, true); const ta = row.querySelector('.json-editor'); if (ta) ta.focus({ preventScroll: true }); }
-      else if (t.dataset.act === 'ecancel') { S.editIds.delete(id); fillPanel(row, true); const b = row.querySelector('[data-act="edit"]'); if (b) b.focus({ preventScroll: true }); }
-      else if (t.dataset.act === 'esave') saveEdit(row);
+      const id = row.dataset.o, ed = S.edits.get(id), act = t.dataset.act;
+      if (act === 'edit') startEdit(row);
+      else if (act === 'ecancel') cancelEdit(row);
+      else if (act === 'esave') trySave(row);
+      else if (act === 'aadd' && ed) {
+        const a = { k: uid(), alias: '', type: aliasTypeOptions().includes('person') ? 'person' : '', status: 'accepted', policy: 'show', scope: 'timeless', from: '', to: '', reason: '', _o: null };
+        ed.draft.aliases.push(a);
+        revealAlias(ed, a.k);
+        renderAliasList(row, aliasFocusSel(a.k));
+        const c = row.querySelector(`.arow-ed[data-edk="${a.k}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+      }
+      else if (act === 'aedit' && ed) { toggleAliasEditor(row, ed, t.closest('.arow').dataset.ak); }
+      else if (act === 'acancel' && ed) {
+        const k = ed.editK, i = ed.draft.aliases.findIndex(x => x.k === k);
+        if (i >= 0) ed.draft.aliases.splice(i, 1);
+        ed.editK = null; ed.sel.delete(k);
+        renderAliasList(row, '[data-act="aadd"]');
+        live(row, 'Penambahan alias dibatalkan.');
+      }
+      else if (act === 'adone' && ed) { const k = ed.editK; ed.editK = null; renderAliasList(row, `.arow[data-ak="${k}"] [data-act="aedit"]`); }
+      else if (act === 'apage' && ed) { ed.apage += Number(t.dataset.d); ed.editK = null; renderAliasList(row); const w = row.querySelector('.atbl'); if (w) w.scrollIntoView({ block: 'nearest' }); }
+      else if (act === 'aquick' && ed) { ed.afilter.quick = t.dataset.v; ed.apage = 1; renderAliasList(row); }
+      else if (act === 'abulk-del' && ed) { ed.bulkDel = !ed.bulkDel; ed.confirmDel = null; renderDelTip(row); if (ed.bulkDel) focusTip(row); }
+      else if (act === 'abulk-no' && ed) { closeDelTip(row, true); }
+      else if (act === 'abulk-clear' && ed) { ed.sel.clear(); ed.bulkDel = false; renderAliasList(row); }
+      else if (act === 'abulk-yes' && ed) {
+        const n = ed.sel.size;
+        ed.draft.aliases = ed.draft.aliases.filter(a => !ed.sel.has(a.k));
+        if (ed.sel.has(ed.editK)) ed.editK = null;
+        ed.sel.clear(); ed.bulkDel = false; renderAliasList(row, '[data-act="aadd"]');
+        live(row, `${n} alias dihapus.`);
+      }
+      else if (act === 'adel' && ed) { const k = t.closest('.arow').dataset.ak; ed.confirmDel = ed.confirmDel === k ? null : k; ed.bulkDel = false; renderDelTip(row); if (ed.confirmDel) focusTip(row); }
+      else if (act === 'adel-no' && ed) { closeDelTip(row, true); }
+      else if (act === 'adel-yes' && ed) {
+        const k = ed.confirmDel, i = ed.draft.aliases.findIndex(x => x.k === k);
+        ed.confirmDel = null; if (i >= 0) ed.draft.aliases.splice(i, 1);
+        if (ed.editK === k) ed.editK = null; ed.sel.delete(k);
+        renderAliasList(row, '[data-act="aadd"]');
+        live(row, 'Alias dihapus.');
+      }
       return;
     }
     if (t.dataset.action === 'export') { doExport(); return; }
     if (t.dataset.action === 'import') { doImport(); return; }
-    if (t.dataset.action === 'graph') { S.view = 'overview'; render(); return; }
+    if (t.dataset.action === 'graph') { guard(() => { S.view = 'overview'; render(); }); return; }
     switch (t.id) {
-      case 'prev': if (S.page > 1) { S.page--; render(); } break;
-      case 'next': S.page++; render(); break;
-      case 'sort-btn': S.sort = S.sort === 'asc' ? 'desc' : 'asc'; render(); break;
+      case 'prev': if (S.page > 1) guard(() => { S.page--; render(); }); break;
+      case 'next': guard(() => { S.page++; render(); }); break;
+      case 'sort-btn': guard(() => { S.sort = S.sort === 'asc' ? 'desc' : 'asc'; render(); }); break;
       case 'btn-export': doExport(); break;
       case 'btn-import': doImport(); break;
     }
@@ -14535,16 +15379,32 @@
       setTab(rowOf(e.target), tabs[i].dataset.tab, true);
       return;
     }
+    const frow = e.target && e.target.closest && e.target.closest('[data-eform]') ? rowOf(e.target) : null;
+    if (frow && e.key === 'Enter') {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); trySave(frow); return; }
+      if (e.target.tagName === 'INPUT') { e.preventDefault(); return; }   // Enter di input tidak men-submit
+    }
     if (e.key === 'Escape') {
       const row = rowOf(document.activeElement);
       if (!row || !S.openIds.has(row.dataset.o)) return;
-      if (S.editIds.has(row.dataset.o)) { S.editIds.delete(row.dataset.o); fillPanel(row, true); const b = row.querySelector('[data-act="edit"]'); if (b) b.focus({ preventScroll: true }); return; }
+      if (S.edits.has(row.dataset.o)) {
+        const ed = S.edits.get(row.dataset.o);
+        if (ed.saving) return;
+        e.preventDefault();                         // cegah close-request bawaan menutup modal yang baru dibuka
+        if (row.querySelector('.deltip')) { closeDelTip(row, true); return; }
+        if (ed.confirm) { hideConfirm(row); const f = row.querySelector('[data-f="name"]'); if (f) f.focus({ preventScroll: true }); } else cancelEdit(row);
+        return;
+      }
       closeRow(row);
       row.querySelector('.row-head').focus({ preventScroll: true });
     }
   });
 
-  $('q').addEventListener('input', e => { S.q = e.target.value; S.page = 1; if (S.view !== 'catalog') S.view = 'catalog'; render(); });
+  $('q').addEventListener('input', e => {
+    const v = e.target.value;
+    if (dirtyRow()) e.target.value = S.q;               // tahan dulu sampai pilihan Buang / Lanjut mengedit
+    guard(() => { e.target.value = v; S.q = v; S.page = 1; if (S.view !== 'catalog') S.view = 'catalog'; render(); });
+  });
   $('imp').addEventListener('change', async e => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -14554,10 +15414,12 @@
     if (!Array.isArray(raw)) raw = [raw];
     const items = norm(raw.filter(r => r && (r.enrichment || r.name || r.identity)), 'bronze')
       .map(i => ({ ...i, tier: 'bronze', source: 'import', validation: null, history: [{ at: nowStamp(), act: 'Diimpor ke Bronze' }] }));
-    S.bronze = [...items, ...S.bronze];
-    S.view = 'catalog'; S.tier = 'bronze'; S.kind = 'all'; S.page = 1;
-    render();
-    toast(`${items.length} entitas masuk ke Bronze`);
+    guard(() => {
+      S.bronze = [...items, ...S.bronze];
+      S.view = 'catalog'; S.tier = 'bronze'; S.kind = 'all'; S.page = 1;
+      render();
+      toast(`${items.length} entitas masuk ke Bronze`);
+    });
   });
 
   initData();
