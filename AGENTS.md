@@ -86,6 +86,10 @@ Sebelum membuat widget/section/halaman baru di `mockup/web-html/`, **cari widget
 - Komponen lintas halaman: `<filter-context>` ([`components/filter-context.js`](mockup/web-html/components/filter-context.js)) dan `<stat-card>` ([`components/stat-card.js`](mockup/web-html/components/stat-card.js))
 - Semua warna wajib dari token design system; class referensi tidak boleh di-rename.
 
+## HTML UI Output (WAJIB)
+
+Setiap hasil pembuatan HTML UI baru disimpan di folder `mockup/<nama-ui>/` di root project (contoh: `mockup/mailpulse/`), bukan di dalam `design/`. File design system (token, `DESIGN.md`, `brand-guideline.html`) tetap di `design/{platform}/{theme}/`.
+
 ## Forbidden Rules
 
 - **Never read or explore any files inside `mockup/`** unless the user explicitly asks. HTML previews in `mockup/` are output artifacts — treat them as opaque.

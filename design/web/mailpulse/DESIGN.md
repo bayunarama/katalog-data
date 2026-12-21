@@ -108,6 +108,70 @@ Example: `bg-primary text-primary-fg`, `bg-secondary-light text-secondary-light-
 
 ---
 
+---
+
+## Iconography — Phosphor Fill
+
+**Library:** Phosphor Icons — **Fill weight only**, vendored locally at `assets/phosphor/style.css` + `assets/phosphor/Phosphor-Fill.woff2`.
+
+**Markup**
+
+```html
+<i class="ph-fill ph-{name}" aria-hidden="true"></i>
+```
+
+**Rules**
+
+- Every icon in MailPulse uses the `ph-fill` weight. Never mix Regular, Bold, Duotone, Thin or Light weights, and never use inline stroke SVGs as UI icons (the relation graph in the Overview view is a data visualization, not an icon).
+- Size with CSS `font-size`, not width/height: 10px alias/trigger bolt; 11px chips, delta trend, breadcrumb caret; 12px refresh and breadcrumb separator; 13px sidebar nav, search, sort button, KPI tile glyph, detail chevron; 14px button icons and row menu; 15px bell; 16px KPI menu dots; 17px template strip; 20px row icon tiles; 26px+ empty-state/display icons.
+- Color inherits `currentColor`: controls and nav `#6B7280` / `#5B6470`; active nav `#4B5563`; muted icons `#9CA3AF`; trigger/alias-tag bolt `#8B7CF6`; icons inside filled KPI tiles are white; icons inside pastel row tiles use their saturated hue (`#6F4AF9` lavender, `#F9931F` peach, `#4A92FA` blue, `#0FA98A` mint).
+- Decorative icons are `aria-hidden="true"`; icon-only buttons always carry `aria-label`.
+- Phosphor Fill has no duotone; keep the MailPulse personality by pairing a pastel 35px tile with one saturated Fill glyph, never by stacking two icons.
+
+**Icon Map**
+
+| Area | Usage | Phosphor Fill class |
+|---|---|---|
+| Breadcrumb | Workspace grid | `ph-squares-four` |
+| Breadcrumb | Separator / next | `ph-caret-right` |
+| Top bar | Search | `ph-magnifying-glass` |
+| Top bar | Notifications | `ph-bell` |
+| Sidebar / MailPulse | Overview / Analytics | `ph-squares-four` / `ph-chart-bar` |
+| Sidebar / MailPulse | Audience / Subscribers | `ph-user` / `ph-users` |
+| Sidebar / MailPulse | Campaigns | `ph-paper-plane-tilt` |
+| Sidebar / MailPulse | Content / Reports | `ph-file-text` |
+| Sidebar / MailPulse | Engagement | `ph-chart-bar` |
+| Sidebar / MailPulse | Revenue | `ph-currency-dollar` |
+| Sidebar / MailPulse | Automations | `ph-star` |
+| Sidebar / MailPulse | Segments / Integrations | `ph-funnel` |
+| Sidebar / MailPulse | Learn | `ph-heart` |
+| Sidebar / MailPulse | Help Center / Settings | `ph-warning` / `ph-gear` |
+| Sidebar / Katalog | Overview / Katalog | `ph-squares-four` / `ph-file-text` |
+| Sidebar / Katalog | Graph relasi | `ph-share-network` |
+| Sidebar / Katalog | Ekspor lapisan | `ph-stack` |
+| Sidebar / Katalog | Impor JSON | `ph-file-text` |
+| Header actions | Templates / Import | `ph-stack` |
+| Header actions | New automation / Export | `ph-lightning` |
+| KPI strip | Automations | `ph-share-network` |
+| KPI strip | Emails sent | `ph-paper-plane-tilt` |
+| KPI strip | Open rate | `ph-envelope-simple` |
+| KPI strip | Revenue | `ph-bag` |
+| KPI strip | Katalog | Bronze `ph-stack`, Silver `ph-users`, Gold `ph-star`, Cakupan `ph-chart-bar` |
+| KPI controls | Delta / Refresh / Menu | `ph-trend-up` / `ph-arrows-clockwise` / `ph-dots-three` |
+| List header | Sort | `ph-arrows-down-up` |
+| Rows / MailPulse | Welcome series | `ph-user-plus` |
+| Rows / MailPulse | Paid onboarding | `ph-crown-simple` |
+| Rows / MailPulse | Re-engagement | `ph-arrows-clockwise` |
+| Rows / MailPulse | Upgrade nudge | `ph-rocket-launch` |
+| Rows / MailPulse | Win-back | `ph-hand-heart` |
+| Rows / MailPulse | Anniversary | `ph-gift` |
+| Rows / Katalog | Person / Organization / Location | `ph-user` / `ph-buildings` / `ph-map-pin` |
+| Rows / Katalog | Alias tag bolt | `ph-lightning` |
+| Rows / both | Detail / menu | `ph-caret-right` / `ph-dots-three` |
+| Template strip | Sparkle / Referral / Birthday / Trial | `ph-sparkle` / `ph-user-plus` / `ph-gift` / `ph-crown-simple` |
+
+---
+
 ## Spacing & Layout
 
 **Base unit:** `spacing-2` (8px)
@@ -129,14 +193,14 @@ Example: `bg-primary text-primary-fg`, `bg-secondary-light text-secondary-light-
 
 `bg-primary text-font-on-accent font-sans text-body-sm font-semibold px-4 h-[29px]`
 
-Hover → `hover:bg-primary-bold`. Dark graphite pill with vertical gradient (#585858 → #1A1A1A), white 13px semibold text, 14px lightning icon and soft 0 6px 14px rgb(0 0 0 / .18) shadow. Only one per screen: 'New automation'.
+Hover → `hover:bg-primary-bold`. Dark graphite pill with vertical gradient (#585858 → #1A1A1A), white 13px semibold text, 14px `ph-lightning` icon and soft 0 6px 14px rgb(0 0 0 / .18) shadow. Only one per screen: 'New automation'.
 
 ### Border Button
 **Role:** Secondary actions, cancel, adjacent controls
 
 `bg-background-primary border border-border-primary text-font-primary px-4 h-[29px]`
 
-White pill with 1px #E7E7E7 border, 13px medium #6B7280 text and 14px layers icon; e.g. 'Templates'.
+White pill with 1px #E7E7E7 border, 13px medium #6B7280 text and 14px `ph-stack` icon; e.g. 'Templates'.
 
 ### Destructive Button
 **Role:** Delete, remove, terminate operations
@@ -278,7 +342,7 @@ Pill segmented tabs: All 6 / Active 4 / Paused 1 / Drafts 1 in a #F4F4F4 well; t
 - Apply `primary` exclusively to primary actions, active states, and key data highlights.
 - Use Geist: 18px/600 for the page title, 14px/600 for row titles, 13px/500 for body, 12px/400 for supporting copy, and 24px/600 for KPI numerals.
 - Use radius 12px for the main workspace panel, 12px for automation rows, 10px for sidebar active rows and icon buttons, 8px for KPI icon tiles and segmented pills, and full pills for badges, triggers and toggles.
-- Use one 14–16px outline/fill icon family (Phosphor-style) in #6B7280 for sidebar and controls; colored icons appear only inside 20px KPI tiles and 36px pastel row tiles.
+- Use Phosphor Fill (`ph-fill`) at 13–14px in #6B7280 / #5B6470 for sidebar and controls; colored Fill icons appear only inside 20px KPI tiles and 35px pastel row tiles.
 - Keep to three surface tones per view: #F3F3F3 canvas, #FFFFFF panel/rows, and #F4F4F4 wells; use #E9E9E9 only for the active sidebar row.
 - Use `text-font-secondary` for all secondary text — captions, table headers, label copy, placeholder text.
 
@@ -323,7 +387,7 @@ All depth is expressed through background color steps — no `shadow-*` on cards
 
 ## Layout
 
-The app is a full-viewport two-column shell on a #F3F3F3 mist canvas: a fixed 240px sticky sidebar on the left and a fluid workspace with 24px top padding and a 32px right gutter (at a 1333px viewport this resolves to a 1061px panel; at 2000px it resolves to a 1728px panel). The sidebar holds a 20px black rounded logo tile with a 15.5px/700 'MailPulse' wordmark at 40px from the left and 24px from the top, then grouped navigation (MAIN MENU, MANAGE, RESOURCES, SETTINGS) with 11.5px uppercase #9CA3AF group labels, 32px-high rows (10px radius, 13px icons), and an active row filled #E9E9E9 with #0A0A0A semibold text. The workspace starts with a 29px-high top bar 24px from the top: a grid icon + 'Workspace › Automations' breadcrumb on the left (13px muted / 14.8px medium slate) and a 134×29px white Search pill, 28px white bell button and 28px rounded avatar on the right. Below it, the white workspace panel spans from the sidebar edge (x=240) to 32px from the right viewport edge, with a 1px #E7E7E7 border, 12px radius and min-height `calc(100vh - 111px)`. Its 84px header carries the 18.8px/600 page title and 13.5px/500 subtitle on the left and a white 'Templates' pill plus dark graphite gradient 'New automation' pill (29px high, full radius) on the right. A 150px KPI strip follows, split into four equal columns by 1px #EDEDED vertical rules and bordered top/bottom, each with a 20px colored icon tile, 14.2px/500 label, three-dot menu, 24px/600 value aligned with the label, mint delta badge (#E3FFF7 / #00A878, 20px high), dashed #E5E5E5 divider and 50px footer with 12px refresh icons and centered 12.2px note. The list header is 68px tall with 'Your automations' (14px/600) + 12px subtitle on the left and the segmented filter (All 6 / Active 4 / Paused 1 / Drafts 1) + 150px 'Sort: Most entered' button on the right. Six 64px automation rows follow with 7px gaps; each row is a 1008px-wide white card (12px radius, 1px #ECECEC border) laid out as a 35px pastel icon tile, 316px text block (14px/600 title + 12.3px subtitle), 216px trigger column (24px pill), 105px step-dot column (8px rounded squares + 11.5px caption), three 56px metric columns (12px label / 13px semibold value), 72px status column (24px pill), 27×16px toggle and 14px three-dot menu. The list ends with a 56px 'Start from a template' strip (15px below the last row) with three 23px suggestion chips and a 'Browse all ›' link, then 28px of panel bottom padding.
+The app is a full-viewport two-column shell on a #F3F3F3 mist canvas: a fixed 240px sticky sidebar on the left and a fluid workspace with 24px top padding and a 32px right gutter (at a 1333px viewport this resolves to a 1061px panel; at 2000px it resolves to a 1728px panel). The sidebar holds a 20px black rounded logo tile with a 15.5px/700 'MailPulse' wordmark at 40px from the left and 24px from the top, then grouped navigation (MAIN MENU, MANAGE, RESOURCES, SETTINGS) with 11.5px uppercase #9CA3AF group labels, 32px-high rows (10px radius, 13px icons), and an active row filled #E9E9E9 with #0A0A0A semibold text. The workspace starts with a 29px-high top bar 24px from the top: a grid icon + 'Workspace › Automations' breadcrumb on the left (13px muted / 14.8px medium slate) and a 134×29px white Search pill, 28px white bell button and 28px rounded avatar on the right. Below it, the white workspace panel spans from the sidebar edge (x=240) to 32px from the right viewport edge, with a 1px #E7E7E7 border, 12px radius and min-height `calc(100vh - 111px)`. Its 84px header carries the 18.8px/600 page title and 13.5px/500 subtitle on the left and a white 'Templates' pill plus dark graphite gradient 'New automation' pill (29px high, full radius) on the right. A 150px KPI strip follows, split into four equal columns by 1px #EDEDED vertical rules and bordered top/bottom, each with a 20px colored icon tile with white Phosphor Fill glyph, 14.2px/500 label, three-dot menu, 24px/600 value aligned with the label, mint delta badge (#E3FFF7 / #00A878, 20px high), dashed #E5E5E5 divider and 50px footer with 12px `ph-arrows-clockwise` icons and centered 12.2px note. The list header is 68px tall with 'Your automations' (14px/600) + 12px subtitle on the left and the segmented filter (All 6 / Active 4 / Paused 1 / Drafts 1) + 150px 'Sort: Most entered' button on the right. Six 64px automation rows follow with 7px gaps; each row is a 1008px-wide white card (12px radius, 1px #ECECEC border) laid out as a 35px pastel icon tile, 316px text block (14px/600 title + 12.3px subtitle), 216px trigger column (24px pill), 105px step-dot column (8px rounded squares + 11.5px caption), three 56px metric columns (12px label / 13px semibold value), 72px status column (24px pill), 27×16px toggle and 14px three-dot menu. The list ends with a 56px 'Start from a template' strip (15px below the last row) with three 23px suggestion chips and a 'Browse all ›' link, then 28px of panel bottom padding.
 
 **Page width rule:**
 - **Full width** — pages with large map canvas (Mapbox, geospatial, fullscreen chart). No max-width on `<main>` or content wrapper.
@@ -362,7 +426,7 @@ Tooltip container: Panel Card style — `bg-background-secondary border border-b
 
 ## MailPulse Screen Blueprint — Reference Implementation
 
-> **Canonical visual reference:** [`preview/automations-reference.html`](preview/automations-reference.html) — a pixel-matched 1333×972 CSS (2000×1458 @1.5×) rebuild of the supplied MailPulse / Automations screenshot. The product page using the same MailPulse styling with Katalog Entitas content lives in [`preview/katalog.html`](preview/katalog.html); `preview/automations.html` redirects there. When this document and the screenshot reference disagree, the reference and the supplied screenshot win.
+> **Canonical visual reference:** [`mockup/mailpulse/automations-reference.html`](../../mockup/mailpulse/automations-reference.html) — a pixel-matched 1333×972 CSS (2000×1458 @1.5×) rebuild of the supplied MailPulse / Automations screenshot. The product page using the same MailPulse styling with Katalog Entitas content lives in [`mockup/mailpulse/katalog.html`](../../mockup/mailpulse/katalog.html); `mockup/mailpulse/automations.html` redirects there. When this document and the screenshot reference disagree, the reference and the supplied screenshot win.
 
 ### Exact Screenshot Tokens
 
@@ -421,15 +485,15 @@ Tooltip container: Panel Card style — `bg-background-secondary border border-b
 
 **2. Top bar** — Breadcrumb: 11px 4-square grid icon #A3A3A3, 13px #9CA3AF 'Workspace', 12px chevron #6B7280, 14.8px/500 #475569 current page. Right: 134×29px search pill, 28px bell square, 28px avatar (8px radius). All white controls carry 1px #ECECEC border and soft `0 1px 2px rgba(16,24,40,.04)` shadow.
 
-**3. Workspace panel header** — 84px tall. Left: page title 18.8px/600 letter-spacing -0.01em + subtitle 13.5px/500 #6B7280 with 9px gap. Right: 'Templates' white pill (29px, full radius, 1px #E7E7E7 border, 14px layers icon, 12.7px/500 #6B7280) and 'New automation' dark pill (29px, full radius, `linear-gradient(180deg,#5C5C5C 0%,#1A1A1A 100%)`, white 12.7px/600, 14px bolt icon, shadow `0 1px 1px rgba(0,0,0,.14), 0 6px 12px rgba(0,0,0,.14)`).
+**3. Workspace panel header** — 84px tall. Left: page title 18.8px/600 letter-spacing -0.01em + subtitle 13.5px/500 #6B7280 with 9px gap. Right: 'Templates' white pill (29px, full radius, 1px #E7E7E7 border, 14px `ph-stack` icon, 12.7px/500 #6B7280) and 'New automation' dark pill (29px, full radius, `linear-gradient(180deg,#5C5C5C 0%,#1A1A1A 100%)`, white 12.7px/600, 14px bolt icon, shadow `0 1px 1px rgba(0,0,0,.14), 0 6px 12px rgba(0,0,0,.14)`).
 
-**4. KPI strip** — Four equal 260px columns separated by 1px #EDEDED rules, 150px tall. Top row: 20px rounded-6 icon tile (violet #6F4AF9 share-network, green #28CF13 paper-plane, orange #F9931F open-envelope, blue #4A92FA money-bag) + 14.2px/500 label + right-aligned 16px three-dot menu #B0B0B0. Value: 24px/600, margin-left 27px so it aligns under the label (x=43px from column edge), delta pill right-aligned (20px high, 6px radius, 6px horizontal padding, #E3FFF7 bg, #00A878 11px/600 + 11px trend-up icon). Footer: 50px, 1px dashed #E5E5E5 top border (inset 10px left), centered 12.2px/500 #9CA3AF note, 12px refresh icons #B3B3B3 at left 18px / right 20px.
+**4. KPI strip** — Four equal 260px columns separated by 1px #EDEDED rules, 150px tall. Top row: 20px rounded-6 icon tile with white Phosphor Fill glyph (violet #6F4AF9 `ph-share-network`, green #28CF13 `ph-paper-plane-tilt`, orange #F9931F `ph-envelope-simple`, blue #4A92FA `ph-bag`) + 14.2px/500 label + right-aligned 16px three-dot menu #B0B0B0. Value: 24px/600, margin-left 27px so it aligns under the label (x=43px from column edge), delta pill right-aligned (20px high, 6px radius, 6px horizontal padding, #E3FFF7 bg, #00A878 11px/600 + 11px `ph-trend-up` icon). Footer: 50px, 1px dashed #E5E5E5 top border (inset 10px left), centered 12.2px/500 #9CA3AF note, 12px `ph-arrows-clockwise` icons #B3B3B3 at left 18px / right 20px.
 
-**5. List header & controls** — Left title 'Your automations' 14px/600 + subtitle 'Each flow runs on its own once it is switched on.' 12px/400 #6B7280 (2px gap). Right: segmented well 29px high, #F4F4F4, 10px radius, 2px padding; items 25px high, 8px radius, 13px; inactive 400 #6B7280, counts #9CA3AF; active white pill with 1px #E7E7E7 border, #0A0A0A/600 text and soft shadow. Sort button 29px high, 10px radius, white, 1px #E7E7E7 border, 13px sort icon, 12.7px/600 #18181B.
+**5. List header & controls** — Left title 'Your automations' 14px/600 + subtitle 'Each flow runs on its own once it is switched on.' 12px/400 #6B7280 (2px gap). Right: segmented well 29px high, #F4F4F4, 10px radius, 2px padding; items 25px high, 8px radius, 13px; inactive 400 #6B7280, counts #9CA3AF; active white pill with 1px #E7E7E7 border, #0A0A0A/600 text and soft shadow. Sort button 29px high, 10px radius, white, 1px #E7E7E7 border, 13px `ph-arrows-down-up` icon, 12.7px/600 #18181B.
 
-**6. Automation row** — 64px white card, 12px radius, 1px #ECECEC border, no shadow. Hover: border #D9D9D9. Layout fixed columns as in Layout Contract. Icon tiles: lavender #ECE9FC (Welcome series, Subscription anniversary, template), peach #FEF2E3 (Paid onboarding, Win-back), blue #E7F1FC (Re-engagement), mint #E0F5EE (Upgrade nudge); icons are 20px duotone/outline in matching saturated hue. Title 14px/600 #18181B, subtitle 12.3px/400 #6B7280. Trigger pill 24px, full radius, #FAFAFA, 1px #E7E7E7 border; bolt 10px #8B7CF6; 'Trigger:' #9CA3AF 400; value #18181B 600; 12px. Step dots 8×8px radius 2px gap 6px (purple email, orange wait, gray neutral); caption 11.5px #9CA3AF. Metrics: 3×56px columns, label 12px #9CA3AF, value 13px/600 #18181B tabular; dash placeholder #9CA3AF/500. Status: Active mint pill with #00B383 dot; Paused/Draft gray pill. Toggle 27×16px with 12px white knob; On #6F4AF9, Off #DADDE2. Menu: 14px horizontal ellipsis #8A8A8A.
+**6. Automation row** — 64px white card, 12px radius, 1px #ECECEC border, no shadow. Hover: border #D9D9D9. Layout fixed columns as in Layout Contract. Icon tiles: lavender #ECE9FC (Welcome series, Subscription anniversary, template), peach #FEF2E3 (Paid onboarding, Win-back), blue #E7F1FC (Re-engagement), mint #E0F5EE (Upgrade nudge); icons are 20px Phosphor Fill glyphs in the matching saturated hue (lavender `#6F4AF9`, peach `#F9931F`, blue `#4A92FA`, mint `#0FA98A`). Title 14px/600 #18181B, subtitle 12.3px/400 #6B7280. Trigger pill 24px, full radius, #FAFAFA, 1px #E7E7E7 border; bolt 10px #8B7CF6; 'Trigger:' #9CA3AF 400; value #18181B 600; 12px. Step dots 8×8px radius 2px gap 6px (purple email, orange wait, gray neutral); caption 11.5px #9CA3AF. Metrics: 3×56px columns, label 12px #9CA3AF, value 13px/600 #18181B tabular; dash placeholder #9CA3AF/500. Status: Active mint pill with #00B383 dot; Paused/Draft gray pill. Toggle 27×16px with 12px white knob; On #6F4AF9, Off #DADDE2. Menu: 14px `ph-dots-three` #8A8A8A.
 
-**7. Template strip** — 56px white card, 12px radius, 1px #ECECEC border, 15px below the last automation row. Left: 28×28px lavender tile with purple sparkles; title 12.35px/600; subtitle 11.6px #6B7280. Right: three 23px white chips (full radius, 1px #ECECEC border, #FCFCFC, 12px/500 #6B7280, 11px icon): purple user-plus 'Referral thank-you', orange gift 'Birthday greeting', blue crown 'Paid trial ending'; then 'Browse all ›' 12px/600 #18181B with 11px chevron #6B7280. Right padding 12px.
+**7. Template strip** — 56px white card, 12px radius, 1px #ECECEC border, 15px below the last automation row. Left: 28×28px lavender tile with purple `ph-sparkle`; title 12.35px/600; subtitle 11.6px #6B7280. Right: three 23px white chips (full radius, 1px #ECECEC border, #FCFCFC, 12px/500 #6B7280, 11px icon): purple `ph-user-plus` 'Referral thank-you', orange `ph-gift` 'Birthday greeting', blue `ph-crown-simple` 'Paid trial ending'; then 'Browse all ›' 12px/600 #18181B with 11px chevron #6B7280. Right padding 12px.
 
 ### Interaction, Motion & Accessibility
 
@@ -452,9 +516,10 @@ Tooltip container: Panel Card style — `bg-background-secondary border border-b
 | `tailwind.css` | `@theme inline` utility mapping for all tokens |
 | `DESIGN.md` | This reference — layout, widgets, states, accessibility |
 | `brand-guideline.html` | Interactive token + widget guideline (light/dark) |
-| `preview/automations-reference.html` | Pixel-matched, full-width responsive MailPulse / Automations screen with local Geist fonts and logo/avatar assets (design reference) |
-| `preview/katalog.html` | Katalog Entitas page — same MailPulse shell/widgets, content and data contract from profiling.html: KPI strip, tier/kind filters, entity table rows, pagination, detail drawer, overview + relation graph, import/export, tier validation |
-| `preview/automations.html` | Redirects to `katalog.html` so the old Automations URL opens the new catalog page |
+| `mockup/mailpulse/automations-reference.html` | Pixel-matched, full-width responsive MailPulse / Automations screen with local Geist fonts and logo/avatar assets (design reference) |
+| `assets/phosphor/` | Vendored Phosphor Fill stylesheet + woff2 font used by every preview/guideline |
+| `mockup/mailpulse/katalog.html` | Katalog Entitas page — same MailPulse shell/widgets, content and data contract from profiling.html: KPI strip, tier/kind filters, entity table rows, pagination, detail drawer, overview + relation graph, import/export, tier validation |
+| `mockup/mailpulse/automations.html` | Redirects to `katalog.html` so the old Automations URL opens the new catalog page |
 
 ### Do's & Don'ts (MailPulse-specific)
 
@@ -470,7 +535,7 @@ Tooltip container: Panel Card style — `bg-background-secondary border border-b
 
 ## Katalog Entitas — Content Applied to MailPulse Shell
 
-`preview/katalog.html` keeps the MailPulse shell, tokens, KPI strip, segmented filter, row cards, status pills and drawer styling, and replaces the Automations content with the Katalog Entitas content from `profiling.html` (Bronze / Silver / Gold entity catalog, 30 Silver entities and 1,640 Bronze sample embedded offline).
+`mockup/mailpulse/katalog.html` keeps the MailPulse shell, tokens, KPI strip, segmented filter, row cards, status pills and drawer styling, and replaces the Automations content with the Katalog Entitas content from `profiling.html` (Bronze / Silver / Gold entity catalog, 30 Silver entities and 1,640 Bronze sample embedded offline).
 
 ### Table Row Data Mapping (short data)
 

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MailPulse — Automations</title>
+<link rel="stylesheet" href="./assets/phosphor/style.css" />
+<style>
+  /* Geist — local assets for deterministic rendering */
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+  :root {
+    --canvas: #F3F3F3;
+    --panel: #FFFFFF;
+    --ink: #18181B;
+    --ink-soft: #4B5563;
+    --muted: #6B7280;
+    --muted-2: #9CA3AF;
+    --line: #E7E7E7;
+    --line-soft: #EDEDED;
+    --row-line: #ECECEC;
+    --well: #F4F4F4;
+    --active-row: #E9E9E9;
+    --violet: #6F4AF9;
+    --violet-soft: #ECE9FC;
+    --violet-dot: #8E7BF7;
+    --green-tile: #28CF13;
+    --green-soft: #E6FFF7;
+    --green-ink: #00A878;
+    --green-dot: #00B383;
+    --orange: #FB931F;
+    --orange-soft: #FEF2E3;
+    --blue: #4A92FA;
+    --blue-soft: #E7F1FC;
+    --mint-soft: #E0F5EE;
+    --teal: #0FA98A;
+    --dot-gray: #BDBDBD;
+    --dot-orange: #FFB059;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+  button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  i.ph-fill { display: inline-block; line-height: 1; font-style: normal; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+  }
+
+  /* ───────── Sidebar ───────── */
+  .sidebar {
+    width: 240px;
+    height: 100vh;
+    padding: 24px 12px 40px 40px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    overflow-y: auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 20px;
+  }
+  .brand img {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: block;
+  }
+  .brand-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 20px;
+    color: #0A0A0A;
+  }
+  .side-group-label {
+    padding-left: 10px;
+    font-size: 11.5px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .label-main { margin-top: 34px; }
+  .side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.3px;
+    margin-top: 10px;
+  }
+  .side-list--main { margin-top: 11px; }
+  .side-list--main .side-item:first-child { margin-bottom: 3.4px; }
+  .side-list--tight { gap: 0.5px; margin-top: 8px; }
+  .side-list--tight.side-list--settings { margin-top: 9.5px; }
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.4px;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .side-item .ic {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    color: #5B6470;
+  }
+  .side-item:hover { background: rgba(0,0,0,0.035); }
+  .side-item.is-active {
+    background: var(--active-row);
+    color: #0A0A0A;
+    font-weight: 600;
+  }
+  .side-item.is-active .ic { color: #4B5563; }
+  .side-badge {
+    margin-left: auto;
+    margin-right: -11px;
+    height: 20px;
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #E3E3E3;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: -0.01em;
+  }
+  .side-divider {
+    height: 1px;
+    background: #EAEAEA;
+    margin: 17px 0 13px;
+  }
+  .side-divider--2 { margin-top: 16px; margin-bottom: 12px; }
+  .side-divider--3 { margin-top: 16.5px; margin-bottom: 12px; }
+
+  /* ───────── Workspace / top bar ───────── */
+  .workspace {
+    width: 100%;
+    padding: 24px 32px 40px 0;
+    min-width: 0;
+  }
+  .topbar {
+    height: 29px;
+    margin-bottom: 18px;
+    padding-left: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #9CA3AF;
+    font-weight: 400;
+  }
+  .crumbs .grid-ic { width: 11px; height: 11px; color: #A3A3A3; }
+  .crumbs .sep { width: 12px; height: 12px; color: #6B7280; margin: 0 1px; }
+  .crumbs .current { color: #475569; font-weight: 500; font-size: 14.8px; letter-spacing: -0.005em; }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .search {
+    width: 134px;
+    height: 29px;
+    padding: 0 11px;
+    border: 1px solid #ECECEC;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #6B7280;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .search i.ph-fill { width: 14px; height: 14px; flex: none; }
+  .icon-square {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ECECEC;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B5563;
+  }
+  .icon-square i.ph-fill { width: 15px; height: 15px; }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    flex: none;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ───────── Main panel ───────── */
+  .panel {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 111px);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 28px;
+  }
+
+  /* Header */
+  .panel-head {
+    height: 84px;
+    padding: 15px 14px 0 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .panel-title {
+    margin: 0;
+    font-size: 18.8px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .panel-sub {
+    margin: 9px 0 0;
+    font-size: 13.5px;
+    line-height: 18px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 11px;
+    flex: none;
+  }
+  .btn {
+    height: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 999px;
+    font-size: 12.7px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .btn i.ph-fill { width: 14px; height: 14px; flex: none; }
+  .btn-outline {
+    padding: 0 9.7px;
+    background: #FFFFFF;
+    border: 1px solid #E7E7E7;
+    color: #6B7280;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  }
+  .btn-dark {
+    padding: 0 11.7px 0 9.7px;
+    color: #FFFFFF;
+    font-weight: 600;
+    background: linear-gradient(180deg, #5C5C5C 0%, #1A1A1A 100%);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.14);
+  }
+
+  /* KPI strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 150px;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .kpi {
+    position: relative;
+    padding: 15px 16px 0;
+    border-right: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kpi:last-child { border-right: 0; }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    height: 20px;
+  }
+  .kpi-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex: none;
+  }
+  .kpi-icon i.ph-fill { width: 13px; height: 13px; }
+  .kpi-icon--violet { background: #6F4AF9; }
+  .kpi-icon--green { background: var(--green-tile); }
+  .kpi-icon--orange { background: var(--orange); }
+  .kpi-icon--blue { background: var(--blue); }
+  .kpi-label {
+    margin-left: 7px;
+    font-size: 14.2px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .kpi-dots { margin-left: auto; color: #B0B0B0; display: inline-flex; align-items: center; }
+  .kpi-dots i.ph-fill { width: 16px; height: 16px; }
+  .kpi-value-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 17.5px;
+    margin-left: 27px;
+    padding-right: 3px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .delta {
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .delta i.ph-fill { width: 11px; height: 11px; }
+  .kpi-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px;
+    border-top: 1px dashed #E5E5E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    padding-right: 3px;
+    font-size: 12.2px;
+    font-weight: 500;
+    color: #9CA3AF;
+    letter-spacing: -0.005em;
+  }
+  .kpi-footer::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 0;
+    top: -1px;
+    height: 0;
+  }
+  .refresh {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #B3B3B3;
+    display: inline-flex;
+  }
+  .refresh i.ph-fill { width: 12px; height: 12px; }
+  .refresh--left { left: 18px; }
+  .refresh--right { right: 20px; }
+
+  /* List header */
+  .list-head {
+    height: 68px;
+    padding: 15px 16px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .list-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .list-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+  }
+  .list-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+    margin-top: 5px;
+  }
+  .segmented {
+    height: 29px;
+    padding: 2px;
+    border-radius: 10px;
+    background: var(--well);
+    display: inline-flex;
+    align-items: center;
+  }
+  .seg {
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #6B7280;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .seg span { color: #9CA3AF; font-weight: 400; }
+  .seg.is-active {
+    background: #FFFFFF;
+    color: #0A0A0A;
+    font-weight: 600;
+    border: 1px solid #E7E7E7;
+    padding: 0 6px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  .seg.is-active span { color: #9CA3AF; font-weight: 500; }
+  .sort-btn {
+    height: 29px;
+    padding: 0 9px 0 8px;
+    border: 1px solid #E7E7E7;
+    border-radius: 10px;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .sort-btn i.ph-fill { width: 13px; height: 13px; flex: none; }
+
+  /* Rows */
+  .rows {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7.33px;
+  }
+  .row {
+    position: relative;
+    height: 64px;
+    padding: 0 15px;
+    border: 1px solid var(--row-line);
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+  }
+  .row-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    margin-right: 9px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .row-icon i.ph-fill { width: 20px; height: 20px; }
+  .tile-lavender { background: var(--violet-soft); }
+  .tile-peach { background: var(--orange-soft); }
+  .tile-blue { background: var(--blue-soft); }
+  .tile-mint { background: var(--mint-soft); }
+
+  .row-text { flex: 1 1 auto; min-width: 0; }
+  .row-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .row-sub {
+    margin: 1px 0 0;
+    font-size: 12.3px;
+    line-height: 17px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+    white-space: nowrap;
+  }
+  .trigger-col { width: 216px; flex: none; }
+  .trigger {
+    height: 24px;
+    padding: 0 8px 0 6px;
+    border: 1px solid #E7E7E7;
+    border-radius: 999px;
+    background: #FAFAFA;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .trigger i.ph-fill { width: 10px; height: 10px; color: #8B7CF6; flex: none; }
+  .trigger b { font-weight: 400; color: #9CA3AF; }
+  .trigger strong { font-weight: 600; color: var(--ink); }
+
+  .steps-col { width: 105px; flex: none; display: flex; flex-direction: column; gap: 5px; }
+  .dots { display: flex; align-items: center; gap: 6px; height: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--violet-dot); flex: none; }
+  .dot.gray { background: var(--dot-gray); }
+  .dot.orange { background: var(--dot-orange); }
+  .steps-caption {
+    font-size: 11.5px;
+    line-height: 14px;
+    font-weight: 400;
+    color: #9CA3AF;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    width: 168px;
+    flex: none;
+    display: grid;
+    grid-template-columns: 56px 56px 56px;
+  }
+  .metric { display: flex; flex-direction: column; }
+  .metric-label {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 400;
+    color: #9CA3AF;
+    letter-spacing: -0.005em;
+  }
+  .metric-value {
+    margin-top: 0;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-value.muted { color: #9CA3AF; font-weight: 500; }
+
+  .status-col { width: 72px; flex: none; display: flex; align-items: center; }
+  .status {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .status i { width: 5px; height: 5px; border-radius: 999px; background: currentColor; display: block; }
+  .status--active { background: #E3FFF7; color: #009A6B; }
+  .status--paused, .status--draft { background: #F1F2F2; color: #6B7280; }
+  .status--active i { background: var(--green-dot); }
+
+  .switch {
+    width: 27px;
+    height: 16px;
+    border-radius: 999px;
+    background: #DADDE2;
+    position: relative;
+    flex: none;
+    margin-right: 13px;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.18);
+  }
+  .switch.on { background: var(--violet); }
+  .switch.on::after { left: 13px; }
+  .row-menu { width: 14px; flex: none; color: #8A8A8A; display: inline-flex; justify-content: center; }
+  .row-menu i.ph-fill { width: 14px; height: 14px; }
+
+  /* Template strip */
+  .template-row {
+    height: 56px;
+    margin-top: 6.7px;
+    padding: 0 12px 0 15px;
+    border: 1px solid var(--row-line);
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+  }
+  .template-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    margin-right: 10px;
+    background: var(--violet-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .template-icon i.ph-fill { width: 17px; height: 17px; }
+  .template-text { min-width: 0; position: relative; top: 1px; }
+  .template-title {
+    margin: 0;
+    font-size: 12.35px;
+    line-height: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .template-sub {
+    margin: 1px 0 0;
+    font-size: 11.6px;
+    line-height: 15px;
+    font-weight: 400;
+    color: #6B7280;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .template-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip {
+    height: 23px;
+    padding: 0 9.5px 0 7.5px;
+    border: 1px solid #ECECEC;
+    border-radius: 999px;
+    background: #FCFCFC;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #6B7280;
+    white-space: nowrap;
+  }
+  .chip i.ph-fill { width: 11px; height: 11px; flex: none; }
+  .browse {
+    margin-left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .browse i.ph-fill { width: 11px; height: 11px; color: #6B7280; }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 200px minmax(0, 1fr); }
+    .sidebar { width: 200px; padding-left: 24px; padding-right: 12px; }
+    .row-text { min-width: 120px; }
+    .trigger-col { width: 190px; }
+    .steps-col { width: 95px; }
+    .metrics { width: 144px; grid-template-columns: repeat(3, 48px); }
+    .status-col { width: 66px; }
+  }
+  @media (max-width: 860px) {
+    .app { display: block; }
+    .sidebar { display: none; }
+    .workspace { padding: 24px 12px; }
+    .topbar { padding-left: 0; }
+    .panel { max-width: 100%; min-height: 0; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+    .kpi { min-height: 150px; border-bottom: 1px solid var(--line-soft); }
+    .row { height: auto; flex-wrap: wrap; gap: 10px; padding: 14px; }
+    .row-text { width: 100%; flex: 1 1 calc(100% - 50px); }
+    .trigger-col, .steps-col, .metrics, .status-col { flex: none; }
+    .template-row { height: auto; padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+    .template-right { margin-left: 0; flex-wrap: wrap; }
+    .list-head { height: auto; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+    .list-controls { margin-top: 0; flex-wrap: wrap; }
+  }
+
+  /* Phosphor Fill icon sizing + colors */
+  .search i.ph-fill { font-size: 14px; }
+  .icon-square i.ph-fill { font-size: 15px; }
+  .btn i.ph-fill { font-size: 14px; }
+  .kpi-icon i.ph-fill { font-size: 13px; }
+  .kpi-dots i.ph-fill { font-size: 16px; }
+  .delta i.ph-fill { font-size: 11px; }
+  .refresh i.ph-fill { font-size: 12px; }
+  .sort-btn i.ph-fill { font-size: 13px; }
+  .row-icon i.ph-fill { font-size: 20px; }
+  .trigger i.ph-fill { font-size: 10px; }
+  .row-menu i.ph-fill { font-size: 14px; }
+  .template-icon i.ph-fill { font-size: 17px; }
+  .chip i.ph-fill { font-size: 11px; }
+  .browse i.ph-fill { font-size: 11px; }
+  .side-item .ic { font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .crumbs .grid-ic { font-size: 11px; display: inline-flex; }
+  .crumbs .sep { font-size: 12px; display: inline-flex; }
+  .row-icon.tile-lavender, .template-icon { color: #6F4AF9; }
+  .row-icon.tile-peach { color: #F9931F; }
+  .row-icon.tile-blue { color: #4A92FA; }
+  .row-icon.tile-mint { color: #0FA98A; }
+</style>
+</head>
+<body>
+
+<!-- SVG symbol sprite -->
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="MailPulse navigation">
+    <div class="brand">
+      <img src="./assets/logo-mark.png" alt="" />
+      <span class="brand-name">MailPulse</span>
+    </div>
+
+    <div class="side-group-label label-main">Main menu</div>
+    <nav class="side-list side-list--main" aria-label="Main menu">
+      <a class="side-item" href="#"><i class="ph-fill ph-squares-four ic"></i>Overview</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-user ic"></i>Audience</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-paper-plane-tilt ic"></i>Campaigns</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-file-text ic"></i>Content</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-chart-bar ic"></i>Engagement</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-currency-dollar ic"></i>Revenue</a>
+    </nav>
+
+    <div class="side-divider"></div>
+    <div class="side-group-label">Manage</div>
+    <nav class="side-list side-list--tight" aria-label="Manage">
+      <a class="side-item" href="#"><i class="ph-fill ph-users ic"></i>Subscribers<span class="side-badge">18.4k</span></a>
+      <a class="side-item is-active" href="#"><i class="ph-fill ph-star ic"></i>Automations</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-funnel ic"></i>Segments</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-funnel ic"></i>Integrations</a>
+    </nav>
+
+    <div class="side-divider side-divider--2"></div>
+    <div class="side-group-label">Resources</div>
+    <nav class="side-list side-list--tight" aria-label="Resources">
+      <a class="side-item" href="#"><i class="ph-fill ph-chart-bar ic"></i>Analytics</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-file-text ic"></i>Reports</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-heart ic"></i>Learn</a>
+    </nav>
+
+    <div class="side-divider side-divider--3"></div>
+    <div class="side-group-label">Settings</div>
+    <nav class="side-list side-list--tight side-list--settings" aria-label="Settings">
+      <a class="side-item" href="#"><i class="ph-fill ph-warning ic"></i>Help Center</a>
+      <a class="side-item" href="#"><i class="ph-fill ph-gear ic"></i>System Settings</a>
+    </nav>
+  </aside>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumbs" aria-label="Breadcrumb">
+        <i class="ph-fill ph-squares-four grid-ic"></i>
+        <span>Workspace</span>
+        <i class="ph-fill ph-caret-right sep"></i>
+        <span class="current">Automations</span>
+      </div>
+      <div class="top-actions">
+        <div class="search" role="search">
+          <i class="ph-fill ph-magnifying-glass"></i>
+          <span>Search</span>
+        </div>
+        <button class="icon-square" type="button" aria-label="Notifications">
+          <i class="ph-fill ph-bell"></i>
+        </button>
+        <div class="avatar"><img src="./assets/avatar.png" alt="User avatar" /></div>
+      </div>
+    </header>
+
+    <main class="panel">
+      <!-- Panel header -->
+      <section class="panel-head">
+        <div>
+          <h1 class="panel-title">Automations</h1>
+          <p class="panel-sub">Emails that send themselves when readers take action.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline" type="button">
+            <i class="ph-fill ph-stack"></i>
+            Templates
+          </button>
+          <button class="btn btn-dark" type="button">
+            <i class="ph-fill ph-lightning"></i>
+            New automation
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI strip -->
+      <section class="kpi-grid" aria-label="Automation metrics">
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--violet"><i class="ph-fill ph-share-network"></i></span>
+            <span class="kpi-label">Automations</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value">6</span>
+            <span class="delta"><i class="ph-fill ph-trend-up"></i>+2</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            4 live · 1 paused · 1 draft
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--green"><i class="ph-fill ph-paper-plane-tilt"></i></span>
+            <span class="kpi-label">Emails sent</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value">12,840</span>
+            <span class="delta"><i class="ph-fill ph-trend-up"></i>+18.4%</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            Last 30 days
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--orange"><i class="ph-fill ph-envelope-simple"></i></span>
+            <span class="kpi-label">Avg. open rate</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value">58.2%</span>
+            <span class="delta"><i class="ph-fill ph-trend-up"></i>+4.1%</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            vs 47.8% for campaigns
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--blue"><i class="ph-fill ph-bag"></i></span>
+            <span class="kpi-label">Revenue attributed</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value">$1,120</span>
+            <span class="delta"><i class="ph-fill ph-trend-up"></i>+9.6%</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            From upgrades in flows
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- List header -->
+      <section class="list-head">
+        <div>
+          <h2 class="list-title">Your automations</h2>
+          <p class="list-sub">Each flow runs on its own once it is switched on.</p>
+        </div>
+        <div class="list-controls">
+          <div class="segmented" role="tablist" aria-label="Filter automations">
+            <button class="seg is-active" type="button" role="tab" aria-selected="true">All <span>6</span></button>
+            <button class="seg" type="button" role="tab" aria-selected="false">Active <span>4</span></button>
+            <button class="seg" type="button" role="tab" aria-selected="false">Paused <span>1</span></button>
+            <button class="seg" type="button" role="tab" aria-selected="false">Drafts <span>1</span></button>
+          </div>
+          <button class="sort-btn" type="button">
+            <i class="ph-fill ph-arrows-down-up"></i>
+            Sort: Most entered
+          </button>
+        </div>
+      </section>
+
+      <!-- Automation rows -->
+      <section class="rows" aria-label="Automations list">
+        <!-- Row 1 -->
+        <article class="row">
+          <span class="row-icon tile-lavender"><i class="ph-fill ph-user-plus"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Welcome series</h3>
+            <p class="row-sub">Greets new readers and shows the best of the archive</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>Joins your list</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i><i class="dot gray"></i><i class="dot"></i><i class="dot orange"></i><i class="dot"></i><i class="dot"></i></div>
+            <div class="steps-caption">4 emails · 1 wait</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value">2,140</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value">61%</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value">24%</span></div>
+          </div>
+          <div class="status-col"><span class="status status--active"><i></i>Active</span></div>
+          <button class="switch on" type="button" aria-label="Toggle Welcome series" aria-pressed="true"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Row 2 -->
+        <article class="row">
+          <span class="row-icon tile-peach"><i class="ph-fill ph-crown-simple"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Paid onboarding</h3>
+            <p class="row-sub">Helps new paid members get value in week one</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>Upgrades to Paid</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i><i class="dot gray"></i><i class="dot"></i><i class="dot gray"></i><i class="dot"></i></div>
+            <div class="steps-caption">3 emails · 2 waits</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value">214</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value">72%</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value">38%</span></div>
+          </div>
+          <div class="status-col"><span class="status status--active"><i></i>Active</span></div>
+          <button class="switch on" type="button" aria-label="Toggle Paid onboarding" aria-pressed="true"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Row 3 -->
+        <article class="row">
+          <span class="row-icon tile-blue"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Re-engagement</h3>
+            <p class="row-sub">Wins back readers who stopped opening</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>No opens in 60 days</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i><i class="dot gray"></i><i class="dot orange"></i><i class="dot"></i></div>
+            <div class="steps-caption">2 emails · 1 wait</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value">1,082</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value">22%</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value">6%</span></div>
+          </div>
+          <div class="status-col"><span class="status status--active"><i></i>Active</span></div>
+          <button class="switch on" type="button" aria-label="Toggle Re-engagement" aria-pressed="true"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Row 4 -->
+        <article class="row">
+          <span class="row-icon tile-mint"><i class="ph-fill ph-rocket-launch"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Upgrade nudge</h3>
+            <p class="row-sub">Invites your biggest fans to go paid</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>Opens 5 issues in a row</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i><i class="dot gray"></i><i class="dot"></i></div>
+            <div class="steps-caption">2 emails · 1 wait</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value">640</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value">54%</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value">19%</span></div>
+          </div>
+          <div class="status-col"><span class="status status--active"><i></i>Active</span></div>
+          <button class="switch on" type="button" aria-label="Toggle Upgrade nudge" aria-pressed="true"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Row 5 -->
+        <article class="row">
+          <span class="row-icon tile-peach"><i class="ph-fill ph-hand-heart"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Win-back cancelled members</h3>
+            <p class="row-sub">Asks why they left and offers 1 month free</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>Cancels paid plan</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i><i class="dot gray"></i><i class="dot"></i></div>
+            <div class="steps-caption">2 emails · 1 wait</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value">38</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value">44%</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value">12%</span></div>
+          </div>
+          <div class="status-col"><span class="status status--paused"><i></i>Paused</span></div>
+          <button class="switch" type="button" aria-label="Toggle Win-back cancelled members" aria-pressed="false"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Row 6 -->
+        <article class="row">
+          <span class="row-icon tile-lavender"><i class="ph-fill ph-gift"></i></span>
+          <div class="row-text">
+            <h3 class="row-title">Subscription anniversary</h3>
+            <p class="row-sub">Says thanks on each reader’s anniversary</p>
+          </div>
+          <div class="trigger-col">
+            <span class="trigger"><i class="ph-fill ph-lightning"></i><b>Trigger:</b> <strong>Anniversary date</strong></span>
+          </div>
+          <div class="steps-col">
+            <div class="dots"><i class="dot"></i></div>
+            <div class="steps-caption">1 email</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="metric-label">Entered</span><span class="metric-value muted">—</span></div>
+            <div class="metric"><span class="metric-label">Open</span><span class="metric-value muted">—</span></div>
+            <div class="metric"><span class="metric-label">Click</span><span class="metric-value muted">—</span></div>
+          </div>
+          <div class="status-col"><span class="status status--draft"><i></i>Draft</span></div>
+          <button class="switch" type="button" aria-label="Toggle Subscription anniversary" aria-pressed="false"></button>
+          <button class="row-menu" type="button" aria-label="More options"><i class="ph-fill ph-dots-three"></i></button>
+        </article>
+
+        <!-- Template strip -->
+        <article class="template-row">
+          <span class="template-icon"><i class="ph-fill ph-sparkle"></i></span>
+          <div class="template-text">
+            <h3 class="template-title">Start from a template</h3>
+            <p class="template-sub">Flows other creators use, ready to switch on</p>
+          </div>
+          <div class="template-right">
+            <span class="chip"><i class="ph-fill ph-user-plus" style="color:#6F4AF9"></i>Referral thank-you</span>
+            <span class="chip"><i class="ph-fill ph-gift" style="color:#F9931F"></i>Birthday greeting</span>
+            <span class="chip"><i class="ph-fill ph-crown-simple" style="color:#4A92FA"></i>Paid trial ending</span>
+            <button class="browse" type="button">Browse all <i class="ph-fill ph-caret-right"></i></button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
