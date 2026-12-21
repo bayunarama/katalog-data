@@ -780,7 +780,8 @@
   .row-icon.tile-mint { color: #0FA98A; }
   /* ───────── Katalog Entitas additions (MailPulse tokens only) ───────── */
   [hidden] { display: none !important; }
-  button.side-item { width: 100%; text-align: left; }
+  button.side-item, a.side-item { width: 100%; text-align: left; text-decoration: none; box-sizing: border-box; }
+  a.topnav-item { text-decoration: none; }
   .side-item .tier-dot { width: 8px; height: 8px; border-radius: 999px; margin: 0 5px 0 0; flex: none; display: inline-block; }
   .tier-dot--bronze { background: #D97706; }
   .tier-dot--silver { background: #94A3B8; }
@@ -1337,7 +1338,7 @@
     </div>
     <div class="side-group-label label-main">Main menu</div>
     <nav class="side-list side-list--main" aria-label="Main menu">
-      <button class="side-item" type="button" data-view="overview"><i class="ph-fill ph-squares-four ic"></i>Overview</button>
+      <a class="side-item" href="./overview.html"><i class="ph-fill ph-squares-four ic"></i>Overview</a>
       <button class="side-item is-active" type="button" data-view="catalog"><i class="ph-fill ph-file-text ic"></i>Katalog</button>
     </nav>
 
@@ -1352,7 +1353,7 @@
     <div class="side-divider side-divider--2"></div>
     <div class="side-group-label">Resources</div>
     <nav class="side-list side-list--tight" aria-label="Resources">
-      <button class="side-item" type="button" data-action="graph"><i class="ph-fill ph-share-network ic"></i>Graph relasi</button>
+      <a class="side-item" href="./overview.html#graph"><i class="ph-fill ph-share-network ic"></i>Graph relasi</a>
       <button class="side-item" type="button" data-action="export"><i class="ph-fill ph-stack ic"></i>Ekspor lapisan</button>
       <button class="side-item" type="button" data-action="import"><i class="ph-fill ph-file-text ic"></i>Impor JSON</button>
     </nav>
@@ -1380,7 +1381,7 @@
       <span class="brand-name">Katalog Entitas</span>
     </div>
     <nav class="topnav-menu" aria-label="Main menu">
-      <button class="topnav-item" type="button" data-view="overview"><i class="ph-fill ph-squares-four"></i>Overview</button>
+      <a class="topnav-item" href="./overview.html"><i class="ph-fill ph-squares-four"></i>Overview</a>
       <button class="topnav-item is-active" type="button" data-view="catalog"><i class="ph-fill ph-file-text"></i>Katalog</button>
     </nav>
     <div class="topnav-actions">
@@ -1552,8 +1553,6 @@
         </section>
       </div>
 
-      <!-- Overview view -->
-      <div id="overview-view" hidden></div>
     </main>
   </div>
 </div>
@@ -14076,16 +14075,7 @@
     S.openIds.clear(); S.edits.clear(); S.tabs.clear();
     renderSidebar();
     renderKPIs();
-    const isOv = S.view === 'overview';
-    $('catalog-view').hidden = isOv;
-    $('overview-view').hidden = !isOv;
-    if (isOv) {
-      $('page-title').textContent = 'Overview';
-      $('page-sub').textContent = 'Ringkasan lapisan data katalog entitas dan visualisasi graph relasi.';
-      $('btn-export').innerHTML = '<i class="ph-fill ph-lightning"></i>Ekspor lapisan';
-      renderOverview();
-      return;
-    }
+    $('catalog-view').hidden = false;
     $('page-title').textContent = 'Katalog';
     $('page-sub').textContent = 'Satu tempat untuk nama resmi dan semua ejaan entitas.';
     renderCatalog();
@@ -14135,73 +14125,6 @@
       ? slice.map(rowHTML).join('')
       : `<div class="empty">${S.q.trim() ? 'Tidak ada yang cocok dengan pencarian ini.' : S.tier === 'gold' ? 'Belum ada entitas Gold. Buka entitas di Silver, lalu tekan “Validasi ke Gold”.' : 'Lapisan ini kosong.'}</div>`;
     syncCatalogMeta();
-  }
-
-  /* ---------- overview ---------- */
-  function hbRow(label, value, max, color) {
-    const pct = max ? Math.max(1.5, value / max * 100) : 0;
-    return `<div class="l">${esc(label)}</div><div class="t"><span class="f" style="--bc:${color};width:${pct.toFixed(1)}%"></span></div><div class="n">${num(value)}</div>`;
-  }
-
-  function renderMiniGraph() {
-    const people = S.items.filter(i => i.tier === 'silver' && i.kind === 'person' && (i.enrichment.connected_entities || []).length);
-    const center = people[0];
-    if (!center) return '<p class="empty-f">Belum ada entitas Silver dengan relasi.</p>';
-    const e = center.enrichment;
-    const conn = (e.connected_entities || []).slice(0, 8);
-    const W = 720, H = 330, cx = W / 2, cy = H / 2, rx = 250, ry = 118;
-    const nodes = conn.map((c, i) => {
-      const ang = (-Math.PI / 2) + (i * 2 * Math.PI / conn.length);
-      return { c, x: cx + Math.cos(ang) * rx, y: cy + Math.sin(ang) * ry };
-    });
-    const lines = nodes.map(n => `<line x1="${cx}" y1="${cy}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/>`).join('');
-    const leaves = nodes.map(n => `<g><circle class="gn-leaf" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="16"/><text x="${n.x.toFixed(1)}" y="${(n.y + 31).toFixed(1)}" text-anchor="middle">${esc(gcut(n.c.name || '', 22))}</text><title>${esc(n.c.name)} — ${esc(n.c.relation || '')}${n.c.role ? ' · ' + esc(n.c.role) : ''}</title></g>`).join('');
-    return `<svg class="graph-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph relasi ${esc(e.name)}">
-      ${lines}
-      <circle class="gn-center" cx="${cx}" cy="${cy}" r="26"/>
-      <text x="${cx}" y="${cy + 44}" text-anchor="middle" style="font-weight:600;fill:#18181B">${esc(gcut(e.name || '', 28))}</text>
-      ${leaves}
-    </svg>`;
-  }
-
-  function renderOverview() {
-    const br = S.bronzeCounts || {};
-    const sil = S.items.filter(i => i.tier === 'silver');
-    const gold = S.items.filter(i => i.tier === 'gold');
-    const maxBr = Math.max(br.person || 0, br.organization || 0, br.location || 0, 1);
-    const maxSil = Math.max(1, sil.filter(i => i.kind === 'person').length, sil.filter(i => i.kind === 'organization').length, sil.filter(i => i.kind === 'location').length);
-    const barsBronze = [['Person', br.person || 0, '#6F4AF9'], ['Organization', br.organization || 0, '#4A92FA'], ['Location', br.location || 0, '#F9931F']].map(([l, v, c]) => hbRow(l, v, maxBr, c)).join('');
-    const barsSilver = [['Person', sil.filter(i => i.kind === 'person').length, '#6F4AF9'], ['Organization', sil.filter(i => i.kind === 'organization').length, '#4A92FA'], ['Location', sil.filter(i => i.kind === 'location').length, '#F9931F']].map(([l, v, c]) => hbRow(l, v, maxSil, c)).join('');
-    const aliases = sil.reduce((a, i) => a + (i.enrichment.alias || []).length, 0);
-    const rels = sil.reduce((a, i) => a + ((i.enrichment.connected_entities || []).length), 0);
-    const flags = sil.reduce((a, i) => a + ((i.enrichment.data_quality_flags || []).length), 0);
-    const tracks = sil.reduce((a, i) => a + ((i.enrichment.track_records || []).length), 0);
-    const maxQ = Math.max(aliases, rels, flags, tracks, 1);
-    const qBars = [['Alias', aliases, '#8E7BF7'], ['Relasi', rels, '#4A92FA'], ['Rekam jejak', tracks, '#F9931F'], ['Catatan kualitas', flags, '#28CF13']].map(([l, v, c]) => hbRow(l, v, maxQ, c)).join('');
-    $('overview-view').innerHTML = `
-      <div class="ov-grid">
-        <section class="ov-card">
-          <h3>Sebaran jenis entitas</h3>
-          <p class="ov-desc">Jumlah entitas per jenis di lapisan Bronze (DB) dan Silver.</p>
-          <h5 class="subh" style="margin-top:0">Bronze (DB) · ${num(br.all || 0)}</h5>
-          <div class="hb">${barsBronze}</div>
-          <h5 class="subh">Silver · ${num(sil.length)}</h5>
-          <div class="hb">${barsSilver}</div>
-        </section>
-        <section class="ov-card">
-          <h3>Kualitas data Silver</h3>
-          <p class="ov-desc">Total data pendukung yang sudah terisi di ${num(sil.length)} entitas Silver.</p>
-          <div class="hb">${qBars}</div>
-          <p class="ov-desc" style="margin:14px 0 0">Gold: ${num(gold.length)} entitas tervalidasi.</p>
-        </section>
-      </div>
-      <div class="ov-graph">
-        <section class="ov-card">
-          <h3>Graph relasi</h3>
-          <p class="ov-desc">Contoh relasi entitas Silver (person) beserta tokoh dan organisasi yang terhubung.</p>
-          ${renderMiniGraph()}
-        </section>
-      </div>`;
   }
 
   /* ---------- detail helpers ---------- */
@@ -15390,7 +15313,6 @@
     }
     if (t.dataset.action === 'export') { doExport(); return; }
     if (t.dataset.action === 'import') { doImport(); return; }
-    if (t.dataset.action === 'graph') { guard(() => { S.view = 'overview'; render(); }); return; }
     switch (t.id) {
       case 'prev': if (S.page > 1) guard(() => { S.page--; render(); }); break;
       case 'next': guard(() => { S.page++; render(); }); break;
@@ -15464,7 +15386,16 @@
   });
 
   initData();
-  render();
+  (function () {
+    const P = new URLSearchParams(location.search);
+    const t = P.get('tier'); if (t && TIERS[t]) { S.tier = t; S.kind = 'all'; }
+    const q = P.get('q'); if (q) { S.q = q; $('q').value = q; }
+    const op = P.get('open'), it = op && findItem(op);
+    if (it) { S.tier = it.tier; S.kind = 'all'; S.q = ''; if ($('q')) $('q').value = ''; S.page = Math.floor(Math.max(0, currentList().findIndex(x => x.id === op)) / S.rows) + 1; }
+    render();
+    if (it) { const row = rowEl(op); if (row) { openRow(row); row.scrollIntoView({ block: 'center' }); } }
+    const act = P.get('action'); if (act === 'export') doExport(); else if (act === 'import') doImport();
+  })();
 })();
 
 </script>

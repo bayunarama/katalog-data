@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MailPulse — Overview</title>
+<link rel="stylesheet" href="./assets/phosphor/style.css" />
+<style>
+  /* Geist — local assets for deterministic rendering */
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('./assets/fonts/Geist-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+  :root {
+    --canvas: #F3F3F3;
+    --panel: #FFFFFF;
+    --ink: #18181B;
+    --ink-soft: #4B5563;
+    --muted: #6B7280;
+    --muted-2: #9CA3AF;
+    --line: #E7E7E7;
+    --line-soft: #EDEDED;
+    --row-line: #ECECEC;
+    --well: #F4F4F4;
+    --active-row: #E9E9E9;
+    --violet: #6F4AF9;
+    --violet-soft: #ECE9FC;
+    --violet-dot: #8E7BF7;
+    --green-tile: #28CF13;
+    --green-soft: #E6FFF7;
+    --green-ink: #00A878;
+    --green-dot: #00B383;
+    --orange: #FB931F;
+    --orange-soft: #FEF2E3;
+    --blue: #4A92FA;
+    --blue-soft: #E7F1FC;
+    --mint-soft: #E0F5EE;
+    --teal: #0FA98A;
+    --dot-gray: #BDBDBD;
+    --dot-orange: #FFB059;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+  button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  i.ph-fill { display: inline-block; line-height: 1; font-style: normal; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+  }
+
+  /* ───────── Sidebar ───────── */
+  .sidebar {
+    width: 240px;
+    height: 100vh;
+    padding: 24px 12px 40px 40px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    overflow-y: auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 20px;
+  }
+  .brand img {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: block;
+  }
+  .brand-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 20px;
+    color: #0A0A0A;
+  }
+  .side-group-label {
+    padding-left: 10px;
+    font-size: 11.5px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .label-main { margin-top: 34px; }
+  .side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.3px;
+    margin-top: 10px;
+  }
+  .side-list--main { margin-top: 11px; }
+  .side-list--main .side-item:first-child { margin-bottom: 3.4px; }
+  .side-list--tight { gap: 0.5px; margin-top: 8px; }
+  .side-list--tight.side-list--settings { margin-top: 9.5px; }
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.4px;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .side-item .ic {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    color: #5B6470;
+  }
+  .side-item:hover { background: rgba(0,0,0,0.035); }
+  .side-item.is-active {
+    background: var(--active-row);
+    color: #0A0A0A;
+    font-weight: 600;
+  }
+  .side-item.is-active .ic { color: #4B5563; }
+  .side-badge {
+    margin-left: auto;
+    margin-right: -11px;
+    height: 20px;
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #E3E3E3;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: -0.01em;
+  }
+  .side-divider {
+    height: 1px;
+    background: #EAEAEA;
+    margin: 17px 0 13px;
+  }
+  .side-divider--2 { margin-top: 16px; margin-bottom: 12px; }
+  .side-divider--3 { margin-top: 16.5px; margin-bottom: 12px; }
+
+  /* ───────── Workspace / top bar ───────── */
+  .workspace {
+    width: 100%;
+    padding: 24px 32px 40px 0;
+    min-width: 0;
+  }
+  .topbar {
+    height: 29px;
+    margin-bottom: 18px;
+    padding-left: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #9CA3AF;
+    font-weight: 400;
+  }
+  .crumbs .grid-ic { width: 11px; height: 11px; color: #A3A3A3; }
+  .crumbs .sep { width: 12px; height: 12px; color: #6B7280; margin: 0 1px; }
+  .crumbs .current { color: #475569; font-weight: 500; font-size: 14.8px; letter-spacing: -0.005em; }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .search {
+    width: 134px;
+    height: 29px;
+    padding: 0 11px;
+    border: 1px solid #ECECEC;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #6B7280;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .search i.ph-fill { width: 14px; height: 14px; flex: none; }
+  .icon-square {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ECECEC;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B5563;
+  }
+  .icon-square i.ph-fill { width: 15px; height: 15px; }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    flex: none;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ───────── Main panel ───────── */
+  .panel {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 111px);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 28px;
+  }
+
+  /* Header */
+  .panel-head {
+    height: 84px;
+    padding: 15px 14px 0 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .panel-title {
+    margin: 0;
+    font-size: 18.8px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .panel-sub {
+    margin: 9px 0 0;
+    font-size: 13.5px;
+    line-height: 18px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 11px;
+    flex: none;
+  }
+  .btn {
+    height: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 999px;
+    font-size: 12.7px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .btn i.ph-fill { width: 14px; height: 14px; flex: none; }
+  .btn-outline {
+    padding: 0 9.7px;
+    background: #FFFFFF;
+    border: 1px solid #E7E7E7;
+    color: #6B7280;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  }
+  .btn-dark {
+    padding: 0 11.7px 0 9.7px;
+    color: #FFFFFF;
+    font-weight: 600;
+    background: linear-gradient(180deg, #5C5C5C 0%, #1A1A1A 100%);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.14);
+  }
+
+  /* KPI strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 150px;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .kpi {
+    position: relative;
+    padding: 15px 16px 0;
+    border-right: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kpi:last-child { border-right: 0; }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    height: 20px;
+  }
+  .kpi-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex: none;
+  }
+  .kpi-icon i.ph-fill { width: 13px; height: 13px; }
+  .kpi-icon--violet { background: #6F4AF9; }
+  .kpi-icon--green { background: var(--green-tile); }
+  .kpi-icon--orange { background: var(--orange); }
+  .kpi-icon--blue { background: var(--blue); }
+  .kpi-label {
+    margin-left: 7px;
+    font-size: 14.2px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .kpi-dots { margin-left: auto; color: #B0B0B0; display: inline-flex; align-items: center; }
+  .kpi-dots i.ph-fill { width: 16px; height: 16px; }
+  .kpi-value-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 17.5px;
+    margin-left: 27px;
+    padding-right: 3px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .delta {
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .delta i.ph-fill { width: 11px; height: 11px; }
+  .kpi-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px;
+    border-top: 1px dashed #E5E5E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2px;
+    padding-right: 3px;
+    font-size: 12.2px;
+    font-weight: 500;
+    color: #9CA3AF;
+    letter-spacing: -0.005em;
+  }
+  .kpi-footer::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 0;
+    top: -1px;
+    height: 0;
+  }
+  .refresh {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #B3B3B3;
+    display: inline-flex;
+  }
+  .refresh i.ph-fill { width: 12px; height: 12px; }
+  .refresh--left { left: 18px; }
+  .refresh--right { right: 20px; }
+
+  /* List header */
+  .list-head {
+    height: 68px;
+    padding: 15px 16px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .list-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .list-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+  }
+  .list-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+    margin-top: 5px;
+  }
+  .segmented {
+    height: 29px;
+    padding: 2px;
+    border-radius: 10px;
+    background: var(--well);
+    display: inline-flex;
+    align-items: center;
+  }
+  .seg {
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #6B7280;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .seg span { color: #9CA3AF; font-weight: 400; }
+  .seg.is-active {
+    background: #FFFFFF;
+    color: #0A0A0A;
+    font-weight: 600;
+    border: 1px solid #E7E7E7;
+    padding: 0 6px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  .seg.is-active span { color: #9CA3AF; font-weight: 500; }
+  .sort-btn {
+    height: 29px;
+    padding: 0 9px 0 8px;
+    border: 1px solid #E7E7E7;
+    border-radius: 10px;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .sort-btn i.ph-fill { width: 13px; height: 13px; flex: none; }
+
+  /* Rows */
+  .rows {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7.33px;
+  }
+  .row {
+    position: relative;
+    height: 64px;
+    padding: 0 15px;
+    border: 1px solid var(--row-line);
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+  }
+  .row-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    margin-right: 9px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .row-icon i.ph-fill { width: 20px; height: 20px; }
+  .tile-lavender { background: var(--violet-soft); }
+  .tile-peach { background: var(--orange-soft); }
+  .tile-blue { background: var(--blue-soft); }
+  .tile-mint { background: var(--mint-soft); }
+
+  .row-text { flex: 1 1 auto; min-width: 0; }
+  .row-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .row-sub {
+    margin: 1px 0 0;
+    font-size: 12.3px;
+    line-height: 17px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: #6B7280;
+    white-space: nowrap;
+  }
+  .trigger-col { width: 216px; flex: none; }
+  .trigger {
+    height: 24px;
+    padding: 0 8px 0 6px;
+    border: 1px solid #E7E7E7;
+    border-radius: 999px;
+    background: #FAFAFA;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .trigger i.ph-fill { width: 10px; height: 10px; color: #8B7CF6; flex: none; }
+  .trigger b { font-weight: 400; color: #9CA3AF; }
+  .trigger strong { font-weight: 600; color: var(--ink); }
+
+  .steps-col { width: 105px; flex: none; display: flex; flex-direction: column; gap: 5px; }
+  .dots { display: flex; align-items: center; gap: 6px; height: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--violet-dot); flex: none; }
+  .dot.gray { background: var(--dot-gray); }
+  .dot.orange { background: var(--dot-orange); }
+  .steps-caption {
+    font-size: 11.5px;
+    line-height: 14px;
+    font-weight: 400;
+    color: #9CA3AF;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    width: 168px;
+    flex: none;
+    display: grid;
+    grid-template-columns: 56px 56px 56px;
+  }
+  .metric { display: flex; flex-direction: column; }
+  .metric-label {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 400;
+    color: #9CA3AF;
+    letter-spacing: -0.005em;
+  }
+  .metric-value {
+    margin-top: 0;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-value.muted { color: #9CA3AF; font-weight: 500; }
+
+  .status-col { width: 72px; flex: none; display: flex; align-items: center; }
+  .status {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .status i { width: 5px; height: 5px; border-radius: 999px; background: currentColor; display: block; }
+  .status--active { background: #E3FFF7; color: #009A6B; }
+  .status--paused, .status--draft { background: #F1F2F2; color: #6B7280; }
+  .status--active i { background: var(--green-dot); }
+
+  .switch {
+    width: 27px;
+    height: 16px;
+    border-radius: 999px;
+    background: #DADDE2;
+    position: relative;
+    flex: none;
+    margin-right: 13px;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.18);
+  }
+  .switch.on { background: var(--violet); }
+  .switch.on::after { left: 13px; }
+  .row-menu { width: 14px; flex: none; color: #8A8A8A; display: inline-flex; justify-content: center; }
+  .row-menu i.ph-fill { width: 14px; height: 14px; }
+
+  /* Template strip */
+  .template-row {
+    height: 56px;
+    margin-top: 6.7px;
+    padding: 0 12px 0 15px;
+    border: 1px solid var(--row-line);
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+  }
+  .template-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    margin-right: 10px;
+    background: var(--violet-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .template-icon i.ph-fill { width: 17px; height: 17px; }
+  .template-text { min-width: 0; position: relative; top: 1px; }
+  .template-title {
+    margin: 0;
+    font-size: 12.35px;
+    line-height: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .template-sub {
+    margin: 1px 0 0;
+    font-size: 11.6px;
+    line-height: 15px;
+    font-weight: 400;
+    color: #6B7280;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .template-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip {
+    height: 23px;
+    padding: 0 9.5px 0 7.5px;
+    border: 1px solid #ECECEC;
+    border-radius: 999px;
+    background: #FCFCFC;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #6B7280;
+    white-space: nowrap;
+  }
+  .chip i.ph-fill { width: 11px; height: 11px; flex: none; }
+  .browse {
+    margin-left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .browse i.ph-fill { width: 11px; height: 11px; color: #6B7280; }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 200px minmax(0, 1fr); }
+    .sidebar { width: 200px; padding-left: 24px; padding-right: 12px; }
+    .row-text { min-width: 120px; }
+    .trigger-col { width: 190px; }
+    .steps-col { width: 95px; }
+    .metrics { width: 144px; grid-template-columns: repeat(3, 48px); }
+    .status-col { width: 66px; }
+  }
+  @media (max-width: 860px) {
+    .app { display: block; }
+    .sidebar { display: none; }
+    .workspace { padding: 24px 12px; }
+    .topbar { padding-left: 0; }
+    .panel { max-width: 100%; min-height: 0; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+    .kpi { min-height: 150px; border-bottom: 1px solid var(--line-soft); }
+    .row { height: auto; flex-wrap: wrap; gap: 10px; padding: 14px; }
+    .row-text { width: 100%; flex: 1 1 calc(100% - 50px); }
+    .trigger-col, .steps-col, .metrics, .status-col { flex: none; }
+    .template-row { height: auto; padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+    .template-right { margin-left: 0; flex-wrap: wrap; }
+    .list-head { height: auto; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+    .list-controls { margin-top: 0; flex-wrap: wrap; }
+  }
+
+  /* Phosphor Fill icon sizing + colors */
+  .search i.ph-fill { font-size: 14px; }
+  .icon-square i.ph-fill { font-size: 15px; }
+  .btn i.ph-fill { font-size: 14px; }
+  .kpi-icon i.ph-fill { font-size: 13px; }
+  .kpi-dots i.ph-fill { font-size: 16px; }
+  .delta i.ph-fill { font-size: 11px; }
+  .refresh i.ph-fill { font-size: 12px; }
+  .sort-btn i.ph-fill { font-size: 13px; }
+  .row-icon i.ph-fill { font-size: 20px; }
+  .trigger i.ph-fill { font-size: 10px; }
+  .row-menu i.ph-fill { font-size: 14px; }
+  .template-icon i.ph-fill { font-size: 17px; }
+  .chip i.ph-fill { font-size: 11px; }
+  .browse i.ph-fill { font-size: 11px; }
+  .side-item .ic { font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .crumbs .grid-ic { font-size: 11px; display: inline-flex; }
+  .crumbs .sep { font-size: 12px; display: inline-flex; }
+  .row-icon.tile-lavender, .template-icon { color: #6F4AF9; }
+  .row-icon.tile-peach { color: #F9931F; }
+  .row-icon.tile-blue { color: #4A92FA; }
+  .row-icon.tile-mint { color: #0FA98A; }
+  /* ───────── Katalog Entitas additions (MailPulse tokens only) ───────── */
+  [hidden] { display: none !important; }
+  button.side-item { width: 100%; text-align: left; }
+  .side-item .tier-dot { width: 8px; height: 8px; border-radius: 999px; margin: 0 5px 0 0; flex: none; display: inline-block; }
+  .tier-dot--bronze { background: #D97706; }
+  .tier-dot--silver { background: #94A3B8; }
+  .tier-dot--gold { background: #EAB308; }
+
+  .search--wide { width: 200px; padding: 0 11px; }
+  .search input { border: 0; outline: none; background: transparent; font: inherit; color: var(--ink); width: 100%; min-width: 0; letter-spacing: inherit; }
+  .search input::placeholder { color: #9CA3AF; }
+  .search:focus-within { border-color: #D9D9D9; box-shadow: 0 0 0 2px rgba(111, 74, 249, 0.12); }
+
+  .kpi-value-row { gap: 8px; }
+  .delta { flex: none; }
+  .delta--muted { background: #F1F2F2; color: #6B7280; }
+  .kpi-footer > span:not(.refresh) { display: inline-block; max-width: calc(100% - 52px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+
+  .row--entity { cursor: pointer; }
+  .row--entity:hover { border-color: #D9D9D9; }
+  .row--entity:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .row-icon.tile-lavender { color: #6F4AF9; }
+  .row-icon.tile-blue { color: #4A92FA; }
+  .row-icon.tile-mint { color: #0FA98A; }
+  .row--entity { height: auto; min-height: 64px; padding: 10px 15px; }
+  .row--entity .steps-col { width: 115px; }
+  .row--entity .row-text { overflow: hidden; }
+  .row--entity .row-title, .row--entity .row-sub { overflow: hidden; text-overflow: ellipsis; }
+  .row-aliases { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; min-width: 0; }
+  .alias-tag { display: inline-flex; align-items: center; gap: 3px; height: 24px; max-width: 230px; padding: 0 8px 0 6px; border: 1px solid #E7E7E7; border-radius: 999px; background: #FAFAFA; font-size: 12px; line-height: 16px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; }
+  .alias-tag i.ph-fill { font-size: 10px; color: #8B7CF6; flex: none; }
+  .alias-tag strong { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  .alias-tag--more strong, .alias-tag--more b { font-weight: 600; color: #6B7280; overflow: hidden; text-overflow: ellipsis; }
+  .row--entity .metrics { width: 176px; grid-template-columns: repeat(3, 54px); column-gap: 4px; }
+  .row--entity .metric-label { font-size: 11.5px; }
+  .row--entity .metric-value { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status--bronze { background: #FEF2E3; color: #B45309; }
+  .status--bronze i { background: #F9931F; }
+  .status--silver { background: #EEF2F6; color: #475569; }
+  .status--silver i { background: #94A3B8; }
+  .status--gold { background: #FEF7E0; color: #A16207; }
+  .status--gold i { background: #EAB308; }
+  .detail-btn { width: 27px; height: 27px; border: 1px solid #ECECEC; border-radius: 9px; background: #FFFFFF; color: #6B7280; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-right: 0; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+  .detail-btn:hover { border-color: #D9D9D9; color: var(--ink); }
+  .detail-btn i.ph-fill { font-size: 13px; }
+
+  .rows { gap: 0; }
+  .rows-inner { display: flex; flex-direction: column; gap: 7.33px; }
+  .empty { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13px; border: 1px dashed #E5E5E5; border-radius: 12px; background: #FAFAFA; }
+  .template-row button.chip { cursor: pointer; }
+  .template-row button.chip:disabled { opacity: 0.45; cursor: not-allowed; }
+  .template-row .browse:disabled { opacity: 0.45; cursor: not-allowed; }
+  .template-right { gap: 8px; }
+  .legend-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: #6B7280; white-space: nowrap; }
+  .legend-chip i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+
+
+  /* ───────── Overview panels ───────── */
+  .ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 14px 16px 0; }
+  @media (max-width: 1100px) { .ring-c span { font-size: 15px; } .iss > div { grid-template-columns: 64px 1fr; } .iss b { font-size: 17px; } .rank-2 { grid-template-columns: 1fr; } .avgs b { font-size: 17px; } }
+  .ov-top { grid-template-columns: 2fr 1fr; }
+  .ov-bot { grid-template-columns: 1fr 1fr 1.25fr; padding-bottom: 14px; }
+  .ov-stack { grid-column: auto; display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .ov-card { border: 1px solid #ECECEC; border-radius: 12px; background: #FFFFFF; padding: 16px; min-width: 0; }
+  .ov-card h3 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ov-card .ov-desc { margin: 0 0 14px; font-size: 12px; line-height: 17px; color: #6B7280; }
+  .ov-card .subh { margin: 16px 0 8px; font-size: 11px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; }
+  .snap { margin-left: auto; font-size: 10.5px; font-weight: 500; color: #6B7280; background: #F4F4F4; border-radius: 6px; padding: 1px 7px; letter-spacing: 0; }
+  .ov-note { margin: 12px 0 0; font-size: 11.5px; color: #9CA3AF; line-height: 1.45; }
+  /* stacked bar */
+  .stk { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #F4F4F4; gap: 2px; }
+  .stk span { display: block; min-width: 3px; }
+  .stk-leg { display: grid; gap: 10px; margin-top: 16px; }
+  .stk-leg > div { display: grid; grid-template-columns: 10px 1fr auto auto; gap: 10px; align-items: center; font-size: 12.5px; color: #4B5563; }
+  .stk-leg i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .stk-leg b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stk-leg em { font-style: normal; color: #9CA3AF; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+  /* rings */
+  .rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ring small { overflow-wrap: anywhere; }
+  .ring { display: grid; justify-items: center; gap: 8px; padding: 6px 0 2px; text-align: center; }
+  .ring-c { width: min(84px, 100%); aspect-ratio: 1; height: auto; border-radius: 50%; background: conic-gradient(var(--rc) calc(var(--p) * 1%), #F0F0F0 0); display: grid; place-items: center; }
+  .ring-c span { width: 76%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ring small { display: block; font-size: 12px; color: #4B5563; }
+  .ring small em { font-style: normal; color: #9CA3AF; }
+  .tip { position: relative; margin-left: -2px; width: 20px; height: 20px; display: inline-grid; place-items: center; color: #9CA3AF; font-size: 15px; border-radius: 50%; }
+  .tip:hover, .tip:focus-visible { color: var(--ink); outline: none; }
+  .tip::after { content: attr(data-tip); position: absolute; left: -4px; top: calc(100% + 8px); width: max-content; max-width: 230px; padding: 8px 10px; border-radius: 8px; background: #18181B; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; text-align: left; letter-spacing: 0; white-space: normal; opacity: 0; pointer-events: none; transform: translateY(-2px); transition: opacity .12s, transform .12s; z-index: 5; }
+  .tip:hover::after, .tip:focus-visible::after { opacity: 1; transform: none; }
+  /* segmented bars */
+  .sg { display: grid; gap: 16px; }
+  .sg-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; color: #374151; margin-bottom: 7px; }
+  .sg-h b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c); }
+  .sg-h b em { font-style: normal; font-weight: 400; color: #9CA3AF; margin-right: 8px; }
+  .sg-b { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+  .sg-b i { height: 11px; border-radius: 3px; background: #F2F2F2; display: block; }
+  .sg-b i.on { background: var(--c); }
+  /* progress list */
+  .plist { display: grid; gap: 14px; }
+  .plist > div { display: grid; gap: 6px; }
+  .plist .ph { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #4B5563; }
+  .plist .ph b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plist .pt { height: 6px; border-radius: 3px; background: #F0F0F0; overflow: hidden; }
+  .plist .pt span { display: block; height: 100%; border-radius: 3px; background: var(--violet); min-width: 2px; }
+  .stl { display: grid; gap: 18px; padding-top: 4px; }
+  .stl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .stl b { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stl span { font-size: 13px; line-height: 20px; color: #6B7280; padding-top: 4px; }
+  .plist2 { margin: 0; padding: 0; list-style: none; display: grid; }
+  .plist2 li { padding: 9px 4px; border-bottom: 1px solid #F1F1F1; font-size: 12.5px; line-height: 1.5; color: #4B5563; }
+  .plist2 li:last-child { border-bottom: 0; }
+  .plist2 b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .plist2--cols li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+  .plist2--cols b { margin: 0; }
+  .ilist { margin: 0; padding: 0; list-style: none; display: grid; }
+  .ilist li { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #F1F1F1; }
+  .ilist li:last-child { border-bottom: 0; }
+  .ilist .ic { width: 32px; height: 32px; border-radius: 9px; background: #fff; border: 1px solid #F0F0F0; box-shadow: 0 1px 3px rgba(16,24,40,0.08); display: grid; place-items: center; color: #4A92FA; font-size: 16px; }
+  .ilist .t { font-size: 13.5px; color: var(--ink); line-height: 1.35; }
+  .ilist .d { font-size: 12px; color: #9CA3AF; line-height: 1.4; margin-top: 1px; }
+  .ilist .v { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ilist .v b { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .ilist .v span { font-size: 12.5px; color: #9CA3AF; min-width: 40px; text-align: right; }
+  .pb { display: grid; gap: 14px; }
+  .pb-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink); }
+  .pb-h span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pb-h em { font-style: normal; color: #9CA3AF; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .pb-h b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pb-h > span:last-child { white-space: nowrap; }
+  .pb-t { height: 6px; border-radius: 99px; background: #F1F1F3; margin-top: 7px; overflow: hidden; }
+  .pb-t i { display: block; height: 100%; border-radius: 99px; background: var(--c, #9B7BF2); }
+  .pb-sub { margin: 18px 0 12px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #9CA3AF; }
+  .pb-sub:first-child { margin-top: 0; }
+  .ptabs { margin: 0; }
+  .h-act { margin-left: auto; font-size: 12px; font-weight: 400; }
+  .ov-card h3 .seg { font-size: 11.5px; font-weight: 500; padding: 3px 8px; }
+  .ov-card h3 .segmented { padding: 2px; gap: 0; }
+  .ov-card h3:has(.h-act) { flex-wrap: nowrap; gap: 8px; }
+  .ov-card h3:has(.h-act) > :first-child { white-space: nowrap; }
+  .ov-card h3:has(.h-act) .snap { padding: 1px 6px; font-size: 10px; white-space: nowrap; }
+  .ppane { margin-top: 4px; }
+  .cb { display: flex; gap: 3px; height: 14px; margin: 6px 0 20px; }
+  .cb i { display: block; min-width: 6px; border-radius: 4px; background: var(--c); }
+  .cl { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: flex-start; }
+  .cl > div { display: grid; gap: 4px; font-size: 13px; color: var(--ink); min-width: 0; }
+  .cl .h { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .cl .d { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .cl .h .n { margin-left: 6px; font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; flex: none; }
+  .cl .h .pp { color: #9CA3AF; font-size: 12.5px; flex: none; text-align: left; font-variant-numeric: tabular-nums; }
+  .cl .h span:nth-child(2) { flex: 0 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cl .v { padding-left: 17px; font-variant-numeric: tabular-nums; color: #6B7280; font-size: 12.5px; }
+  .cl .v b { font-weight: 600; color: var(--ink); font-size: 13.5px; margin-right: 5px; }
+  .pr { display: grid; gap: 22px; padding-top: 6px; }
+  .pr > div { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 12px; align-items: baseline; }
+  .pr b { font-size: 24px; line-height: 1.1; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+  .pr span { font-size: 14px; line-height: 1.4; color: #6B7280; }
+  /* issues */
+  .iss { display: grid; gap: 8px; }
+  .iss > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; background: #FEF2E3; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: #4B5563; }
+  .iss b { font-size: 20px; font-weight: 600; color: #B45309; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  /* alias */
+  .avgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .avgs > div { background: #F4F4F4; border-radius: 10px; padding: 10px 12px; }
+  .avgs b { display: block; font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .avgs span { font-size: 11.5px; color: #6B7280; }
+  .pchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pchip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: #E7F1FC; color: var(--ink); }
+  .pchip.ctx { background: #FEF2E3; }
+  .pchip.o { background: #F4F4F4; color: #4B5563; }
+  .pchip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* rank table */
+  .rank { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rank td { padding: 7px 4px; border-bottom: 1px solid #F1F1F1; color: #4B5563; }
+  .rank tr:last-child td { border-bottom: 0; }
+  .rank td:first-child { width: 22px; color: #9CA3AF; font-variant-numeric: tabular-nums; }
+  .rank td:last-child { text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rank--plain td:first-child { width: auto; color: #4B5563; }
+  .rank--plain td:nth-child(2) { color: var(--ink); font-weight: 600; text-align: right; white-space: nowrap; }
+  .rank--plain td:last-child { width: 56px; color: #9CA3AF; font-weight: 400; }
+  .rank-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 18px; }
+  .ov-graph { padding: 14px 16px 28px; }
+  .gbar { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 12px; }
+  .gctl .segmented { height: auto; flex-wrap: wrap; gap: 2px; }
+  .gctl .seg.is-active, .gbar .seg.is-active { font-weight: 500; }
+  .gctl .seg, .gbar .seg { font-family: inherit; cursor: pointer; }
+  .gbar { align-items: center; position: relative; }
+  .nw-bar .segmented { height: 32px; box-sizing: border-box; padding: 2px; display: inline-flex; align-items: center; flex-wrap: nowrap; }
+  .nw-bar .seg { display: inline-flex; align-items: center; gap: 6px; height: 28px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+  .gsw { height: 32px; }
+  .nw-top { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 200; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+  .nw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; pointer-events: none; }
+  .nw-bar > * { pointer-events: auto; }
+  .nw-bar .gsw { background: #fff; border: 1px solid #E7E7E7; border-radius: 10px; padding: 0 12px; box-sizing: border-box; }
+  .nw-bar .segmented { background: #F1F1F3; }
+  .nw-empty { display: grid; }
+  .nw-tags { position: absolute; left: 12px; top: 56px; z-index: 150; pointer-events: none; }
+  .gtags { margin: 0; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+  .gtags span { padding: 4px 10px; border-radius: 99px; background: #fff; border: 1px solid #ECECEC; font-size: 12px; color: #6B7280; }
+  .gtags b { font-weight: 600; color: var(--ink); }
+  .gdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .gsel-w { position: relative; }
+  .gsel { display: inline-flex; align-items: center; gap: 6px; height: 32px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #E7E7E7; background: #fff; font: inherit; font-size: 13px; color: #4B5563; cursor: pointer; }
+  .gsel b { font-weight: 500; color: var(--ink); } .gsel:hover { border-color: #C9C9CF; }
+  .gmenu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: 250px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid #E7E7E7; box-shadow: 0 8px 24px rgba(16,24,40,0.12); max-height: 340px; overflow: auto; }
+  .gmenu-h { display: flex; justify-content: space-between; padding: 4px 6px 6px; border-bottom: 1px solid #F1F1F1; margin-bottom: 4px; }
+  .gmenu-h button { border: 0; background: none; font: inherit; font-size: 12px; color: #6B7280; cursor: pointer; padding: 2px 0; } .gmenu-h button:hover { color: var(--ink); }
+  .gopt { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 8px; font-size: 12.5px; color: var(--ink); cursor: pointer; }
+  .gopt:hover { background: #F5F5F6; } .gopt input { accent-color: #18181B; margin: 0; }
+  .gopt i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .gopt span { flex: 1; } .gopt em { font-style: normal; color: #9CA3AF; font-size: 12px; }
+  .gsw { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #4B5563; cursor: pointer; user-select: none; }
+  .gsw input { position: absolute; opacity: 0; pointer-events: none; }
+  .gsw-t { width: 30px; height: 18px; border-radius: 99px; background: #D4D4D8; position: relative; transition: background .15s; }
+  .gsw-t::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+  .gsw input:checked + .gsw-t { background: #18181B; } .gsw input:checked + .gsw-t::after { transform: translateX(12px); }
+  .gsw input:focus-visible + .gsw-t { outline: 2px solid #6F4AF9; outline-offset: 2px; }
+  .gselect { height: 29px; min-width: 240px; max-width: 100%; padding: 0 28px 0 10px; border: 1px solid #E7E7E7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; color: var(--ink); letter-spacing: -0.01em; cursor: pointer; }
+  .gselect:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+  .gopen { margin-left: auto; font-size: 13px; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+  .gopen:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .eg { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 16px; align-items: stretch; }
+  .eg-graph { background: #F7F7F7; border: 1px solid #ECECEC; border-radius: 12px; padding: 8px; display: grid; align-items: center; }
+  .egsvg { width: 100%; height: auto; display: block; }
+  .egsvg .egc { fill: #6F4AF9; stroke: #18181B; stroke-width: 2.5; }
+  .egsvg .egct { font-size: 14px; font-weight: 600; fill: #18181B; paint-order: stroke; stroke: #F7F7F7; stroke-width: 4px; }
+  .egsvg .egn circle { fill: var(--c); stroke: #fff; stroke-width: 1.5; }
+  .egsvg .egn.is-cat { cursor: pointer; }
+  .egsvg .egn.is-cat circle { stroke: #18181B; stroke-width: 2; }
+  .egsvg .egn.is-cat:hover circle { stroke: #6F4AF9; stroke-width: 3; }
+  .egsvg text.en { font-size: 13px; fill: #18181B; paint-order: stroke; stroke: #F7F7F7; stroke-width: 3px; }
+  .egsvg text.er { font-size: 11px; fill: #6B7280; paint-order: stroke; stroke: #F7F7F7; stroke-width: 3px; }
+  .eg-side { border: 1px solid #ECECEC; border-radius: 12px; padding: 14px; display: grid; gap: 14px; align-content: start; max-height: 470px; overflow: auto; }
+  .eg-sum { display: grid; gap: 2px; }
+  .eg-sum b { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .eg-sum span { font-size: 12px; color: #6B7280; }
+  .eg-cat h5 { margin: 0 0 8px; font-size: 11px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 7px; }
+  .eg-cat h5 i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: block; }
+  .eg-cat h5 em { font-style: normal; font-weight: 500; color: #9CA3AF; margin-left: auto; letter-spacing: 0; }
+  .eg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .eg-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border-radius: 6px; background: #F4F4F4; font-size: 12px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+  .eg-chip span { color: #9CA3AF; font-size: 11px; }
+  .eg-chip.is-cat { background: #ECE9FC; }
+  .eg-chip.is-cat:hover { background: #E0DAFB; }
+  @media (max-width: 1100px) { .eg { grid-template-columns: 1fr; } .eg-side { max-height: none; } }
+  .hm { display: grid; gap: 4px; }
+  .hm-h, .hm-r, .hm-f { display: grid; gap: 4px; align-items: center; }
+  .hm-h span { font-size: 11px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; padding-bottom: 4px; }
+  .hm-r { text-decoration: none; border-radius: 8px; }
+  .hm-r:hover .hm-n { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+  .hm-r:hover .hm-c { outline: 1px solid rgba(24,24,27,0.18); }
+  .hm-n { font-size: 13px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+  .hm-c { height: 34px; border-radius: 6px; display: grid; place-items: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hm-c.is-0 { background: #F4F4F4; }
+  .hm-t { text-align: center; font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .hm-f { margin-top: 6px; padding-top: 10px; border-top: 1px solid #F0F0F0; font-size: 12px; color: #6B7280; }
+  .hm-f span { text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .hm-f span:first-child { text-align: left; font-weight: 400; }
+  .hm-leg { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 12px; font-size: 11.5px; color: #9CA3AF; }
+  .hm-leg i { width: 22px; height: 10px; border-radius: 3px; display: block; }
+  .hm-leg span:first-child { margin-right: 4px; } .hm-leg span:last-child { margin-left: 4px; }
+  .sk { width: 100%; height: auto; display: block; }
+  .sk .lk { fill: none; stroke-opacity: 0.28; transition: stroke-opacity .12s; }
+  .sk .lk:hover { stroke-opacity: 0.6; }
+  .sk.hl .lk { stroke-opacity: 0.05; }
+  .sk.hl .lk.on { stroke-opacity: 0.55; }
+  .sk .nd { cursor: default; }
+  .sk.hl .nd:not(.on) { opacity: 0.3; }
+  .sk text.sl { font-size: 12.5px; fill: #18181B; font-family: 'Geist', sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+  .sk text.sm { font-size: 11px; font-weight: 600; fill: #4B5563; text-transform: uppercase; letter-spacing: 0.04em; }
+  .sk text.so { fill: #6B7280; }
+  .sk .sv { fill: #9CA3AF; font-weight: 400; }
+  .sk a { cursor: pointer; }
+  .sk a:hover text.sl { fill: #6F4AF9; text-decoration: underline; }
+  .sk-foot { display: grid; grid-template-columns: 20% 30% 50%; margin-top: 6px; font-size: 11px; color: #9CA3AF; }
+  .sk-foot span:last-child { text-align: left; }
+  .tm-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-size: 12px; color: #4B5563; }
+  .tm-leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .tm-leg i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .tm { position: relative; width: 100%; }
+  .tm-e { position: absolute; border: 1px solid #E7E7E7; border-radius: 8px; background: #FFFFFF; overflow: hidden; }
+  .tm-h { position: absolute; left: 0; right: 0; top: 0; height: 22px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--ink); text-decoration: none; z-index: 1; background: #FFFFFF; }
+  .tm-h b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tm-h span { color: #9CA3AF; font-variant-numeric: tabular-nums; }
+  .tm-h:hover b { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+  .tm-t { position: absolute; box-sizing: border-box; padding: 4px 6px; overflow: hidden; background: rgba(var(--c), 0.18); border-radius: 3px; display: flex; flex-direction: column; gap: 1px; text-decoration: none; transition: background .12s; }
+  .tm-t:hover { background: rgba(var(--c), 0.38); }
+  .tm-t .n { font-size: 11.5px; line-height: 1.25; color: var(--ink); overflow-wrap: break-word; hyphens: auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .tm-t .l { font-size: 10.5px; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tm-t.is-cat .n { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(24,24,27,0.35); }
+  .nw { isolation: isolate; position: relative; height: 720px; border-radius: 12px; background-color: #FFFFFF; background-image: radial-gradient(circle, #D4D4D8 1.1px, transparent 1.3px); background-size: 20px 20px; border: 1px solid #ECECEC; overflow: hidden; }
+  .nw canvas { display: block; cursor: grab; touch-action: none; }
+  .nw-gl { position: absolute; inset: 0; }
+  .nw-lab { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .nw-l { position: absolute; left: 0; top: 0; font-size: 11.5px; color: #4B5563; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; will-change: transform; }
+  .nw-l.is-hub { color: #18181B; font-weight: 500; font-size: 12px; }
+  .nw-tip em.m { color: #6B7280; }
+  .nw-zoom button i { font-size: 13px; }
+  .nw-leg { position: absolute; left: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: #4B5563; pointer-events: none; }
+  .nw-leg span { display: inline-flex; align-items: center; gap: 7px; }
+  .nw-leg i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .nw-leg i.h { background: linear-gradient(90deg, #6F4AF9 33%, #4A92FA 33% 66%, #F9931F 66%); width: 12px; height: 8px; border-radius: 4px; }
+  .nw-leg i.g { width: 11px; height: 11px; background: none; border: 2px solid rgba(201,150,30,0.9); }
+  .nw-mode { flex: none; pointer-events: auto; display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E7E7E7; box-shadow: 0 1px 2px rgba(16,24,40,0.06); }
+  .nw-mode button { border: 0; background: none; padding: 5px 12px; border-radius: 7px; font: inherit; font-size: 12px; color: #6B7280; cursor: pointer; }
+  .nw-mode button:hover { color: #18181B; }
+  .nw-mode button.is-active { background: #F1F1F3; color: #18181B; font-weight: 500; }
+  .nw-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .nw-zoom button { width: 32px; height: 32px; border-radius: 9px; border: 1px solid #E7E7E7; background: #FFFFFF; color: #4B5563; font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 1px 2px rgba(16,24,40,0.06); }
+  .nw-zoom button:hover { border-color: #18181B; color: #18181B; }
+  .nw-pill { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 6px 14px; border-radius: 8px; border: 1px solid #E7E7E7; background: #FFFFFF; color: #6B7280; font-size: 12px; pointer-events: none; white-space: nowrap; }
+  .nw-tip { position: absolute; z-index: 3; max-width: 240px; padding: 8px 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E7E7E7; box-shadow: 0 4px 14px rgba(16,24,40,0.12); color: #18181B; font-size: 12px; line-height: 1.45; pointer-events: none; display: grid; gap: 2px; }
+  .nw-tip b { font-weight: 600; } .nw-tip span { color: #6B7280; } .nw-tip em { font-style: normal; color: #B45309; font-size: 11px; margin-top: 2px; }
+  .gbox { position: absolute; top: 10px; right: 10px; z-index: 2; width: 214px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.94); border: 1px solid #E7E7E7; box-shadow: 0 1px 3px rgba(16,24,40,0.06); display: grid; gap: 10px; pointer-events: none; }
+  .gbox .gstats { display: grid; gap: 3px; }
+  .gbox .gstat { background: none; padding: 0; border-radius: 0; font-size: 12px; color: #6B7280; white-space: normal; }
+  .gbox .glegend { display: grid; gap: 5px; padding-top: 10px; border-top: 1px solid #F0F0F0; font-size: 12px; color: #4B5563; }
+  .gbox .glegend span { white-space: normal; }
+  .gzoom { top: auto !important; bottom: 10px; }
+  .graph-empty { padding: 36px 0; text-align: center; color: #9CA3AF; font-size: 13px; }
+  .gsvg text { font-family: 'Geist', sans-serif; }
+  .gl, .gl-cat { letter-spacing: 0; }
+  @media (max-width: 860px) { .ov-grid, .ov-top, .ov-bot { grid-template-columns: 1fr; } .ov-stack { grid-column: auto; } .ov-grid, .ov-graph { padding-left: 12px; padding-right: 12px; } .rings, .avgs { grid-template-columns: 1fr; } }
+.gwrap{--card:#fff;--ink:#18181B;--mute:#6B7280;--soft:#F4F4F4;--line:#E7E7E7;--acc:#6F4AF9;padding:0}
+.ghead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.gstats{display:flex;flex-wrap:wrap;gap:6px}
+.gstat{font-size:12px;color:var(--mute);background:var(--soft);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.gstat b{color:var(--ink);font-weight:600}
+.gctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gctl-l{font-size:13px;color:var(--mute);margin-left:4px}
+.gcanvas{position:relative}
+.gzoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}
+.gzoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 1px 2px #0002}
+.gzoom button:hover{border-color:var(--ink)}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-top:10px}
+.glegend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px}
+.glegend span{display:inline-flex;align-items:center;white-space:nowrap}
+.glegend svg{margin-right:6px}.lg-l{stroke:var(--mute);stroke-width:1.4}.lg-a{fill:var(--mute)}
+.ghint{font-size:11.5px;color:var(--mute)}
+.glegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--gc)}.glegend i.lg-cat{background:none;border:2px solid var(--ink);width:12px;height:12px}
+.gtog{display:flex;flex-wrap:wrap;gap:6px}.gtog button{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:5px 12px;min-height:32px;font-size:14px;cursor:pointer}.gtog button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gtog button:hover{border-color:var(--ink)}
+.gsvg{width:100%;height:600px;border:1px solid var(--line);display:block;background:var(--soft);border-radius:14px;cursor:grab;touch-action:none;user-select:none}
+.gsvg.grab{cursor:grabbing}
+.g-neg{--gc:#b23a48}.g-prov{--gc:#2f64b0}.g-kab{--gc:#1f8a5f}.g-loc{--gc:#4f9aa8}.g-edu{--gc:#b9822b}.g-pol{--gc:#d9542b}.g-gov{--gc:#2f64b0}.g-rel{--gc:#1f8a5f}.g-oth{--gc:#8a6a00}.g-ext{--gc:#9aa0a6}.g-per{--gc:#8e5bb5}
+.gn circle{fill:var(--gc);stroke:var(--card);stroke-width:1.5}
+.gn.gcat circle{stroke:var(--ink);stroke-width:2.5}.gn.gn-xcat circle{stroke:var(--ink);stroke-width:2}
+.gn.gclick{cursor:pointer}.gn.gclick:hover circle,.gn.gclick:focus circle{stroke:var(--acc);stroke-width:4}.gn.gn-xcat text{font-weight:600}
+.gn text{fill:var(--ink);font-size:11px;paint-order:stroke;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round}
+.gn .gl-cat{font-size:14px;font-weight:700}
+.gsvg.nolab .gn:not(.gcat):not(.gn-xcat) text{display:none}
+.ge line{stroke:var(--mute);stroke-opacity:.45;stroke-width:1.2}
+.ge-per line{stroke-dasharray:3 3}
+#gar path{fill:var(--mute)}
+.gel{display:none;font-size:10px;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--soft);stroke-width:3px}
+.gsvg.hl .gn:not(.on){opacity:.15}.gsvg.hl .ge:not(.on){opacity:.06}
+.gsvg.hl .ge.on line{stroke:var(--acc);stroke-opacity:.9;stroke-width:1.8}.gsvg.hl .ge.on .gel{display:block}
+.gsvg.hl .gn.on text{display:block}
+
+  /* ───────── Detail drawer ───────── */
+  .ov { position: fixed; inset: 0; background: rgba(24, 24, 27, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 30; }
+  .ov.on { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--canvas); z-index: 31; transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; border-left: 1px solid #EAEAEA; box-shadow: -12px 0 32px rgba(24, 24, 27, 0.12); }
+  .drawer.on { transform: none; }
+  .drawer-head { background: #FFFFFF; border-bottom: 1px solid #EAEAEA; padding: 16px 20px; display: grid; gap: 10px; }
+  .drawer-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .drawer-meta { font-size: 11.5px; color: #9CA3AF; letter-spacing: 0; overflow-wrap: anywhere; }
+  .drawer-close { margin-left: auto; }
+  .drawer-title { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+  .drawer-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .drawer-body { overflow: auto; padding: 16px 20px 80px; flex: 1; display: grid; gap: 12px; align-content: start; }
+  .sec { background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .sec h4 { margin: 0 0 10px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .sec .subh { margin: 14px 0 6px; font-size: 11px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; }
+  .sec p { margin: 0; line-height: 1.6; font-size: 13px; color: var(--ink); }
+  .sec ul.l { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: #4B5563; }
+  .sec ul.l li { margin: 3px 0; }
+  .sec .src a { overflow-wrap: anywhere; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .sec code { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; background: #F4F4F4; padding: 1px 4px; border-radius: 4px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .kv > div { min-width: 0; overflow-wrap: anywhere; }
+  .kv > div > span:first-child { display: block; color: #9CA3AF; font-size: 11px; line-height: 15px; margin-bottom: 2px; letter-spacing: 0; }
+  .tblwrap { overflow-x: auto; margin: 0 -2px; }
+  table.dtbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+  .dtbl th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #EAEAEA; color: #9CA3AF; font-weight: 500; font-size: 11px; white-space: nowrap; }
+  .dtbl td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #F1F1F1; vertical-align: top; color: #4B5563; }
+  .dtbl tr:last-child td { border-bottom: 0; }
+  .dtbl td b { color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .achip { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 500; background: #E7F1FC; color: var(--ink); line-height: 1.35; }
+  .achip.ctx { background: #FEF2E3; }
+  .pol { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 6px; background: #F4F4F4; color: #6B7280; white-space: nowrap; }
+  .vst { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #F4F4F4; color: #6B7280; white-space: nowrap; }
+  .vst.v-verified { background: #E7F1FC; color: var(--ink); }
+  .vst.v-disputed, .vst.v-outdated { background: #FEF2E3; color: var(--ink); }
+  .flag { background: #FEF2E3; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink); margin: 6px 0 0; }
+  .flag:first-of-type { margin-top: 0; }
+  .tl { display: grid; gap: 8px; }
+  .tl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; font-size: 12.5px; line-height: 1.45; }
+  .tl > div > span:first-child { color: #9CA3AF; }
+  .tl b { font-weight: 600; color: var(--ink); }
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .figs > div { background: #F4F4F4; border-radius: 10px; padding: 12px 14px; }
+  .figs b { display: block; font-size: 22px; line-height: 1.15; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .figs span { display: block; font-size: 11.5px; line-height: 1.4; color: #6B7280; margin-top: 2px; }
+  .nil { color: #9CA3AF; }
+  .empty-f { color: #9CA3AF; font-size: 12.5px; margin: 2px 0; }
+  .json-editor { width: 100%; min-height: 420px; border: 1px solid #ECECEC; border-radius: 10px; background: #FFFFFF; padding: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--ink); resize: vertical; letter-spacing: 0; outline: none; }
+  .json-editor:focus { border-color: #6F4AF9; box-shadow: 0 0 0 2px rgba(111, 74, 249, 0.12); }
+  .err { color: #DC2626; font-size: 12.5px; margin: 6px 0 0; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: linear-gradient(180deg, #5C5C5C 0%, #1A1A1A 100%); color: #FFFFFF; padding: 10px 16px; border-radius: 999px; z-index: 60; display: none; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); max-width: calc(100% - 32px); }
+  .toast.on { display: flex; }
+
+  @media (max-width: 1100px) {
+    .row--entity .steps-col { width: 105px; }
+    .row--entity .metrics { width: 150px; grid-template-columns: repeat(3, 46px); column-gap: 4px; }
+    .row--entity .metric-value { max-width: 46px; }
+  }
+  @media (max-width: 860px) {
+    .ov-grid, .ov-graph { padding-left: 12px; padding-right: 12px; }
+    .search--wide { width: 150px; }
+    .row--entity .detail-btn { margin-right: 0; }
+    .drawer { width: 100%; }
+    .drawer-title { font-size: 21px; }
+    .tl > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  a.side-item { text-decoration: none; width: 100%; text-align: left; }
+  .head-actions .btn { text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Katalog Entitas navigation">
+    <div class="brand">
+      <img src="./assets/logo-mark.png" alt="" />
+      <span class="brand-name">Katalog Entitas</span>
+    </div>
+
+    <div class="side-group-label label-main">Main menu</div>
+    <nav class="side-list side-list--main" aria-label="Main menu">
+      <a class="side-item is-active" href="./overview.html" aria-current="page"><i class="ph-fill ph-squares-four ic"></i>Overview</a>
+      <a class="side-item" href="./katalog-topnav.html"><i class="ph-fill ph-file-text ic"></i>Katalog</a>
+    </nav>
+
+    <div class="side-divider"></div>
+    <div class="side-group-label">Manajemen Data</div>
+    <nav class="side-list side-list--tight" aria-label="Manajemen Data">
+      <a class="side-item" href="./katalog-topnav.html?tier=bronze"><span class="tier-dot tier-dot--bronze"></span>Bronze<span class="side-badge" id="cnt-bronze">380.179</span></a>
+      <a class="side-item" href="./katalog-topnav.html?tier=silver"><span class="tier-dot tier-dot--silver"></span>Silver<span class="side-badge" id="cnt-silver">30</span></a>
+      <a class="side-item" href="./katalog-topnav.html?tier=gold"><span class="tier-dot tier-dot--gold"></span>Gold<span class="side-badge" id="cnt-gold">0</span></a>
+    </nav>
+
+    <div class="side-divider side-divider--2"></div>
+    <div class="side-group-label">Resources</div>
+    <nav class="side-list side-list--tight" aria-label="Resources">
+      <a class="side-item" href="./overview.html#graph"><i class="ph-fill ph-share-network ic"></i>Graph relasi</a>
+      <a class="side-item" href="./katalog-topnav.html?action=export"><i class="ph-fill ph-stack ic"></i>Ekspor lapisan</a>
+      <a class="side-item" href="./katalog-topnav.html?action=import"><i class="ph-fill ph-file-text ic"></i>Impor JSON</a>
+    </nav>
+
+    <div class="side-divider side-divider--3"></div>
+    <div class="side-group-label">Settings</div>
+    <nav class="side-list side-list--tight side-list--settings" aria-label="Settings">
+      <button class="side-item" type="button"><i class="ph-fill ph-warning ic"></i>Help Center</button>
+      <button class="side-item" type="button"><i class="ph-fill ph-gear ic"></i>System Settings</button>
+    </nav>
+  </aside>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumbs" aria-label="Breadcrumb">
+        <i class="ph-fill ph-squares-four grid-ic"></i>
+        <span>Workspace</span>
+        <i class="ph-fill ph-caret-right sep"></i>
+        <span class="current">Overview</span>
+      </div>
+      <div class="top-actions">
+        <label class="search search--wide" role="search">
+          <i class="ph-fill ph-magnifying-glass"></i>
+          <input id="q" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
+        </label>
+        <button class="icon-square" type="button" aria-label="Notifications">
+          <i class="ph-fill ph-bell"></i>
+        </button>
+        <div class="avatar"><img src="./assets/avatar.png" alt="User avatar" /></div>
+      </div>
+    </header>
+    <main class="panel">
+      <section class="panel-head">
+        <div>
+          <h1 class="panel-title">Overview</h1>
+          <p class="panel-sub">Ringkasan lapisan data katalog entitas dan visualisasi graph relasi.</p>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Ringkasan katalog">
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--violet"><i class="ph-fill ph-stack"></i></span>
+            <span class="kpi-label">Bronze (DB)</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-bronze">—</span>
+            <span class="delta" id="kpi-bronze-delta"><i class="ph-fill ph-trend-up"></i>snapshot</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            <span id="kpi-bronze-foot">Memuat…</span>
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--green"><i class="ph-fill ph-users"></i></span>
+            <span class="kpi-label">Silver</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-silver">—</span>
+            <span class="delta" id="kpi-silver-delta">—</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            <span id="kpi-silver-foot">Memuat…</span>
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--orange"><i class="ph-fill ph-star"></i></span>
+            <span class="kpi-label">Gold</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-gold">—</span>
+            <span class="delta delta--muted" id="kpi-gold-delta">—</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            <span id="kpi-gold-foot">Memuat…</span>
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-icon kpi-icon--blue"><i class="ph-fill ph-chart-bar"></i></span>
+            <span class="kpi-label">Cakupan kurasi</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-cov">—</span>
+            <span class="delta" id="kpi-cov-delta">—</span>
+          </div>
+          <div class="kpi-footer">
+            <span class="refresh refresh--left"><i class="ph-fill ph-arrows-clockwise"></i></span>
+            <span id="kpi-cov-foot">Memuat…</span>
+            <span class="refresh refresh--right"><i class="ph-fill ph-arrows-clockwise"></i></span>
+          </div>
+        </article>
+      </section>
+
+      <div id="overview-view"></div>
+    </main>
+  </div>
+</div>
+<script src="./assets/vendor/three.min.js"></script>
+<script>
+
+(function () {
+'use strict';
+const D = {"bronze":{"organization":196074,"person":21703,"location":162402,"all":380179},"n":{"person":10,"organization":10,"location":10},"comp":{"person":81,"organization":67,"location":87},"alias":{"total":231,"avg":{"person":11.9,"organization":4.2,"location":7},"pol":{"show":190,"show_with_context_only":39,"detect_only_no_attribution":1,"fuzzy_match_only":1}},"items":[{"id":"person-1","kind":"person","tier":"silver","enrichment":{"name":"Gibran Rakabuming Raka","real_formal_name":"Gibran Rakabuming Raka","alias_detail":[{"alias":"gibran rakabuming raka","display_policy":"show"},{"alias":"gibran rakabuming","display_policy":"show"},{"alias":"gibran raka","display_policy":"show"},{"alias":"mas gibran","display_policy":"show"},{"alias":"mas wapres","display_policy":"show"},{"alias":"wapres gibran","display_policy":"show"},{"alias":"wakil presiden gibran","display_policy":"show"},{"alias":"wali kota solo gibran","display_policy":"show"},{"alias":"mantan wapres gibran","display_policy":"show"},{"alias":"eks wapres gibran","display_policy":"show"},{"alias":"wapres ke-14","display_policy":"show"},{"alias":"@gibran_rakabuming","display_policy":"show"},{"alias":"@gibran_tweet","display_policy":"show"}],"connected_entities":[{"name":"Joko Widodo","relation":"father"},{"name":"Kaesang Pangarep","relation":"sibling"},{"name":"Selvi Ananda","relation":"spouse"},{"name":"Prabowo Subianto","relation":"former_running_mate"},{"name":"Andi Amran Sulaiman","relation":"successor"},{"name":"Iriana","relation":"mother"},{"name":"Kahiyang Ayu","relation":"sibling"}],"organizations":[],"educations":[{"name":"Orchid Park Secondary School, Singapura"},{"name":"UTS Insearch, Sydney"},{"name":"Management Development Institute of Singapore (MDIS)","degree":"Sarjana","major":"Marketing"}],"profile":{},"birthplace":{"city":"Kota Surakarta","address":"Surakarta, Jawa Tengah"}}},{"id":"person-2","kind":"person","tier":"silver","enrichment":{"name":"Anies Baswedan","real_formal_name":"Anies Rasyid Baswedan","alias_detail":[{"alias":"anies rasyid baswedan","display_policy":"show"},{"alias":"anies baswedan","display_policy":"show"},{"alias":"mas anies","display_policy":"show"},{"alias":"abah anies","display_policy":"show"},{"alias":"abah","display_policy":"show"},{"alias":"pak anies","display_policy":"show"},{"alias":"gubernur anies","display_policy":"show"},{"alias":"capres anies","display_policy":"show"},{"alias":"mendikbud anies","display_policy":"show"},{"alias":"eks gubernur dki anies","display_policy":"show"},{"alias":"@aniesbaswedan","display_policy":"show"}],"connected_entities":[{"name":"Fery Farhati Ganis","relation":"spouse"},{"name":"Muhaimin Iskandar","relation":"former_running_mate"},{"name":"Novel Baswedan","relation":"cousin"},{"name":"Sahrin Hamid","relation":"colleague"},{"name":"Rasyid Baswedan","relation":"father"},{"name":"Aliyah Rasyid","relation":"mother"},{"name":"Abdurrahman Baswedan","relation":"grandfather"}],"organizations":[{"name":"Indonesia Mengajar","title":"Pendiri, Indonesia Mengajar"},{"name":"Gerakan Rakyat","title":"Anggota, Gerakan Rakyat"}],"educations":[{"name":"SMA Negeri 2 Yogyakarta","degree":"SMA"},{"name":"Universitas Gadjah Mada","degree":"Sarjana","major":"Ekonomi"},{"name":"University of Maryland","degree":"Magister","major":"Kebijakan Publik"},{"name":"Northern Illinois University","degree":"Doktor","major":"Ilmu Politik"}],"profile":{"party":"Gerakan Rakyat (anggota ormas sejak Des 2025; status di partai perlu dicek)"},"birthplace":{"city":"Kab. Kuningan","address":"Kuningan, Jawa Barat"}}},{"id":"person-3","kind":"person","tier":"silver","enrichment":{"name":"Dedi Mulyadi","real_formal_name":"Dedi Mulyadi","alias_detail":[{"alias":"dedi mulyadi","display_policy":"show"},{"alias":"kang dedi","display_policy":"show"},{"alias":"kang dedi mulyadi","display_policy":"show"},{"alias":"bapak aing","display_policy":"show"},{"alias":"bapa aing","display_policy":"show"},{"alias":"kdm bapak aing","display_policy":"show"},{"alias":"gubernur dedi mulyadi","display_policy":"show"},{"alias":"gubernur jabar dedi mulyadi","display_policy":"show"},{"alias":"gubernur jawa barat dedi mulyadi","display_policy":"show"},{"alias":"bupati purwakarta dedi mulyadi","display_policy":"show"},{"alias":"@dedimulyadi71","display_policy":"show"},{"alias":"@DediMulyadi71","display_policy":"show"},{"alias":"@dedimulyadiofficial","display_policy":"show"}],"connected_entities":[{"name":"Erwan Setiawan","relation":"deputy"},{"name":"Anne Ratna Mustika","relation":"former_spouse"}],"organizations":[{"name":"Partai Golkar","title":"Ketua DPD Jawa Barat, Partai Golkar"},{"name":"Partai Gerindra","title":"Kader, Partai Gerindra"}],"educations":[{"name":"Sekolah Tinggi Hukum Purnawarman, Purwakarta","degree":"Sarjana","major":"Hukum"}],"profile":{"party":"Gerindra"},"birthplace":{"city":"Kab. Subang","address":"Subang, Jawa Barat"}}},{"id":"person-4","kind":"person","tier":"silver","enrichment":{"name":"Agus Harimurti Yudhoyono","real_formal_name":"Agus Harimurti Yudhoyono","alias_detail":[{"alias":"agus harimurti yudhoyono","display_policy":"show"},{"alias":"agus harimurti","display_policy":"show"},{"alias":"agus yudhoyono","display_policy":"show"},{"alias":"mas ahy","display_policy":"show"},{"alias":"mas agus","display_policy":"show"},{"alias":"menko ahy","display_policy":"show"},{"alias":"menko infrastruktur ahy","display_policy":"show"},{"alias":"ketum demokrat ahy","display_policy":"show"},{"alias":"menteri atr ahy","display_policy":"show"},{"alias":"mayor agus yudhoyono","display_policy":"show"},{"alias":"@agusyudhoyono","display_policy":"show"},{"alias":"@AgusYudhoyono","display_policy":"show"}],"connected_entities":[{"name":"Susilo Bambang Yudhoyono","relation":"father"},{"name":"Edhie Baskoro Yudhoyono","relation":"sibling"},{"name":"Annisa Pohan","relation":"spouse"},{"name":"Ani Yudhoyono","relation":"mother"}],"organizations":[{"name":"Partai Demokrat","title":"Ketua Umum, Partai Demokrat"},{"name":"The Yudhoyono Institute","title":"Direktur Eksekutif, The Yudhoyono Institute"}],"educations":[{"name":"SMA Taruna Nusantara","degree":"SMA"},{"name":"Akademi Militer","degree":"Perwira"},{"name":"Nanyang Technological University","degree":"Magister","major":"Strategic Studies"},{"name":"Harvard Kennedy School","degree":"Magister","major":"Administrasi Publik"},{"name":"Webster University","degree":"Magister","major":"Leadership and Management"},{"name":"Universitas Airlangga","degree":"Doktor","major":"Pengembangan SDM"}],"profile":{"party":"Demokrat"},"birthplace":{"city":"Kota Bandung","address":"Bandung, Jawa Barat"}}},{"id":"person-5","kind":"person","tier":"silver","enrichment":{"name":"Ganjar Pranowo","real_formal_name":"Ganjar Pranowo","alias_detail":[{"alias":"ganjar pranowo","display_policy":"show"},{"alias":"mas ganjar","display_policy":"show"},{"alias":"pak ganjar","display_policy":"show"},{"alias":"rambut putih","display_policy":"show"},{"alias":"si rambut putih","display_policy":"show"},{"alias":"gubernur ganjar","display_policy":"show"},{"alias":"gubernur jateng ganjar","display_policy":"show"},{"alias":"capres ganjar","display_policy":"show"},{"alias":"@ganjar_pranowo","display_policy":"show"},{"alias":"@ganjarpranowo","display_policy":"show"}],"connected_entities":[{"name":"Siti Atikoh Supriyanti","relation":"spouse"},{"name":"Mahfud MD","relation":"former_running_mate"},{"name":"Megawati Soekarnoputri","relation":"party_leader"}],"organizations":[{"name":"PDI Perjuangan","title":"Ketua DPP, PDI Perjuangan"},{"name":"KAGAMA","title":"Ketua Umum, KAGAMA"}],"educations":[{"name":"SMA BOPKRI 1 Yogyakarta","degree":"SMA"},{"name":"Universitas Gadjah Mada","degree":"Sarjana","major":"Hukum"},{"name":"Universitas Indonesia","degree":"Magister","major":"Ilmu Politik"}],"profile":{"party":"PDI-P"},"birthplace":{"city":"Kab. Karanganyar","address":"Karanganyar, Jawa Tengah"}}},{"id":"person-6","kind":"person","tier":"silver","enrichment":{"name":"Ridwan Kamil","real_formal_name":"Mochamad Ridwan Kamil","alias_detail":[{"alias":"mochamad ridwan kamil","display_policy":"show"},{"alias":"ridwan kamil","display_policy":"show"},{"alias":"kang emil","display_policy":"show"},{"alias":"kang ridwan kamil","display_policy":"show"},{"alias":"gubernur ridwan kamil","display_policy":"show"},{"alias":"wali kota bandung ridwan kamil","display_policy":"show"},{"alias":"cagub ridwan kamil","display_policy":"show"},{"alias":"@ridwankamil","display_policy":"show"},{"alias":"@ridwankamil.official","display_policy":"show"}],"connected_entities":[{"name":"Atalia Praratya","relation":"former_spouse"},{"name":"Suswono","relation":"former_running_mate"},{"name":"Uu Ruzhanul Ulum","relation":"former_deputy"},{"name":"Atje Misbach Muhjiddin","relation":"father"}],"organizations":[{"name":"Partai Golkar","title":"Kader, Partai Golkar"},{"name":"Indonesia Berkebun","title":"Penggagas, Indonesia Berkebun"}],"educations":[{"name":"Institut Teknologi Bandung","degree":"Sarjana","major":"Arsitektur"},{"name":"University of California, Berkeley","degree":"Magister","major":"Urban Design"}],"profile":{"party":"Golkar (keanggotaan terbaru belum dicek)"},"birthplace":{"city":"Kota Bandung","address":"Bandung, Jawa Barat"}}},{"id":"person-7","kind":"person","tier":"silver","enrichment":{"name":"Sandiaga Uno","real_formal_name":"Sandiaga Salahuddin Uno","alias_detail":[{"alias":"sandiaga salahuddin uno","display_policy":"show"},{"alias":"sandiaga uno","display_policy":"show"},{"alias":"sandiaga","display_policy":"show"},{"alias":"bang sandi","display_policy":"show"},{"alias":"mas menteri sandi","display_policy":"show"},{"alias":"sandi uno","display_policy":"show"},{"alias":"menparekraf sandiaga","display_policy":"show"},{"alias":"wagub dki sandiaga","display_policy":"show"},{"alias":"cawapres sandiaga","display_policy":"show"},{"alias":"@sandiuno","display_policy":"show"},{"alias":"@sandiuno.official","display_policy":"show"}],"connected_entities":[{"name":"Nur Asia","relation":"spouse"},{"name":"Anies Baswedan","relation":"former_running_mate"},{"name":"Prabowo Subianto","relation":"former_running_mate"},{"name":"Edwin Soeryadjaya","relation":"business_partner"},{"name":"Razif Halik Uno","relation":"father"},{"name":"Mien R. Uno","relation":"mother"}],"organizations":[{"name":"HIPMI","title":"Ketua Umum, HIPMI"},{"name":"PPP","title":"Ketua Bappilu, PPP"},{"name":"PPP","title":"Kader, PPP"}],"educations":[{"name":"Wichita State University","degree":"Sarjana","major":"Business Administration"},{"name":"George Washington University","degree":"Magister","major":"Business Administration"}],"profile":{"party":"PPP (sejak 2023)"},"birthplace":{"city":"Kota Pekanbaru","address":"Rumbai, Pekanbaru, Riau"}}},{"id":"person-8","kind":"person","tier":"silver","enrichment":{"name":"Erick Thohir","real_formal_name":"Erick Thohir","alias_detail":[{"alias":"erick thohir","display_policy":"show"},{"alias":"bang erick","display_policy":"show"},{"alias":"pak erick","display_policy":"show"},{"alias":"menpora erick thohir","display_policy":"show"},{"alias":"ketum pssi erick thohir","display_policy":"show"},{"alias":"menteri bumn erick thohir","display_policy":"show"},{"alias":"@erickthohir","display_policy":"show"},{"alias":"@erick.thohir","display_policy":"show"}],"connected_entities":[{"name":"Mochamad Thohir","relation":"father"},{"name":"Garibaldi Thohir","relation":"sibling"},{"name":"Elizabeth Tjandra","relation":"spouse"}],"organizations":[{"name":"PSSI","title":"Ketua Umum, PSSI"},{"name":"Panitia Asian Games 2018 (INASGOC)","title":"Ketua, Panitia Asian Games 2018 (INASGOC)"},{"name":"Tim Kampanye Nasional Jokowi-Ma'ruf","title":"Ketua, Tim Kampanye Nasional Jokowi-Ma'ruf"}],"educations":[{"name":"Glendale Community College","degree":"Associate"},{"name":"National University, California","degree":"Magister","major":"Business Administration"}],"profile":{},"birthplace":{"address":"Jakarta"}}},{"id":"person-9","kind":"person","tier":"silver","enrichment":{"name":"Giring Ganesha Djumaryo","real_formal_name":"Giring Ganesha Djumaryo","alias_detail":[{"alias":"giring ganesha djumaryo","display_policy":"show"},{"alias":"giring ganesha","display_policy":"show"},{"alias":"giring nidji","display_policy":"show"},{"alias":"bung giring","display_policy":"show"},{"alias":"wamenbud giring","display_policy":"show"},{"alias":"wamen kebudayaan giring","display_policy":"show"},{"alias":"ketum psi giring","display_policy":"show"},{"alias":"@giring_ganesha","display_policy":"show"}],"connected_entities":[{"name":"Fadli Zon","relation":"superior"},{"name":"Kaesang Pangarep","relation":"successor"},{"name":"Djumaryo Imam Muhni","relation":"father"},{"name":"Irmawaty","relation":"mother"},{"name":"Cynthia Riza","relation":"spouse"}],"organizations":[{"name":"Partai Solidaritas Indonesia","title":"Ketua Umum, Partai Solidaritas Indonesia"},{"name":"Partai Solidaritas Indonesia","title":"Anggota Dewan Pembina, Partai Solidaritas Indonesia"}],"educations":[{"name":"Universitas Paramadina","major":"Ilmu Hubungan Internasional"},{"name":"Universitas Terbuka","degree":"Sarjana","major":"Ilmu Komunikasi"}],"profile":{},"birthplace":{"address":"Jakarta"}}},{"id":"person-10","kind":"person","tier":"silver","enrichment":{"name":"Afriansyah Noor","real_formal_name":"Afriansyah Noor","alias_detail":[{"alias":"afriansyah noor","display_policy":"show"},{"alias":"ferry noor","display_policy":"show"},{"alias":"wamenaker afriansyah noor","display_policy":"show"},{"alias":"wamenaker afriansyah","display_policy":"show"},{"alias":"wamenaker afriansyah noor (era jokowi)","display_policy":"show"},{"alias":"sekjen pbb afriansyah noor","display_policy":"show"},{"alias":"@afriansyah_noor","display_policy":"show"},{"alias":"@afriansyah_ferrynoor","display_policy":"show"}],"connected_entities":[{"name":"Immanuel Ebenezer","relation":"predecessor"},{"name":"Fauzi Noor","relation":"father"},{"name":"Upik Tando","relation":"mother"},{"name":"Lin Nurhayani","relation":"spouse"}],"organizations":[{"name":"Partai Bulan Bintang","title":"Sekretaris Jenderal, Partai Bulan Bintang"},{"name":"Partai Bulan Bintang","title":"Ketua Brigade Hizbullah, Partai Bulan Bintang"}],"educations":[{"name":"SD Negeri 5 Lubuk Linggau","degree":"SD"},{"name":"SMP Negeri 3 Lubuk Linggau","degree":"SMP"},{"name":"SMA Negeri 4 Jambi","degree":"SMA"},{"name":"Institut Sains dan Teknologi Nasional","degree":"Sarjana","major":"Teknik"},{"name":"STIAMI","degree":"Magister","major":"Ilmu Administrasi"},{"name":"Universitas Sriwijaya","degree":"Doktor","major":"Ilmu Administrasi"}],"profile":{"party":"PBB (keanggotaan terbaru belum dicek)"},"birthplace":{"city":"Kota Jambi","address":"Jambi"}}},{"id":"location-1","kind":"location","tier":"silver","enrichment":{"name":"Indonesia","real_formal_name":"Republik Indonesia","alias_detail":[{"alias":"republik indonesia","display_policy":"show"},{"alias":"negara kesatuan republik indonesia","display_policy":"show"},{"alias":"indonesia","display_policy":"show"},{"alias":"nkri","display_policy":"show"},{"alias":"republic of indonesia","display_policy":"show"},{"alias":"tanah air","display_policy":"show"},{"alias":"ibu pertiwi","display_policy":"show"},{"alias":"hindia belanda","display_policy":"show"}],"connected_entities":[{"name":"Prabowo Subianto","relation":"head_of_state"},{"name":"Andi Amran Sulaiman","relation":"deputy_head_of_state"},{"name":"Gibran Rakabuming Raka","relation":"former_deputy_head_of_state"},{"name":"DKI Jakarta","relation":"capital"},{"name":"Ibu Kota Nusantara","relation":"planned_capital"},{"name":"Singapura","relation":"neighbor_country"},{"name":"Malaysia","relation":"neighbor_country"}],"leadership_history":[{"name":"Prabowo Subianto","position":"Presiden RI","is_current":true},{"name":"Andi Amran Sulaiman","position":"Wakil Presiden RI","is_current":true},{"name":"Gibran Rakabuming Raka","position":"Wakil Presiden RI","is_current":false},{"name":"Joko Widodo","position":"Presiden RI","is_current":false}],"profile":{"admin_level":"country"}}},{"id":"location-2","kind":"location","tier":"silver","enrichment":{"name":"Singapura","real_formal_name":"Republik Singapura","alias_detail":[{"alias":"republic of singapore","display_policy":"show"},{"alias":"republik singapura","display_policy":"show"},{"alias":"singapura","display_policy":"show"},{"alias":"singapore","display_policy":"show"},{"alias":"s'pore","display_policy":"show"},{"alias":"negeri singa","display_policy":"show"},{"alias":"lion city","display_policy":"show"},{"alias":"little red dot","display_policy":"show"},{"alias":"temasek","display_policy":"show"}],"connected_entities":[{"name":"Tharman Shanmugaratnam","relation":"head_of_state"},{"name":"Lawrence Wong","relation":"head_of_government"},{"name":"Gan Kim Yong","relation":"deputy_head_of_government"},{"name":"Indonesia","relation":"neighbor_country"},{"name":"Malaysia","relation":"neighbor_country"},{"name":"ASEAN","relation":"member_of"}],"leadership_history":[{"name":"Tharman Shanmugaratnam","position":"Presiden Singapura","is_current":true},{"name":"Lawrence Wong","position":"Perdana Menteri Singapura","is_current":true},{"name":"Gan Kim Yong","position":"Wakil Perdana Menteri","is_current":true},{"name":"Lee Hsien Loong","position":"Perdana Menteri Singapura","is_current":false}],"profile":{"admin_level":"country"}}},{"id":"location-3","kind":"location","tier":"silver","enrichment":{"name":"DKI Jakarta","real_formal_name":"Provinsi Daerah Khusus Ibukota Jakarta","alias_detail":[{"alias":"provinsi daerah khusus ibukota jakarta","display_policy":"show"},{"alias":"dki jakarta","display_policy":"show"},{"alias":"daerah khusus jakarta","display_policy":"show"},{"alias":"dkj","display_policy":"show"},{"alias":"jakarta raya","display_policy":"show"},{"alias":"batavia","display_policy":"show"},{"alias":"jayakarta","display_policy":"show"},{"alias":"sunda kelapa","display_policy":"show"},{"alias":"the big durian","display_policy":"show"}],"connected_entities":[{"name":"Pramono Anung Wibowo","relation":"head_of_region"},{"name":"Rano Karno","relation":"deputy_head_of_region"},{"name":"Indonesia","relation":"parent_region"},{"name":"Banten","relation":"neighbor_region"},{"name":"Jawa Barat","relation":"neighbor_region"}],"leadership_history":[{"name":"Pramono Anung Wibowo","position":"Gubernur DKI Jakarta","is_current":true},{"name":"Rano Karno","position":"Wakil Gubernur DKI Jakarta","is_current":true}],"profile":{"admin_level":"province","parent":{"name":"Indonesia"}}}},{"id":"location-4","kind":"location","tier":"silver","enrichment":{"name":"Aceh","real_formal_name":"Provinsi Aceh","alias_detail":[{"alias":"provinsi aceh","display_policy":"show"},{"alias":"aceh","display_policy":"show"},{"alias":"nanggroe aceh darussalam","display_policy":"show"},{"alias":"nad","display_policy":"show"},{"alias":"daerah istimewa aceh","display_policy":"show"},{"alias":"serambi mekkah","display_policy":"show"},{"alias":"tanah rencong","display_policy":"show"},{"alias":"atjeh","display_policy":"show"},{"alias":"acheh","display_policy":"show"}],"connected_entities":[{"name":"Muzakir Manaf","relation":"head_of_region"},{"name":"Fadhlullah","relation":"deputy_head_of_region"},{"name":"Indonesia","relation":"parent_region"},{"name":"Banda Aceh","relation":"capital"},{"name":"Sumatera Utara","relation":"neighbor_region"}],"leadership_history":[{"name":"Muzakir Manaf","position":"Gubernur Aceh","is_current":true},{"name":"Fadhlullah","position":"Wakil Gubernur Aceh","is_current":true}],"profile":{"admin_level":"province","parent":{"name":"Indonesia"}}}},{"id":"location-5","kind":"location","tier":"silver","enrichment":{"name":"Lampung","real_formal_name":"Provinsi Lampung","alias_detail":[{"alias":"provinsi lampung","display_policy":"show"},{"alias":"sai bumi ruwa jurai","display_policy":"show"},{"alias":"bumi ruwa jurai","display_policy":"show"},{"alias":"lampung province","display_policy":"show"}],"connected_entities":[{"name":"Rahmat Mirzani Djausal","relation":"head_of_region"},{"name":"Jihan Nurlela","relation":"deputy_head_of_region"},{"name":"Indonesia","relation":"parent_region"},{"name":"Bandar Lampung","relation":"capital"},{"name":"Banten","relation":"neighbor_region"}],"leadership_history":[{"name":"Rahmat Mirzani Djausal","position":"Gubernur Lampung","is_current":true},{"name":"Jihan Nurlela","position":"Wakil Gubernur Lampung","is_current":true}],"profile":{"admin_level":"province","parent":{"name":"Indonesia"}}}},{"id":"location-6","kind":"location","tier":"silver","enrichment":{"name":"Jawa Timur","real_formal_name":"Provinsi Jawa Timur","alias_detail":[{"alias":"provinsi jawa timur","display_policy":"show"},{"alias":"jawa timur","display_policy":"show"},{"alias":"jatim","display_policy":"show"},{"alias":"east java","display_policy":"show"},{"alias":"jawa wetan","display_policy":"show"}],"connected_entities":[{"name":"Khofifah Indar Parawansa","relation":"head_of_region"},{"name":"Emil Elestianto Dardak","relation":"deputy_head_of_region"},{"name":"Indonesia","relation":"parent_region"},{"name":"Surabaya","relation":"capital"},{"name":"Jawa Tengah","relation":"neighbor_region"}],"leadership_history":[{"name":"Khofifah Indar Parawansa","position":"Gubernur Jawa Timur","is_current":true},{"name":"Emil Elestianto Dardak","position":"Wakil Gubernur Jawa Timur","is_current":true},{"name":"Khofifah Indar Parawansa","position":"Gubernur Jawa Timur","is_current":false}],"profile":{"admin_level":"province","parent":{"name":"Indonesia"}}}},{"id":"location-7","kind":"location","tier":"silver","enrichment":{"name":"Kalimantan Barat","real_formal_name":"Provinsi Kalimantan Barat","alias_detail":[{"alias":"provinsi kalimantan barat","display_policy":"show"},{"alias":"kalimantan barat","display_policy":"show"},{"alias":"kalbar","display_policy":"show"},{"alias":"west kalimantan","display_policy":"show"},{"alias":"bumi khatulistiwa","display_policy":"show"}],"connected_entities":[{"name":"Ria Norsan","relation":"head_of_region"},{"name":"Krisantus Kurniawan","relation":"deputy_head_of_region"},{"name":"Indonesia","relation":"parent_region"},{"name":"Pontianak","relation":"capital"},{"name":"Sarawak, Malaysia","relation":"cross_border_neighbor"}],"leadership_history":[{"name":"Ria Norsan","position":"Gubernur Kalimantan Barat","is_current":true},{"name":"Krisantus Kurniawan","position":"Wakil Gubernur Kalimantan Barat","is_current":true}],"profile":{"admin_level":"province","parent":{"name":"Indonesia"}}}},{"id":"location-8","kind":"location","tier":"silver","enrichment":{"name":"Kota Serang","real_formal_name":"Kota Serang","alias_detail":[{"alias":"kota serang","display_policy":"show"},{"alias":"ibu kota banten","display_policy":"show"}],"connected_entities":[{"name":"Budi Rustandi","relation":"head_of_region"},{"name":"Nur Agis Aulia","relation":"deputy_head_of_region"},{"name":"Banten","relation":"parent_region"},{"name":"Kabupaten Serang","relation":"neighbor_region"}],"leadership_history":[{"name":"Budi Rustandi","position":"Wali Kota Kota Serang","is_current":true},{"name":"Nur Agis Aulia","position":"Wakil Wali Kota Kota Serang","is_current":true}],"profile":{"admin_level":"city","parent":{"name":"Banten"}}}},{"id":"location-9","kind":"location","tier":"silver","enrichment":{"name":"Kota Tangerang Selatan","real_formal_name":"Kota Tangerang Selatan","alias_detail":[{"alias":"kota tangerang selatan","display_policy":"show"},{"alias":"tangerang selatan","display_policy":"show"},{"alias":"tangsel","display_policy":"show"},{"alias":"south tangerang","display_policy":"show"}],"connected_entities":[{"name":"Benyamin Davnie","relation":"head_of_region"},{"name":"Pilar Saga Ichsan","relation":"deputy_head_of_region"},{"name":"Banten","relation":"parent_region"},{"name":"Kabupaten Tangerang","relation":"former_parent_region"},{"name":"DKI Jakarta","relation":"neighbor_region"}],"leadership_history":[{"name":"Benyamin Davnie","position":"Wali Kota Kota Tangerang Selatan","is_current":true},{"name":"Pilar Saga Ichsan","position":"Wakil Wali Kota Kota Tangerang Selatan","is_current":true},{"name":"Benyamin Davnie","position":"Wali Kota Tangerang Selatan","is_current":false}],"profile":{"admin_level":"city","parent":{"name":"Banten"}}}},{"id":"location-10","kind":"location","tier":"silver","enrichment":{"name":"Kabupaten Lebak","real_formal_name":"Kabupaten Lebak","alias_detail":[{"alias":"kabupaten lebak","display_policy":"show"},{"alias":"kab. lebak","display_policy":"show"},{"alias":"lebak banten","display_policy":"show"}],"connected_entities":[{"name":"Moch. Hasbi Asyidiki Jayabaya","relation":"head_of_region"},{"name":"Amir Hamzah","relation":"deputy_head_of_region"},{"name":"Banten","relation":"parent_region"},{"name":"Rangkasbitung","relation":"capital"},{"name":"Baduy (Kanekes)","relation":"cultural_community"}],"leadership_history":[{"name":"Moch. Hasbi Asyidiki Jayabaya","position":"Bupati Kabupaten Lebak","is_current":true},{"name":"Amir Hamzah","position":"Wakil Bupati Kabupaten Lebak","is_current":true},{"name":"Amir Hamzah","position":"Wakil Bupati Lebak","is_current":false}],"profile":{"admin_level":"regency","parent":{"name":"Banten"}}}},{"id":"organization-ebefde6be4a397db7d8fd440c38f8095","kind":"organization","tier":"silver","enrichment":{"name":"Gerindra","real_formal_name":"Partai Gerakan Indonesia Raya","alias_detail":[{"alias":"gerindra","display_policy":"show"},{"alias":"partai gerindra","display_policy":"show"},{"alias":"gerakan indonesia raya","display_policy":"show"},{"alias":"great indonesia movement party","display_policy":"show"},{"alias":"gerindra party","display_policy":"show"}],"identity":{"entity_type":"partai_politik","short_name":"Gerindra","official_name":"Partai Gerakan Indonesia Raya"},"relations":[{"target_name":"Fraksi Partai Gerindra DPR RI","relation_type":"parent_of"},{"target_name":"Tunas Indonesia Raya (TIDAR)","relation_type":"parent_of"},{"target_name":"Perempuan Indonesia Raya (PIRA)","relation_type":"parent_of"},{"target_name":"Gerakan Muslim Indonesia Raya (GEMIRA)","relation_type":"parent_of"},{"target_name":"Gerakan Kristiani Indonesia Raya (GEKIRA)","relation_type":"parent_of"},{"target_name":"Gema Sadhana","relation_type":"parent_of"},{"target_name":"Koalisi Indonesia Maju","relation_type":"member_of"}],"leadership":[{"name":"Prabowo Subianto","role":"Ketua Umum","is_current":true},{"name":"Sugiono","role":"Sekretaris Jenderal","is_current":true},{"name":"Ahmad Muzani","role":"Sekretaris Jenderal","is_current":false},{"name":"Budisatrio Djiwandono","role":"Wakil Ketua Umum","is_current":true},{"name":"Suhardi","role":"Ketua Umum","is_current":false},{"name":"Suhardi","role":"Pendiri"},{"name":"Fadli Zon","role":"Pendiri"},{"name":"Muchdi Purwoprandjono","role":"Pendiri"},{"name":"Ahmad Muzani","role":"Pendiri"},{"name":"Prabowo Subianto","role":"Pendiri"},{"name":"Hashim Djojohadikusumo","role":"Pendiri"}],"profile":{}}},{"id":"organization-60b6b48c68d8d479aa7669ecaae8acc2","kind":"organization","tier":"silver","enrichment":{"name":"FPD DPR RI","real_formal_name":"Fraksi Partai Demokrat Dewan Perwakilan Rakyat Republik Indonesia","alias_detail":[{"alias":"fraksi demokrat dpr ri","display_policy":"show"},{"alias":"fpd dpr","display_policy":"show"}],"identity":{"entity_type":"fraksi","short_name":"FPD DPR RI","official_name":"Fraksi Partai Demokrat Dewan Perwakilan Rakyat Republik Indonesia","parent_entity":"Partai Demokrat"},"relations":[{"target_name":"Partai Demokrat","relation_type":"child_of"}],"leadership":[{"name":"Edhie Baskoro Yudhoyono","role":"Ketua Fraksi","is_current":true}],"profile":{}}},{"id":"organization-62ca53b1d2e629e2d8da0b11c34c40a2","kind":"organization","tier":"silver","enrichment":{"name":"PSI","real_formal_name":"Partai Sosialis Indonesia","alias_detail":[{"alias":"partai sosialis indonesia","display_policy":"show"},{"alias":"socialist party of indonesia","display_policy":"show"},{"alias":"psi sjahrir","display_policy":"show"}],"identity":{"entity_type":"partai_politik","short_name":"PSI","official_name":"Partai Sosialis Indonesia"},"relations":[{"target_name":"Partai Sosialis (1945)","relation_type":"splinter_of"},{"target_name":"Asian Socialist Conference","relation_type":"member_of"},{"target_name":"Gerakan Mahasiswa Sosialis (GEMSOS)","relation_type":"parent_of"}],"leadership":[{"name":"Sutan Sjahrir","role":"Pendiri dan Ketua","is_current":false},{"name":"Lintong Mulia Sitorus","role":"Sekretaris Jenderal","is_current":false},{"name":"Djohan Sjahroezah","role":"Pengurus","is_current":false},{"name":"Soebadio Sastrosatomo","role":"Tokoh pendiri / pimpinan","is_current":false},{"name":"Soemitro Djojohadikoesoemo","role":"Tokoh partai","is_current":false},{"name":"Hamid Algadri","role":"Anggota DPR/Konstituante dari PSI","is_current":false}],"profile":{}}},{"id":"organization-c9df6a855ec900b5d09010e4f039a0df","kind":"organization","tier":"silver","enrichment":{"name":"Fraksi Hanura DPRD Palu","real_formal_name":"Fraksi Partai Hati Nurani Rakyat DPRD Kota Palu","alias_detail":[{"alias":"fraksi hanura palu","display_policy":"show"},{"alias":"fraksi hanura dprd kota palu","display_policy":"show"}],"identity":{"entity_type":"fraksi","short_name":"Fraksi Hanura DPRD Palu","official_name":"Fraksi Partai Hati Nurani Rakyat DPRD Kota Palu","parent_entity":"Partai Hati Nurani Rakyat (Hanura)"},"relations":[{"target_name":"Partai Hati Nurani Rakyat (Hanura)","relation_type":"child_of"},{"target_name":"DPC Partai Hanura Kota Palu","relation_type":"child_of"},{"target_name":"DPD Partai Hanura Sulawesi Tengah","relation_type":"child_of"}],"leadership":[{"name":"Rustia Tompo","role":"Ketua Fraksi","is_current":true},{"name":"Anna Fatimah Zukhra","role":"Wakil Ketua Fraksi","is_current":true},{"name":"Muchsin Ali","role":"Sekretaris Fraksi","is_current":true},{"name":"Irsan Satria","role":"Ketua Fraksi","is_current":false}],"profile":{}}},{"id":"organization-9a1b8feb89eb9859e850a8c58e0b34f5","kind":"organization","tier":"silver","enrichment":{"name":"Kemendag","real_formal_name":"Kementerian Perdagangan Republik Indonesia","alias_detail":[{"alias":"kemendag","display_policy":"show"},{"alias":"kementerian perdagangan","display_policy":"show"},{"alias":"ministry of trade","display_policy":"show"},{"alias":"departemen perdagangan","display_policy":"show"}],"identity":{"entity_type":"kementerian","short_name":"Kemendag","official_name":"Kementerian Perdagangan Republik Indonesia","parent_entity":"Pemerintah Republik Indonesia; dikoordinasikan Kemenko Bidang Perekonomian"},"relations":[{"target_name":"Kementerian Koordinator Bidang Perekonomian","relation_type":"child_of"},{"target_name":"Komisi VI DPR RI","relation_type":"partnership"},{"target_name":"Otoritas Jasa Keuangan (OJK)","relation_type":"predecessor_of"}],"leadership":[{"name":"Budi Santoso","role":"Menteri Perdagangan","is_current":true},{"name":"Dyah Roro Esti Widya Putri","role":"Wakil Menteri Perdagangan","is_current":true},{"name":"Helmy Santika","role":"Inspektur Jenderal","is_current":true},{"name":"Zulkifli Hasan","role":"Menteri Perdagangan","is_current":false}],"profile":{}}},{"id":"organization-cb98012e03119b438322441dc0ac6228","kind":"organization","tier":"silver","enrichment":{"name":"BPI Danantara","real_formal_name":"Badan Pengelola Investasi Daya Anagata Nusantara","alias_detail":[{"alias":"bpi danantara","display_policy":"show"},{"alias":"danantara indonesia","display_policy":"show"},{"alias":"daya anagata nusantara","display_policy":"show"}],"identity":{"entity_type":"lembaga_pemerintah","short_name":"BPI Danantara","official_name":"Badan Pengelola Investasi Daya Anagata Nusantara","parent_entity":"Presiden Republik Indonesia"},"relations":[{"target_name":"Presiden Republik Indonesia","relation_type":"child_of"},{"target_name":"PT Danantara Asset Management (Persero)","relation_type":"parent_of"},{"target_name":"PT Danantara Investment Management (Persero)","relation_type":"parent_of"},{"target_name":"PT Danantara Sumber Daya Indonesia (DSI)","relation_type":"parent_of"},{"target_name":"Danantara Development Management Fund","relation_type":"parent_of"},{"target_name":"Badan Pengaturan BUMN (BP BUMN)","relation_type":"partnership"}],"leadership":[{"name":"Rosan Perkasa Roeslani","role":"Chief Executive Officer","is_current":true},{"name":"Pandu Patria Sjahrir","role":"Chief Investment Officer","is_current":true},{"name":"Dony Oskaria","role":"Chief Operating Officer"},{"name":"Erick Thohir","role":"Ketua Dewan Pengawas"},{"name":"Muliaman D. Hadad","role":"Wakil Ketua Dewan Pengawas"}],"profile":{}}},{"id":"organization-f082122ba782df82af575fe54bf3c3a9","kind":"organization","tier":"silver","enrichment":{"name":"DJSEF","real_formal_name":"Direktorat Jenderal Strategi Ekonomi dan Fiskal","alias_detail":[{"alias":"djsef","display_policy":"show"},{"alias":"ditjen sef","display_policy":"show"},{"alias":"ditjen strategi ekonomi dan fiskal","display_policy":"show"},{"alias":"badan kebijakan fiskal","display_policy":"show"}],"identity":{"entity_type":"unit_eselon","short_name":"DJSEF","official_name":"Direktorat Jenderal Strategi Ekonomi dan Fiskal","parent_entity":"Kementerian Keuangan Republik Indonesia"},"relations":[{"target_name":"Kementerian Keuangan Republik Indonesia","relation_type":"child_of"},{"target_name":"Badan Kebijakan Fiskal (BKF)","relation_type":"successor_of"}],"leadership":[{"name":"Ferry Ardiyanto","role":"Pelaksana Harian (Plh) Direktur Jenderal","is_current":true},{"name":"Febrio Nathan Kacaribu","role":"Direktur Jenderal","is_current":false}],"profile":{}}},{"id":"organization-d1b53974f945b08fdaf65087ebe1ad13","kind":"organization","tier":"silver","enrichment":{"name":"KBI","real_formal_name":"Keluarga Buddhayana Indonesia","alias_detail":[{"alias":"keluarga buddhayana","display_policy":"show"}],"identity":{"entity_type":"ormas_keagamaan","short_name":"KBI","official_name":"Keluarga Buddhayana Indonesia"},"relations":[{"target_name":"Majelis Buddhayana Indonesia (MBI)","relation_type":"has_member"},{"target_name":"Wanita Buddhis Indonesia (WBI)","relation_type":"has_member"},{"target_name":"Sekber PMVBI (Pemuda Buddhayana)","relation_type":"has_member"},{"target_name":"Sekber Yabuddhi","relation_type":"has_member"},{"target_name":"Sangha Agung Indonesia (SAGIN)","relation_type":"has_member"},{"target_name":"Perkumpulan Umat Buddha Indonesia (Permabudhi)","relation_type":"partnership"}],"leadership":[{"name":"Bhikkhu Ashin Jinarakkhita","role":"Perintis aliran Buddhayana","is_current":false}],"profile":{}}},{"id":"organization-4a4fdf2be60d98ae3c73135ab5b91877","kind":"organization","tier":"silver","enrichment":{"name":"PGGJ","real_formal_name":"Persekutuan Gereja-Gereja Jayapura Kabupaten Jayapura","alias_detail":[{"alias":"pggj kabupaten jayapura","display_policy":"show"}],"identity":{"entity_type":"ormas_keagamaan","short_name":"PGGJ","official_name":"Persekutuan Gereja-Gereja Jayapura Kabupaten Jayapura"},"relations":[{"target_name":"Pemerintah Kabupaten Jayapura","relation_type":"partnership"},{"target_name":"Forum Kerukunan Umat Beragama (FKUB) Kabupaten Jayapura","relation_type":"partnership"},{"target_name":"PT Sinar Mas","relation_type":"partnership"}],"leadership":[{"name":"Izak Randi Hikoyabi","role":"Ketua","is_current":true},{"name":"Yunus Wonda","role":"Ketua Dewan Pembina (Bupati Jayapura)","is_current":true}],"profile":{}}},{"id":"organization-12ebb3bfbc43272ec1a3387053bb4026","kind":"organization","tier":"silver","enrichment":{"name":"PHDI","real_formal_name":"Parisada Hindu Dharma Indonesia","alias_detail":[{"alias":"phdi","display_policy":"show"},{"alias":"phdi pusat","display_policy":"show"},{"alias":"parisada dharma hindu bali","display_policy":"show"},{"alias":"parisada hindu dharma bali","display_policy":"show"}],"identity":{"entity_type":"ormas_keagamaan","short_name":"PHDI","official_name":"Parisada Hindu Dharma Indonesia"},"relations":[{"target_name":"Kementerian Agama RI (Ditjen Bimas Hindu)","relation_type":"partnership"},{"target_name":"Wanita Hindu Dharma Indonesia (WHDI)","relation_type":"parent_of"},{"target_name":"Prajaniti Hindu Indonesia","relation_type":"parent_of"},{"target_name":"PHDI hasil Mahasabha Luar Biasa (kubu I Nyoman Suwisma)","relation_type":"opposed_to"}],"leadership":[{"name":"I Nyoman Cantiasa","role":"Ketua Umum Pengurus Harian","is_current":true},{"name":"I Nengah Dana","role":"Ketua Sabha Walaka","is_current":true},{"name":"Ida Pandita Mpu Siwa Budha Daksa Darmita","role":"Dharma Adyaksa","is_current":true},{"name":"Wisnu Bawa Tenaya","role":"Ketua Umum Pengurus Harian","is_current":false},{"name":"Ida Bagus Mantra","role":"Perintis / pendiri","is_current":false},{"name":"Gedong Bagus Oka","role":"Tokoh pimpinan awal","is_current":false}],"profile":{}}}]};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lbl = s => s == null || s === '' ? '' : String(s).replace(/_/g, ' ');
+const link = u => esc(u);
+const fdate = s => esc(s || '');
+const num = n => n == null || n === '' ? '—' : Number(n).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+const pc1 = (a, b, d = 1) => b ? (a * 100 / b).toFixed(d).replace('.', ',') : '0';
+const TIERS = { silver: { l: 'Silver' }, gold: { l: 'Gold' } };
+const S = { kind: 'all', sel: null, items: D.items, mode: '3d', tier: 'silver', hide: new Set(), lblCat: false, menu: false };
+const MODE = () => (window.THREE ? S.mode : '2d');
+const openDetail = id => { location.href = './katalog-topnav.html?open=' + encodeURIComponent(id); };
+
+const GREL={parent_of:'membawahi',child_of:'bagian dari',has_member:'punya anggota',member_of:'anggota',partnership:'mitra',splinter_of:'pecahan dari',merged_into:'melebur ke',successor_of:'penerus dari',predecessor_of:'pendahulu dari',funded_by:'didanai oleh',opposed_to:'menentang'};
+const PREL={father:'ayah',mother:'ibu',spouse:'pasangan',former_spouse:'mantan pasangan',sibling:'saudara',cousin:'sepupu',grandfather:'kakek',grandmother:'nenek',child:'anak',former_running_mate:'mantan pasangan calon',running_mate:'pasangan calon',colleague:'kolega',successor:'penerus',predecessor:'pendahulu',deputy:'wakil',former_deputy:'mantan wakil',party_leader:'ketua partai',business_partner:'mitra bisnis',superior:'atasan'};
+const PFAM=new Set(['father','mother','spouse','former_spouse','sibling','cousin','grandfather','grandmother','child']);
+const LREL={head_of_region:'kepala daerah',deputy_head_of_region:'wakil kepala daerah',parent_region:'wilayah induk',former_parent_region:'bekas wilayah induk',neighbor_region:'berbatasan',cross_border_neighbor:'berbatasan (lintas negara)',neighbor_country:'negara tetangga',capital:'ibu kota',planned_capital:'calon ibu kota',head_of_state:'kepala negara',deputy_head_of_state:'wakil kepala negara',former_deputy_head_of_state:'mantan wakil kepala negara',head_of_government:'kepala pemerintahan',deputy_head_of_government:'wakil kepala pemerintahan',member_of:'anggota',cultural_community:'komunitas budaya'};
+const LGEO=new Set(['parent_region','former_parent_region','neighbor_region','cross_border_neighbor','neighbor_country','capital','planned_capital']);
+const GCATS={
+  organization:[['rel','Relasi organisasi'],['ldr','Pimpinan saat ini'],['ldr_old','Mantan pimpinan']],
+  person:[['fam','Keluarga'],['soc','Relasi pribadi'],['org','Organisasi & partai'],['edu','Pendidikan'],['born','Tempat lahir']],
+  location:[['lead','Pemimpin'],['lead_old','Mantan pimpinan'],['geo','Wilayah'],['oth','Lainnya']]};
+const GKIND={organization:'organisasi',person:'person',location:'wilayah'};
+const GGRP=t=>['partai_politik','fraksi'].includes(t)?'pol':['kementerian','lembaga_pemerintah','unit_eselon','pemerintah_daerah','bumn','bumd'].includes(t)?'gov':t==='ormas_keagamaan'?'rel':'oth';
+const LGRP=lv=>lv==='country'?'neg':lv==='province'?'prov':'kab';
+const GLEG=[['pol','Partai & fraksi'],['gov','Pemerintah & BUMN'],['rel','Keagamaan'],['oth','Organisasi katalog lain'],['ext','Organisasi'],['per','Orang'],['neg','Negara'],['prov','Provinsi'],['kab','Kota/kabupaten'],['loc','Wilayah'],['edu','Lembaga pendidikan']];
+const gkey=s=>String(s||'').replace(/\(.*?\)/g,'').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim();
+const gcut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gItemInfo(it){const e=it.enrichment;
+  if(it.kind==='organization'){const idn=e.identity||{};return{grp:GGRP(idn.entity_type),label:idn.short_name||idn.official_name,full:idn.official_name||idn.short_name,names:[idn.official_name,idn.short_name]}}
+  if(it.kind==='location')return{grp:LGRP((e.profile||{}).admin_level),label:e.name,full:e.real_formal_name||e.name,names:[e.name,e.real_formal_name]};
+  return{grp:'per',label:e.name,full:e.real_formal_name||e.name,names:[e.name,e.real_formal_name]}}
+function gCatalogIndex(){const m=new Map();
+  for(const it of S.items){const inf=gItemInfo(it);const keys=[...inf.names,...(it.enrichment.alias_detail||[]).filter(a=>a.display_policy==='show').map(a=>a.alias)];
+    for(const k of keys){const g=gkey(k);if(g&&!m.has(g))m.set(g,it)}}
+  return m}
+function gLinks(it){const e=it.enrichment,L=[];const add=(name,label,cat,tk)=>{if(name&&String(name).trim())L.push({name:String(name).trim(),label:label||'',cat,tk})};
+  if(it.kind==='organization'){const idn=e.identity||{};
+    for(const r of e.relations||[])add(r.target_name,GREL[r.relation_type]||lbl(r.relation_type),'rel','ext');
+    if(idn.parent_entity)add(idn.parent_entity,'induk','rel','ext');
+    for(const l of e.leadership||[])add(l.name,l.role||'pimpinan',l.is_current?'ldr':'ldr_old','per')}
+  else if(it.kind==='person'){const p=e.profile||{};
+    for(const c of e.connected_entities||[])add(c.name,PREL[c.relation]||lbl(c.relation),PFAM.has(c.relation)?'fam':'soc','per');
+    for(const o of e.organizations||[]){const nm=o.name||o.title;const t=String(o.title||'');add(nm,t.includes(',')?t.split(',')[0].trim():(t&&t!==nm?t:'anggota'),'org','ext')}
+    if(p.party)add(String(p.party).split(/\s*[(;]/)[0],'partai','org','ext');
+    for(const x of e.educations||[])add(x.name,['pendidikan',x.degree,x.major].filter(Boolean).join(' · '),'edu','edu');
+    const bp=e.birthplace||{};add(bp.city||bp.address,'lahir di','born','loc')}
+  else if(it.kind==='location'){
+    for(const c of e.connected_entities||[]){const r=c.relation||'';const geo=LGEO.has(r);const per=/head_of|deputy/.test(r);add(c.name,LREL[r]||lbl(r),geo?'geo':per?(/former/.test(r)?'lead_old':'lead'):'oth',geo?'loc':per?'per':'ext')}
+    for(const h of e.leadership_history||[])add(h.name,h.position,h.is_current===false?'lead_old':'lead','per');
+    const par=(e.profile||{}).parent;if(par&&par.name)add(par.name,'wilayah induk','geo','loc')}
+  return L}
+
+
+const BS = { at: '18 Des 2026',
+  backlog: [['pejabat tier 1', 640, 9], ['pejabat tier 2', 1638, 0], ['organisasi besar', 1322, 4], ['tempat besar', 1341, 10]],
+  top: { org: [['Polri', 33300], ['TNI', 11698], ['MPR RI', 9157], ['Pemerintah', 8167], ['DPR RI', 7727]], place: [['Jakarta', 35202], ['Indonesia', 30041], ['Amerika Serikat', 15272], ['Papua', 14054], ['China', 10316]] },
+  issues: [['link', 'Alias bersama', 'Dipakai >1 entitas (org & person)', 4780, 'alias'], ['users-three', 'Homonim', 'Entitas ditandai sebagai homonim', 5463, 'entitas'], ['seal-question', 'Alias belum diverifikasi', 'Perlu ditinjau', 64892, 'alias'], ['newspaper', 'Berita satu artikel', 'Hanya muncul di 1 artikel', '64%', 'entitas']] };
+const KL = { person: 'Person', organization: 'Organization', location: 'Location' };
+const KC = { person: '#6F4AF9', organization: '#4A92FA', location: '#F9931F' };
+const POLL = { show: 'Tampil', show_with_context_only: 'Butuh konteks', detect_only: 'Deteksi saja', detect_only_no_attribution: 'Deteksi, tanpa atribusi', fuzzy_match_only: 'Fuzzy saja', manual_review: 'Perlu ditinjau' };
+const KINDS = ['person', 'organization', 'location'];
+const snap = `<span class="snap" title="Hasil query read-only dari profiling-hub DB (belum tersedia lewat API)">${BS.at}</span>`;
+const info = t => `<button type="button" class="tip" aria-label="Info" data-tip="${esc(t)}"><i class="ph-fill ph-info"></i></button>`;
+const panel = (t, d, b, s, i, act) => `<section class="ov-card"><h3>${t}${i ? info(i) : ''}${s ? (act ? snap.replace('class="snap"', 'class="snap" style="margin-left:0"') : snap) : ''}${act ? `<span class="h-act">${act}</span>` : ''}</h3><p class="ov-desc">${d}</p>${b}</section>`;
+
+function kpis() {
+  const br = D.bronze, sil = D.n.person + D.n.organization + D.n.location, gold = 0;
+  const cov = br.all ? ((sil + gold) / br.all * 100) : 0;
+  const compact = n => { n = Number(n || 0); if (n >= 1e6) return (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'M'; if (n >= 1e3) return (n / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'K'; return String(n); };
+  $('kpi-bronze').textContent = num(br.all);
+  $('kpi-bronze-foot').textContent = `${compact(br.person)} person · ${compact(br.organization)} org · ${compact(br.location)} loc`;
+  $('kpi-silver').textContent = num(sil);
+  $('kpi-silver-foot').textContent = sil ? 'Entitas sedang dirapikan' : 'Belum ada entitas Silver';
+  $('kpi-silver-delta').textContent = sil ? `${num(sil)} entitas` : 'kosong';
+  $('kpi-gold').textContent = num(gold);
+  $('kpi-gold-foot').textContent = '0 person · 0 org · 0 loc';
+  $('kpi-gold-delta').textContent = '—';
+  $('kpi-cov').textContent = cov >= 1 ? cov.toFixed(1) + '%' : cov.toFixed(3) + '%';
+  $('kpi-cov-foot').textContent = `${num(sil + gold)} dari ${num(br.all)} entitas Bronze`;
+  $('kpi-cov-delta').textContent = '+' + num(sil + gold);
+  $('cnt-bronze').textContent = num(br.all); $('cnt-silver').textContent = num(sil); $('cnt-gold').textContent = num(gold);
+}
+
+function panels() {
+  const br = D.bronze, silN = D.n.person + D.n.organization + D.n.location;
+  const seg = rows => `<div class="sg">${rows.map(([l, v, sub, p, c]) => { const n = p > 0 ? Math.max(1, Math.round(p / 5)) : 0; return `<div style="--c:${c}"><div class="sg-h"><span>${l}</span><b>${sub ? `<em>${sub}</em>` : ''}${v}</b></div><div class="sg-b" role="img" aria-label="${l}: ${v}">${Array.from({ length: 20 }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div></div>`; }).join('')}</div>`;
+  const stack = `<div class="cb" role="img" aria-label="Komposisi Bronze">${KINDS.map(k => `<i style="flex:${br[k]};--c:${KC[k]}" title="${KL[k]}"></i>`).join('')}</div><div class="cl">${KINDS.map(k => `<div style="--c:${KC[k]}"><div class="h"><span class="d"></span><span>${KL[k]}</span><b class="n">${num(br[k])}</b><span class="pp">${pc1(br[k], br.all)}%</span></div></div>`).join('')}</div>`;
+  const rings = seg(KINDS.map(k => [KL[k], D.comp[k] + '%', num(D.n[k]) + ' entitas', D.comp[k], KC[k]]));
+  const plain = rows => `<table class="rank rank--plain"><tbody>${rows.map(([l, v, x]) => `<tr><td>${l}</td><td>${v}</td>${x != null ? `<td>${x}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+  const PCOL = [KC.person, KC.person, KC.organization, KC.location];
+  const PIC = ['crown', 'user-circle', 'buildings', 'map-pin'], PU = ['pejabat', 'pejabat', 'organisasi', 'tempat'];
+  const prio = `<ul class="ilist">${BS.backlog.map(([l, n, c], i) => `<li><span class="ic" style="color:${PCOL[i]}"><i class="ph-fill ph-${PIC[i]}"></i></span><div><div class="t">${esc(l.charAt(0).toUpperCase() + l.slice(1))}</div><div class="d">dari ${num(n)} · ${pc1(c, n)}%</div></div><div class="v"><b>${num(c)}</b><span>${PU[i]}</span></div></li>`).join('')}</ul>`;
+  const iss = `<ul class="ilist">${BS.issues.map(([ic, t, d, v, u]) => `<li><span class="ic"><i class="ph-fill ph-${ic}"></i></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div><div class="v"><b>${typeof v === 'number' ? num(v) : v}</b><span>${u}</span></div></li>`).join('')}</ul>`;
+  const pol = Object.entries(D.alias.pol).sort((a, b) => b[1] - a[1]);
+  const rk = rows => `<table class="rank"><tbody>${rows.map(([l, v], i) => `<tr><td>${i + 1}</td><td>${esc(l)}</td><td>${num(v)}</td></tr>`).join('')}</tbody></table>`;
+  const mx = rows => Math.max(...rows.map(r => r[1]));
+  const tabs = (id, defs) => [`<div class="segmented ptabs" role="tablist">${defs.map(([l, , ], k) => `<button type="button" class="seg${k ? '' : ' is-active'}" role="tab" aria-selected="${!k}" data-pt="${id}" data-pi="${k}">${l}</button>`).join('')}</div>`, defs.map(([, body], k) => `<div class="ppane" data-pp="${id}" data-pi="${k}"${k ? ' hidden' : ''}>${body}</div>`).join('')];
+  const topSeg = (rows, c) => seg(rows.map(([l, v]) => [esc(l), num(v), '', v / mx(rows) * 100, c]));
+  const top = tabs('top', [['Organisasi', topSeg(BS.top.org, '#00B383')], ['Tempat', topSeg(BS.top.place, '#EC4899')]]);
+  const avgRows = KINDS.map(k => [KL[k], Math.round(D.alias.avg[k] * 10) / 10, k]).sort((x, y) => y[1] - x[1]);
+  const polRows = pol.map(([p, n]) => [POLL[p] || p, n]);
+  const alias = tabs('alias', [['Rata-rata', seg(avgRows.map(([l, v, k]) => [l, num(v), '', v / avgRows[0][1] * 100, KC[k]]))], ['Kebijakan tampil', seg(polRows.map(([l, n]) => [l, pc1(n, D.alias.total) + '%', num(n), n / D.alias.total * 100, KC.person]))]]);
+  return `<div class="ov-grid ov-top">${[
+    `<div class="ov-stack">${panel('Komposisi Bronze', `Porsi tiap jenis dari ${num(br.all)} entitas mentah di DB.`, stack)}${panel('Kelengkapan data terkurasi', `Rata-rata field yang terisi di ${num(silN)} entitas Silver & Gold.`, rings)}</div>`,
+    panel('Prioritas kurasi', 'Sudah dikurasi dari total Bronze.', prio, true, 'Tier = priority_tier pejabat. “Besar” = disebut di ≥ 100 artikel.')
+  ].join('')}</div><div class="ov-grid ov-bot">${[
+    panel('Masalah data Bronze', 'Perlu dibereskan sebelum naik ke Silver.', iss, true),
+    panel('Alias terkurasi', `${num(D.alias.total)} alias di ${num(silN)} entitas Silver & Gold.`, alias[1], false, null, alias[0]),
+    panel('Paling banyak diberitakan', 'Entitas Bronze dengan artikel terbanyak.', top[1], true, null, top[0])
+  ].join('')}</div>`;
+}
+
+const CCOL = ['#6F4AF9', '#4A92FA', '#F9931F', '#00B383', '#E5484D'];
+let IDX = null;
+const byName = (a, b) => (a.enrichment.name || '').localeCompare(b.enrichment.name || '');
+
+function egoData(it) {
+  IDX = IDX || gCatalogIndex();
+  const cats = GCATS[S.kind].map(([k, l], i) => ({ k, l, c: CCOL[i % CCOL.length], items: [] }));
+  for (const l of gLinks(it)) {
+    const cat = cats.find(c => c.k === l.cat); if (!cat) continue;
+    const key = gkey(l.name);
+    const ex = cat.items.find(x => x.key === key);
+    if (ex) { if (l.label && !ex.label.split(' · ').includes(l.label)) ex.label += ' · ' + l.label; continue; }
+    const ci = IDX.get(key);
+    cat.items.push({ key, name: l.name, label: l.label || '', go: ci && ci.id !== it.id ? ci.id : null });
+  }
+  return cats;
+}
+
+const NCAT = { fam: '#9B87F5', soc: '#4A92FA', org: '#F9931F', edu: '#10B98A', born: '#EF5B67', rel: '#2DB7D6', ldr: '#D9A400', ldr_old: '#9CA3AF', lead: '#E86FB0', lead_old: '#C3C7D0', geo: '#7C9A3A', oth: '#B79CE6' };
+const NLBL = { fam: 'Keluarga', soc: 'Relasi pribadi', org: 'Organisasi & partai', edu: 'Pendidikan', born: 'Tempat lahir', rel: 'Relasi organisasi', ldr: 'Pimpinan saat ini', ldr_old: 'Mantan pimpinan', lead: 'Pemimpin', lead_old: 'Mantan pemimpin', geo: 'Wilayah', oth: 'Lainnya' };
+let NSTOP = null;
+
+function renderBar() {
+  const tiers = [['silver', 'Silver', '#6B7280'], ['gold', 'Gold', '#C99A1E']];
+  const kinds = [['all', 'Semua'], ['person', 'person'], ['organization', 'organization'], ['location', 'location']];
+  const tc = t => S.items.filter(i => i.tier === t).length;
+  const cnt = k => S.items.filter(i => i.tier === S.tier && (k === 'all' || i.kind === k)).length;
+  const cc = {}; buildNet(S.kind, true).nodes.forEach(n => { if (!n.hub) cc[n.cat] = (cc[n.cat] || 0) + 1; });
+  const cats = Object.keys(NCAT).filter(c => cc[c]), nOn = cats.filter(c => !S.hide.has(c)).length;
+  const cur = buildNet(S.kind), par = new Map(cur.nodes.map(n => [n.id, n.id]));
+  const fnd = x => { while (par.get(x) !== x) { par.set(x, par.get(par.get(x))); x = par.get(x); } return x; };
+  cur.edges.forEach(e => par.set(fnd(e.a.id), fnd(e.b.id)));
+  const tags = [[cur.nodes.filter(n => n.hub).length, 'entitas katalog'], [cur.nodes.filter(n => !n.hub).length, 'node lain'], [cur.edges.length, 'relasi'], [new Set(cur.nodes.map(n => fnd(n.id))).size, 'klaster terpisah']];
+  const menu = S.menu ? `<div class="gmenu"><div class="gmenu-h"><button type="button" data-gsa="all">Pilih semua</button><button type="button" data-gsa="none">Kosongkan</button></div>${cats.map(c => `<label class="gopt"><input type="checkbox" data-gs="${c}"${S.hide.has(c) ? '' : ' checked'}><i style="background:${NCAT[c]}"></i><span>${esc(NLBL[c])}</span><em>${num(cc[c])}</em></label>`).join('') || '<div class="gopt-e">Tidak ada kategori</div>'}</div>` : '';
+  const nb = $('nwbar'); if (nb) nb.innerHTML = `<div class="segmented" role="tablist" aria-label="Tier">${tiers.map(([t, l, c]) => `<button type="button" class="seg${S.tier === t ? ' is-active' : ''}" role="tab" aria-selected="${S.tier === t}" data-gt="${t}"><i class="gdot" style="background:${c}"></i>${l} <span>${tc(t)}</span></button>`).join('')}</div>
+    <div class="segmented" role="tablist" aria-label="Jenis entitas">${kinds.map(([k, l]) => `<button type="button" class="seg${S.kind === k ? ' is-active' : ''}" role="tab" aria-selected="${S.kind === k}" data-gk="${k}">${l} <span>${cnt(k)}</span></button>`).join('')}</div>
+    <div class="gsel-w"><button type="button" class="gsel" data-gmenu aria-expanded="${S.menu}">Tampilkan <b>${nOn}/${cats.length}</b><i class="ph ph-caret-down"></i></button>${menu}</div>
+    <label class="gsw"><input type="checkbox" id="g-lbl"${S.lblCat ? ' checked' : ''}><span class="gsw-t"></span>Label katalog saja</label>`;
+  const gb = $('nwtags'); if (gb) gb.innerHTML = `<div class="gtags">${tags.map(([n, l]) => `<span><b>${num(n)}</b> ${l}</span>`).join('')}</div>`;
+}
+
+function buildNet(kind, all) {
+  IDX = IDX || gCatalogIndex();
+  const items = S.items.filter(i => i.tier === S.tier && (kind === 'all' || i.kind === kind));
+  const nodes = [], by = new Map(), edges = new Map();
+  const hubOf = new Map();
+  items.forEach(it => { const inf = gItemInfo(it); const n = { id: 'h:' + it.id, hub: true, kind: it.kind, label: inf.label || inf.full, full: inf.full, go: it.id, deg: 0, info: [] }; nodes.push(n); by.set(n.id, n); hubOf.set(it.id, n); });
+  items.forEach(it => {
+    const hub = hubOf.get(it.id);
+    gLinks(it).forEach(l => {
+      const key = gkey(l.name); if (!key) return;
+      if (!all && S.hide.has(l.cat)) return;
+      const ci = IDX.get(key);
+      let t;
+      if (ci && ci.id !== it.id && hubOf.has(ci.id)) t = hubOf.get(ci.id);
+      else {
+        const id = 't:' + key; t = by.get(id);
+        if (!t) { t = { id, hub: false, label: l.name, full: l.name, cat: l.cat, deg: 0, go: ci && ci.id !== it.id ? ci.id : null, info: [] }; nodes.push(t); by.set(id, t); }
+      }
+      if (t === hub) return;
+      t.info.push({ hub: hub.full, label: l.label, cat: l.cat });
+      const ek = hub.id < t.id ? hub.id + '|' + t.id : t.id + '|' + hub.id;
+      if (!edges.has(ek)) { edges.set(ek, { a: hub, b: t }); hub.deg++; t.deg++; }
+    });
+  });
+  return { nodes, edges: [...edges.values()] };
+}
+
+function simulate(net) {
+  const R = rng(11), N = net.nodes, hubs = N.filter(n => n.hub);
+  hubs.forEach((n, i) => { const a = i / hubs.length * Math.PI * 2; n.x = Math.cos(a) * 320 + R() * 20; n.y = Math.sin(a) * 320 + R() * 20; n.vx = n.vy = 0; n.r = 4.2 + Math.min(n.deg, 16) * 0.28; n.q = 7000; });
+  const first = new Map(); net.edges.forEach(e => { [[e.a, e.b], [e.b, e.a]].forEach(([h, t]) => { if (h.hub && !t.hub && !first.has(t.id)) first.set(t.id, h); }); });
+  N.filter(n => !n.hub).forEach(n => { const h = first.get(n.id) || hubs[0]; const a = R() * Math.PI * 2, d = 30 + R() * 40; n.x = h.x + Math.cos(a) * d; n.y = h.y + Math.sin(a) * d; n.vx = n.vy = 0; n.r = n.go ? 2.8 : (n.deg > 1 ? 2.6 : 2); n.q = 140; });
+  const E = net.edges;
+  for (let it = 0, al = 1; it < 520; it++, al *= 0.991) {
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const p = N[i], q = N[j]; let dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy || 0.01;
+      if (d2 > 490000) continue; const d = Math.sqrt(d2); const f = (p.q + q.q) * 0.5 / d * al; const m = p.r + q.r + 3; const c = d < m ? (m - d) * 0.5 : 0;
+      const fx = dx / d * (f * 0.06 + c), fy = dy / d * (f * 0.06 + c); p.vx -= fx; p.vy -= fy; q.vx += fx; q.vy += fy;
+    }
+    for (const e of E) {
+      const p = e.a, q = e.b, dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const L = p.hub && q.hub ? 190 : 20 + Math.min((p.hub ? p.deg : q.deg), 20) * 1.5, f = (d - L) * 0.08;
+      const fx = dx / d * f, fy = dy / d * f; p.vx += fx; p.vy += fy; q.vx -= fx; q.vy -= fy;
+    }
+    for (const n of N) { n.vx -= n.x * 0.004; n.vy -= n.y * 0.004; n.x += Math.max(-25, Math.min(25, n.vx)); n.y += Math.max(-25, Math.min(25, n.vy)); n.vx *= 0.55; n.vy *= 0.55; }
+  }
+}
+
+function renderNet2d() {
+  if (NSTOP) NSTOP();
+  const net = buildNet(S.kind);
+  if (!net.nodes.length) { $('graph').innerHTML = '<div class="nw nw-empty" id="nw"><div class="nw-top"><div class="nw-bar" id="nwbar"></div></div><div class="gtags nw-tags" id="nwtags"></div><div class="graph-empty" style="align-self:center">Belum ada relasi untuk ditampilkan.</div></div>'; renderBar(); return; }
+  simulate(net);
+  const order = Object.keys(NCAT), present = new Set(net.nodes.filter(n => !n.hub).map(n => n.cat));
+  const leg = order.filter(c => present.has(c)).map(c => `<span><i style="background:${NCAT[c]}"></i>${esc(NLBL[c])}</span>`).join('');
+  $('graph').innerHTML = `<div class="nw" id="nw"><div class="nw-top"><div class="nw-bar" id="nwbar"></div><div class="nw-mode" role="tablist" aria-label="Mode tampilan">${['2d','3d'].map(m => `<button type="button" role="tab" data-gm="${m}" aria-selected="${MODE()===m}" class="${MODE()===m?'is-active':''}">${m.toUpperCase()}</button>`).join('')}</div></div><div class="gtags nw-tags" id="nwtags"></div><canvas id="nwc"></canvas><div class="nw-leg"><span><i class="h"></i>Entitas katalog</span>${leg}<span><i class="g"></i>Ada di katalog</span></div>
+    
+    <div class="nw-zoom"><button type="button" id="nz-in" aria-label="Perbesar">+</button><button type="button" id="nz-out" aria-label="Perkecil">−</button><button type="button" id="nz-fit" aria-label="Atur ulang tampilan">⟲</button></div>
+    <div class="nw-pill">${num(net.nodes.length)} node | ${num(net.edges.length)} relasi</div><div class="nw-tip" id="nw-tip" hidden></div></div>`;
+  renderBar();
+  const box = $('nw'), cv = $('nwc'), ctx = cv.getContext('2d'), tip = $('nw-tip');
+  let W = 0, H = 0, k = 1, tx = 0, ty = 0, dpr = Math.max(1, window.devicePixelRatio || 1), hover = null, nbr = null, k0 = 1, tx0 = 0, ty0 = 0;
+  const fit = () => {
+    W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; net.nodes.forEach(n => { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y); });
+    k = Math.min((W - 80) / (x1 - x0 || 1), (H - 90) / (y1 - y0 || 1)); tx = W / 2 - (x0 + x1) / 2 * k; ty = H / 2 - (y0 + y1) / 2 * k - 6; k0 = k; tx0 = tx; ty0 = ty;
+  };
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty);
+    ctx.lineWidth = 1 / k;
+    const sz = Math.pow(k / k0, 0.35) / k;
+    for (const e of net.edges) {
+      const on = nbr && nbr.has(e.a.id) && nbr.has(e.b.id) && (e.a === hover || e.b === hover);
+      ctx.strokeStyle = on ? 'rgba(24,24,27,0.65)' : nbr ? 'rgba(24,24,27,0.05)' : 'rgba(24,24,27,0.17)';
+      ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+    }
+    for (const n of net.nodes) {
+      const dim = nbr && !nbr.has(n.id); ctx.globalAlpha = dim ? 0.25 : 1;
+      if (n.go && !n.hub) { ctx.beginPath(); ctx.arc(n.x, n.y, 6.5 * sz * 1.1, 0, 6.2832); ctx.strokeStyle = 'rgba(201,150,30,0.9)'; ctx.lineWidth = 2.2 * sz; ctx.stroke(); ctx.lineWidth = 1 / k; }
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * sz * (n === hover ? 1.5 : 1), 0, 6.2832);
+      ctx.fillStyle = n.hub ? KC[n.kind] : NCAT[n.cat] || '#9CA3AF'; ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = `${11 / k}px Geist, sans-serif`;
+    for (const n of net.nodes) {
+      const show = n.hub ? true : (nbr ? nbr.has(n.id) : (S.lblCat ? !!n.go : ((n.deg > 1 && k > 0.9) || k > 2.2)));
+      if (!show || (nbr && !nbr.has(n.id))) continue;
+      const txt = gcut(n.label, 26), y = n.y + n.r * sz + 3 / k;
+      ctx.lineWidth = 3 / k; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.strokeText(txt, n.x, y);
+      ctx.fillStyle = n.hub ? '#18181B' : '#4B5563'; ctx.fillText(txt, n.x, y);
+    }
+  };
+  const pick = (mx, my) => { const x = (mx - tx) / k, y = (my - ty) / k; let best = null, bd = 1e9; for (const n of net.nodes) { const sz = Math.pow(k / k0, 0.35) / k, d = Math.hypot(n.x - x, n.y - y), r = Math.max(n.r * sz + 4 / k, n.go ? 8 * sz : 0); if (d < r && d < bd) { best = n; bd = d; } } return best; };
+  const adj = new Map(); net.edges.forEach(e => { (adj.get(e.a.id) || adj.set(e.a.id, []).get(e.a.id)).push(e.b); (adj.get(e.b.id) || adj.set(e.b.id, []).get(e.b.id)).push(e.a); });
+  let drag = null, moved = false;
+  cv.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY, tx, ty]; moved = false; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointermove', ev => {
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    if (drag) { const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; tx = drag[2] + dx; ty = drag[3] + dy; draw(); return; }
+    const n = pick(mx, my);
+    if (n !== hover) {
+      hover = n; nbr = n ? new Set([n.id, ...(adj.get(n.id) || []).map(x => x.id)]) : null; cv.style.cursor = n && n.go ? 'pointer' : 'grab';
+      if (n) {
+        const rows = n.hub ? `${esc(n.kind)} · ${n.deg} relasi` : [...new Set(n.info.map(i => `${esc(i.hub)}${i.label ? ' — ' + esc(i.label) : ''}`))].slice(0, 5).join('<br>');
+        tip.innerHTML = `<b>${esc(n.full)}</b><span>${rows}</span>${n.go ? '<em>Klik untuk membuka di Katalog</em>' : ''}`; tip.hidden = false;
+      } else tip.hidden = true;
+      draw();
+    }
+    if (n) { tip.style.left = Math.min(mx + 14, W - 250) + 'px'; tip.style.top = Math.min(my + 14, H - 90) + 'px'; }
+  });
+  cv.addEventListener('pointerup', ev => { if (drag && !moved) { const r = cv.getBoundingClientRect(), n = pick(ev.clientX - r.left, ev.clientY - r.top); if (n && n.go) openDetail(n.go); } drag = null; });
+  cv.addEventListener('pointerleave', () => { if (hover) { hover = null; nbr = null; tip.hidden = true; draw(); } });
+  const zoomAt = (f, mx, my) => { const nk = Math.max(0.3, Math.min(8, k * f)); tx = mx - (mx - tx) * nk / k; ty = my - (my - ty) * nk / k; k = nk; draw(); };
+  cv.addEventListener('wheel', ev => { ev.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(ev.deltaY > 0 ? 1 / 1.15 : 1.15, ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
+  $('nz-in').onclick = () => zoomAt(1.3, W / 2, H / 2); $('nz-out').onclick = () => zoomAt(1 / 1.3, W / 2, H / 2); $('nz-fit').onclick = () => { k = k0; tx = tx0; ty = ty0; draw(); };
+  const onResize = () => { fit(); draw(); }; window.addEventListener('resize', onResize); NSTOP = () => window.removeEventListener('resize', onResize);
+  fit(); draw();
+}
+
+function simulate3d(net) {
+  const R = rng(11), N = net.nodes, hubs = N.filter(n => n.hub);
+  hubs.forEach((n, i) => { const u = (i + 0.5) / hubs.length, ph = Math.acos(1 - 2 * u), th = i * 2.399963, rr = 150; n.x = rr * Math.sin(ph) * Math.cos(th); n.y = rr * Math.cos(ph); n.z = rr * Math.sin(ph) * Math.sin(th); n.vx = n.vy = n.vz = 0; n.r = 4.4 + Math.min(n.deg, 16) * 0.3; n.q = 5200; });
+  const first = new Map(); net.edges.forEach(e => { [[e.a, e.b], [e.b, e.a]].forEach(([h, t]) => { if (h.hub && !t.hub && !first.has(t.id)) first.set(t.id, h); }); });
+  N.filter(n => !n.hub).forEach(n => {
+    const h = first.get(n.id) || hubs[0], u = R() * 2 - 1, a = R() * Math.PI * 2, s2 = Math.sqrt(1 - u * u), d = 18 + R() * 20;
+    n.x = h.x + s2 * Math.cos(a) * d; n.y = h.y + u * d; n.z = h.z + s2 * Math.sin(a) * d; n.vx = n.vy = n.vz = 0; n.r = n.go ? 2.3 : (n.deg > 1 ? 2.1 : 1.6); n.q = 130;
+  });
+  for (let it = 0, al = 1; it < 480; it++, al *= 0.99) {
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const p = N[i], q = N[j]; let dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, d2 = dx * dx + dy * dy + dz * dz || 0.01;
+      if (d2 > 160000) continue; const d = Math.sqrt(d2), f = (p.q + q.q) * 0.5 / d * al * 0.05, m = p.r + q.r + 2, c = d < m ? (m - d) * 0.5 : 0, g = (f + c) / d;
+      p.vx -= dx * g; p.vy -= dy * g; p.vz -= dz * g; q.vx += dx * g; q.vy += dy * g; q.vz += dz * g;
+    }
+    for (const e of net.edges) {
+      const p = e.a, q = e.b, dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+      const L = p.hub && q.hub ? 120 : 12 + Math.min((p.hub ? p.deg : q.deg), 20) * 1.1, f = (d - L) * 0.08 / d;
+      p.vx += dx * f; p.vy += dy * f; p.vz += dz * f; q.vx -= dx * f; q.vy -= dy * f; q.vz -= dz * f;
+    }
+    for (const n of N) { n.vx -= n.x * 0.004; n.vy -= n.y * 0.004; n.vz -= n.z * 0.004; const cl = v => Math.max(-20, Math.min(20, v)); n.x += cl(n.vx); n.y += cl(n.vy); n.z += cl(n.vz); n.vx *= 0.55; n.vy *= 0.55; n.vz *= 0.55; }
+  }
+  const cx = N.reduce((s, n) => s + n.x, 0) / N.length, cy = N.reduce((s, n) => s + n.y, 0) / N.length, cz = N.reduce((s, n) => s + n.z, 0) / N.length;
+  N.forEach(n => { n.x -= cx; n.y -= cy; n.z -= cz; });
+  return Math.max(...N.map(n => Math.hypot(n.x, n.y, n.z)));
+}
+
+function renderNet3d() {
+  if (NSTOP) NSTOP();
+  const net = buildNet(S.kind);
+  if (!net.nodes.length) { $('graph').innerHTML = '<div class="nw nw-empty" id="nw"><div class="nw-top"><div class="nw-bar" id="nwbar"></div></div><div class="gtags nw-tags" id="nwtags"></div><div class="graph-empty" style="align-self:center">Belum ada relasi untuk ditampilkan.</div></div>'; renderBar(); return; }
+  const Rmax = simulate3d(net);
+  const order = Object.keys(NCAT), present = new Set(net.nodes.filter(n => !n.hub).map(n => n.cat));
+  const leg = order.filter(c => present.has(c)).map(c => `<span><i style="background:${NCAT[c]}"></i>${esc(NLBL[c])}</span>`).join('');
+  $('graph').innerHTML = `<div class="nw" id="nw"><div class="nw-top"><div class="nw-bar" id="nwbar"></div><div class="nw-mode" role="tablist" aria-label="Mode tampilan">${['2d','3d'].map(m => `<button type="button" role="tab" data-gm="${m}" aria-selected="${MODE()===m}" class="${MODE()===m?'is-active':''}">${m.toUpperCase()}</button>`).join('')}</div></div><div class="gtags nw-tags" id="nwtags"></div><div class="nw-gl" id="nwgl"></div><div class="nw-lab" id="nwlab"></div>
+    <div class="nw-leg"><span><i class="h"></i>Entitas katalog</span>${leg}<span><i class="g"></i>Ada di katalog</span></div>
+    
+    <div class="nw-zoom"><button type="button" id="nz-in" aria-label="Perbesar">+</button><button type="button" id="nz-out" aria-label="Perkecil">−</button><button type="button" id="nz-fit" aria-label="Atur ulang tampilan">⟲</button><button type="button" id="nz-rot" aria-label="Putar otomatis" aria-pressed="true" title="Putar otomatis"><i class="ph-fill ph-pause"></i></button></div>
+    <div class="nw-pill">${num(net.nodes.length)} node | ${num(net.edges.length)} relasi · 3D</div><div class="nw-tip" id="nw-tip" hidden></div></div>`;
+  renderBar();
+  const box = $('nw'), gl = $('nwgl'), labBox = $('nwlab'), tip = $('nw-tip');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0xffffff, 0);
+  gl.appendChild(renderer.domElement); renderer.domElement.style.display = 'block';
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(48, 1, 1, 4000);
+  scene.add(new THREE.AmbientLight(0xffffff, 2.5)); const dl = new THREE.DirectionalLight(0xffffff, 1.1); scene.add(dl);
+  // nodes
+  const sg = new THREE.SphereGeometry(1, 20, 14), hubCol = { person: 0x6F4AF9, organization: 0x4A92FA, location: 0xF9931F };
+  const root = new THREE.Group(); scene.add(root);
+  const ringTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.beginPath(); x.arc(32, 32, 26, 0, 6.2832); x.lineWidth = 6; x.strokeStyle = 'rgba(201,150,30,0.95)'; x.stroke(); return new THREE.CanvasTexture(c); })();
+  net.nodes.forEach((n, i) => {
+    n.mat = new THREE.MeshLambertMaterial({ color: n.hub ? hubCol[n.kind] : new THREE.Color(NCAT[n.cat] || '#9CA3AF'), transparent: true, opacity: 1 });
+    n.mesh = new THREE.Mesh(sg, n.mat); n.mesh.position.set(n.x, n.y, n.z); n.mesh.scale.setScalar(0.001); root.add(n.mesh);
+    if (n.go && !n.hub) { n.ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, transparent: true, depthWrite: false })); n.ring.position.copy(n.mesh.position); n.ring.scale.setScalar(0.001); root.add(n.ring); }
+    n.pos = new THREE.Vector3(n.x, n.y, n.z); n.i = i;
+  });
+  // edges
+  const idx = new Map(net.nodes.map((n, i) => [n.id, i]));
+  const ep = new Float32Array(net.edges.length * 6); net.edges.forEach((e, i) => { ep.set([e.a.x, e.a.y, e.a.z, e.b.x, e.b.y, e.b.z], i * 6); });
+  const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(ep, 3));
+  const lines = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x18181B, transparent: true, opacity: 0 })); root.add(lines);
+  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(net.edges.length * 6), 3)); hg.setDrawRange(0, 0);
+  const hlines = new THREE.LineSegments(hg, new THREE.LineBasicMaterial({ color: 0x18181B, transparent: true, opacity: 0.8 })); root.add(hlines);
+  // labels
+  net.nodes.forEach(n => { const el = document.createElement('div'); el.className = 'nw-l' + (n.hub ? ' is-hub' : ''); el.textContent = gcut(n.label, 26); el.style.display = 'none'; labBox.appendChild(el); n.el = el; });
+  // camera state
+  const st = { th: 0.7, ph: 1.15, rad: Rmax * 2.15, tx: 0, ty: 0, tz: 0 }, home = { ...st }; const R0 = st.rad;
+  let auto = true, hover = null, nbr = null, drag = null, moved = false, t0 = performance.now(), raf = 0, W = 1, H = 1, focus = null, lastInt = 0;
+  const upCam = () => {
+    camera.position.set(st.tx + st.rad * Math.sin(st.ph) * Math.cos(st.th), st.ty + st.rad * Math.cos(st.ph), st.tz + st.rad * Math.sin(st.ph) * Math.sin(st.th));
+    camera.lookAt(st.tx, st.ty, st.tz); dl.position.copy(camera.position).add(new THREE.Vector3(80, 120, 60));
+  };
+  const resize = () => { W = box.clientWidth; H = box.clientHeight; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); };
+  const v = new THREE.Vector3();
+  const proj = n => { v.copy(n.pos).applyMatrix4(root.matrixWorld).project(camera); return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, z: v.z }; };
+  const setHover = n => {
+    hover = n; nbr = n ? new Set([n.id, ...(adj.get(n.id) || []).map(x => x.id)]) : null;
+    net.nodes.forEach(m => { m.mat.opacity = nbr && !nbr.has(m.id) ? 0.14 : 1; if (m.ring) m.ring.material.opacity = nbr && !nbr.has(m.id) ? 0.14 : 1; });
+    lines.material.opacity = nbr ? 0.05 : 0.2;
+    if (n) { const arr = hg.attributes.position.array; let c = 0; net.edges.forEach((e, i) => { if (e.a === n || e.b === n) { arr.set(ep.subarray(i * 6, i * 6 + 6), c * 6); c++; } }); hg.attributes.position.needsUpdate = true; hg.setDrawRange(0, c * 2); } else hg.setDrawRange(0, 0);
+    renderer.domElement.style.cursor = n && n.go ? 'pointer' : 'grab';
+    if (n) {
+      const rows = n.hub ? `${esc(n.kind)} · ${n.deg} relasi` : [...new Set(n.info.map(i => `${esc(i.hub)}${i.label ? ' — ' + esc(i.label) : ''}`))].slice(0, 5).join('<br>');
+      tip.innerHTML = `<b>${esc(n.full)}</b><span>${rows}</span>${n.go ? '<em>Klik untuk membuka di Katalog</em>' : '<em class="m">Klik untuk fokus</em>'}`; tip.hidden = false;
+    } else tip.hidden = true;
+  };
+  const adj = new Map(); net.edges.forEach(e => { (adj.get(e.a.id) || adj.set(e.a.id, []).get(e.a.id)).push(e.b); (adj.get(e.b.id) || adj.set(e.b.id, []).get(e.b.id)).push(e.a); });
+  const pick = (mx, my) => { let best = null, bd = 1e9; for (const n of net.nodes) { const p = proj(n); if (p.z > 1) continue; const rs = Math.max(8, n.r * (H / 2) / (Math.tan(24 * Math.PI / 180) * camera.position.distanceTo(n.pos.clone().applyMatrix4(root.matrixWorld))) + 3), d = Math.hypot(p.x - mx, p.y - my); if (d < rs && d - rs * 0.3 + p.z * 5 < bd) { best = n; bd = d - rs * 0.3 + p.z * 5; } } return best; };
+  const dom = renderer.domElement;
+  dom.addEventListener('pointerdown', ev => { drag = { x: ev.clientX, y: ev.clientY, th: st.th, ph: st.ph, tx: st.tx, ty: st.ty, tz: st.tz, pan: ev.button === 2 || ev.shiftKey }; moved = false; focus = null; dom.setPointerCapture(ev.pointerId); lastInt = performance.now(); });
+  dom.addEventListener('contextmenu', ev => ev.preventDefault());
+  dom.addEventListener('pointermove', ev => {
+    const r = dom.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    if (drag) {
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; lastInt = performance.now();
+      if (drag.pan) { const k = st.rad * 0.0016, right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1); st.tx = drag.tx - right.x * dx * k + up.x * dy * k; st.ty = drag.ty - right.y * dx * k + up.y * dy * k; st.tz = drag.tz - right.z * dx * k + up.z * dy * k; }
+      else { st.th = drag.th - dx * 0.006; st.ph = Math.max(0.15, Math.min(Math.PI - 0.15, drag.ph - dy * 0.006)); }
+      return;
+    }
+    const n = pick(mx, my); if (n !== hover) setHover(n);
+    if (n) { tip.style.left = Math.min(mx + 14, W - 250) + 'px'; tip.style.top = Math.min(my + 14, H - 100) + 'px'; }
+  });
+  dom.addEventListener('pointerup', ev => {
+    if (drag && !moved) { const r = dom.getBoundingClientRect(), n = pick(ev.clientX - r.left, ev.clientY - r.top); if (n) { if (n.go) openDetail(n.go); else focus = { to: n.pos.clone(), t: performance.now(), from: new THREE.Vector3(st.tx, st.ty, st.tz), r0: st.rad, r1: Math.max(Rmax * 0.7, 60) }; } }
+    drag = null;
+  });
+  dom.addEventListener('pointerleave', () => { if (hover) setHover(null); });
+  dom.addEventListener('wheel', ev => { ev.preventDefault(); st.rad = Math.max(40, Math.min(R0 * 2.2, st.rad * (ev.deltaY > 0 ? 1.1 : 1 / 1.1))); lastInt = performance.now(); }, { passive: false });
+  dom.addEventListener('dblclick', () => { Object.assign(st, home); focus = null; });
+  $('nz-in').onclick = () => { st.rad = Math.max(40, st.rad / 1.25); }; $('nz-out').onclick = () => { st.rad = Math.min(R0 * 2.2, st.rad * 1.25); };
+  $('nz-fit').onclick = () => { Object.assign(st, home); focus = null; };
+  $('nz-rot').onclick = e => { auto = !auto; e.currentTarget.setAttribute('aria-pressed', auto); e.currentTarget.innerHTML = `<i class="ph-fill ph-${auto ? 'pause' : 'play'}"></i>`; };
+  const ease = t => 1 - Math.pow(1 - t, 3), back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    const ap = Math.min(1, (now - t0) / 1100);
+    net.nodes.forEach(n => { const k = Math.max(0.001, back(Math.min(1, Math.max(0, ap * 1.6 - (n.hub ? 0 : 0.35))))); const sc = n.r * k * (n === hover ? 1.5 : 1); n.mesh.scale.setScalar(sc); if (n.ring) n.ring.scale.setScalar(n.r * 3.6 * k); });
+    if (!hover) lines.material.opacity = 0.2 * ease(ap);
+    if (focus) { const t = Math.min(1, (now - focus.t) / 600), e = ease(t); st.tx = focus.from.x + (focus.to.x - focus.from.x) * e; st.ty = focus.from.y + (focus.to.y - focus.from.y) * e; st.tz = focus.from.z + (focus.to.z - focus.from.z) * e; st.rad = focus.r0 + (focus.r1 - focus.r0) * e; if (t >= 1) focus = null; }
+    else if (auto && !drag && !hover && now - lastInt > 1200) st.th += 0.0014;
+    upCam(); root.updateMatrixWorld(); renderer.render(scene, camera);
+    const z = R0 / st.rad, cd = st.rad;
+    net.nodes.forEach(n => {
+      let show = nbr ? nbr.has(n.id) : (n.hub || (S.lblCat ? !!n.go : (((n.deg > 1 || n.go) && z > 1.25) || z > 2.3)));
+      if (!show || ap < 0.6) { n.el.style.display = 'none'; return; }
+      const p = proj(n); if (p.z > 1 || p.x < -40 || p.x > W + 40 || p.y < 0 || p.y > H) { n.el.style.display = 'none'; return; }
+      const dist = camera.position.distanceTo(n.pos.clone().applyMatrix4(root.matrixWorld)), depth = Math.max(0, Math.min(1, (dist - (cd - Rmax)) / (2 * Rmax)));
+      n.el.style.display = 'block'; n.el.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + 8 + n.r * 0.6).toFixed(1)}px) translateX(-50%)`; n.el.style.opacity = nbr ? 1 : (1 - 0.6 * depth).toFixed(2); n.el.style.zIndex = Math.round((1 - depth) * 100);
+    });
+  };
+  resize(); upCam(); raf = requestAnimationFrame(tick);
+  window.addEventListener('resize', resize);
+  NSTOP = () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); renderer.dispose(); net.nodes.forEach(n => n.mat.dispose()); eg.dispose(); hg.dispose(); };
+}
+
+function renderEgo() { if (window.THREE && S.mode === '3d') { try { renderNet3d(); return; } catch (e) { console.error(e); if (NSTOP) NSTOP(); } } renderNet2d(); }
+
+$('overview-view').innerHTML = `
+  ${panels()}
+  <div class="ov-graph" id="graph-sec">
+    <section class="ov-card">
+      <h3>Jaringan relasi${info('Titik besar = entitas katalog, titik kecil = target relasi (warna = kategori). Titik yang dipakai beberapa entitas menghubungkan entitas-entitas itu. Cincin emas = target yang ada di katalog. Seret untuk memutar, scroll untuk zoom, klik kanan atau Shift+seret untuk menggeser, klik dua kali untuk mengatur ulang. Arahkan kursor untuk menyorot relasi; klik titik besar atau cincin emas untuk membuka detailnya di Katalog, klik titik kecil untuk memfokuskan.')}</h3>
+      <p class="ov-desc">Seluruh relasi entitas Silver dalam satu jaringan.</p>
+      <div id="graph"></div>
+    </section>
+  </div>`;
+document.addEventListener('click', ev => {
+  const pt = ev.target.closest('[data-pt]'); if (pt) { document.querySelectorAll('[data-pt="' + pt.dataset.pt + '"]').forEach(x => { const on = x === pt; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pp="' + pt.dataset.pt + '"]').forEach(x => { x.hidden = x.dataset.pi !== pt.dataset.pi; }); return; }
+  const gm = ev.target.closest('[data-gm]'); if (gm) { S.mode = gm.dataset.gm; renderEgo(); return; }
+  if (S.menu && !ev.target.closest('.gsel-w')) { S.menu = false; const m = document.querySelector('.gmenu'); if (m) m.remove(); const gb = document.querySelector('[data-gmenu]'); if (gb) gb.setAttribute('aria-expanded', 'false'); }
+  const gt = ev.target.closest('[data-gt]'); if (gt) { S.tier = gt.dataset.gt; S.kind = 'all'; S.hide = new Set(); S.menu = false; S.sel = null; renderEgo(); return; }
+  const gmn = ev.target.closest('[data-gmenu]'); if (gmn) { S.menu = !S.menu; renderBar(); return; }
+  const gsa = ev.target.closest('[data-gsa]'); if (gsa) { const cs = [...document.querySelectorAll('.gopt input')].map(x => x.dataset.gs); S.hide = gsa.dataset.gsa === 'all' ? new Set() : new Set(cs); renderEgo(); return; }
+  const b = ev.target.closest('[data-gk]'); if (b) { S.kind = b.dataset.gk; S.sel = null; renderEgo(); return; }
+});
+document.addEventListener('change', ev => {
+  const g = ev.target.closest('[data-gs]'); if (g) { if (g.checked) S.hide.delete(g.dataset.gs); else S.hide.add(g.dataset.gs); renderEgo(); return; }
+  if (ev.target.id === 'g-lbl') { S.lblCat = ev.target.checked; renderEgo(); }
+});
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') location.href = './katalog-topnav.html?q=' + encodeURIComponent(e.target.value); });
+kpis();
+renderEgo();
+if (location.hash === '#graph') $('graph-sec').scrollIntoView();
+})();
+
+</script>
+</body>
+</html>
