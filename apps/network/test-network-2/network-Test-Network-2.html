@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test-Network 2 — Cyberpunk Network</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Michroma&display=swap" rel="stylesheet">
+
+  <!-- Three.js FIRST (required by ForceGraph3D) — 0.147 for classic examples/js path -->
+  <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+
+  <!-- Three.js postprocessing (EffectComposer, RenderPass, UnrealBloomPass) -->
+  <!-- 0.147 is the last version with examples/js/classic script support -->
+  <!-- Shader deps MUST load before EffectComposer/UnrealBloomPass -->
+  <script src="https://unpkg.com/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/Pass.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/MaskPass.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://unpkg.com/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+  <!-- ForceGraph3D (3D version — exposes window.ForceGraph3D) -->
+  <script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+
+  <!-- GSAP — camera + animation -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <!-- Framer Motion UMD — HUD micro-interactions -->
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.dev.js"></script>
+
+  <!-- ELK.js — layout precomputation -->
+  <script src="https://unpkg.com/elkjs@0.9.3/lib/elk.bundled.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════════════════
+       CYBERPUNK BACKGROUND LAYERS
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="cp-background">
+    <div class="scanlines"></div>
+    <div class="grid-overlay"></div>
+    <div class="glitch-layer"></div>
+    <div class="neon-vignette"></div>
+  </div>
+
+  <!-- Main Graph Container -->
+  <div id="graph-container"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CYBERPUNK UI OVERLAY
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="cp-ui">
+
+    <!-- ── HEADER ── -->
+    <header class="cp-header">
+      <div class="cp-header-left">
+        <div class="cp-logo">
+          <div class="cp-logo-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="cp-logo-text">
+            <span class="cp-logo-title">CYBER</span>
+            <span class="cp-logo-accent">LINK</span>
+          </div>
+        </div>
+        <div class="cp-system-tag">TEST-NETWORK 2</div>
+      </div>
+
+      <div class="cp-header-center">
+        <div class="cp-search">
+          <svg class="cp-search-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" class="cp-search-input" placeholder="SEARCH NODES..." id="search-input">
+          <div class="cp-search-glow"></div>
+        </div>
+      </div>
+
+      <div class="cp-header-right">
+        <div class="cp-status-block">
+          <div class="cp-status-indicator">
+            <div class="cp-status-dot"></div>
+            <span class="cp-status-label">LINK</span>
+          </div>
+          <div class="cp-time-display">
+            <span id="cp-timestamp">00:00:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── LEFT PANEL — METRICS ── -->
+    <aside class="cp-panel cp-panel-left">
+      <div class="cp-panel-header">
+        <span class="cp-panel-title">SYSTEM METRICS</span>
+        <div class="cp-panel-divider"></div>
+      </div>
+
+      <div class="cp-metrics">
+        <div class="cp-metric-item">
+          <div class="cp-metric-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="cp-metric-content">
+            <div class="cp-metric-value" id="cp-node-count">0</div>
+            <div class="cp-metric-label">NODES ONLINE</div>
+          </div>
+        </div>
+
+        <div class="cp-metric-item">
+          <div class="cp-metric-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 12h4m8 0h4M7 8l3 4 3-4M7 16l3-4 3 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="cp-metric-content">
+            <div class="cp-metric-value" id="cp-edge-count">0</div>
+            <div class="cp-metric-label">CONNECTIONS</div>
+          </div>
+        </div>
+
+        <div class="cp-metric-item">
+          <div class="cp-metric-icon cp-metric-icon-alert">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <div class="cp-metric-content">
+            <div class="cp-metric-value cp-metric-value-alert" id="cp-alert-count">0</div>
+            <div class="cp-metric-label">ACTIVE THREATS</div>
+          </div>
+        </div>
+
+        <div class="cp-metric-item">
+          <div class="cp-metric-icon cp-metric-icon-accent">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div class="cp-metric-content">
+            <div class="cp-metric-value cp-metric-value-accent" id="cp-throughput">0 TB/s</div>
+            <div class="cp-metric-label">THROUGHPUT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-panel-section">
+        <div class="cp-section-title">NODE TYPES</div>
+        <div class="cp-type-legend">
+          <div class="cp-type-item">
+            <div class="cp-type-dot" style="background: var(--cp-magenta)"></div>
+            <span class="cp-type-label">HUB</span>
+          </div>
+          <div class="cp-type-item">
+            <div class="cp-type-dot" style="background: var(--cp-green)"></div>
+            <span class="cp-type-label">CLIENT</span>
+          </div>
+          <div class="cp-type-item">
+            <div class="cp-type-dot" style="background: var(--cp-yellow)"></div>
+            <span class="cp-type-label">SERVER</span>
+          </div>
+          <div class="cp-type-item">
+            <div class="cp-type-dot" style="background: var(--cp-red)"></div>
+            <span class="cp-type-label">THREAT</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT PANEL — NODE DETAIL ── -->
+    <aside class="cp-panel cp-panel-right" id="cp-node-panel">
+      <div class="cp-panel-header">
+        <span class="cp-panel-title">NODE ANALYSIS</span>
+        <button class="cp-panel-close" id="cp-close-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="cp-panel-divider"></div>
+      </div>
+
+      <div class="cp-node-detail">
+        <div class="cp-node-id" id="cp-detail-id">NODE-000</div>
+        <div class="cp-node-type-badge" id="cp-detail-type-badge">TYPE</div>
+
+        <div class="cp-detail-section">
+          <div class="cp-detail-row">
+            <span class="cp-detail-key">STATUS</span>
+            <span class="cp-detail-val" id="cp-detail-status">ACTIVE</span>
+          </div>
+          <div class="cp-detail-row">
+            <span class="cp-detail-key">CONNECTIONS</span>
+            <span class="cp-detail-val" id="cp-detail-connections">0</span>
+          </div>
+          <div class="cp-detail-row">
+            <span class="cp-detail-key">LOAD</span>
+            <span class="cp-detail-val" id="cp-detail-load">0%</span>
+          </div>
+          <div class="cp-detail-row">
+            <span class="cp-detail-key">UPTIME</span>
+            <span class="cp-detail-val" id="cp-detail-uptime">0h</span>
+          </div>
+        </div>
+
+        <div class="cp-detail-bar-container">
+          <div class="cp-detail-bar-label">SECURITY LEVEL</div>
+          <div class="cp-detail-bar">
+            <div class="cp-detail-bar-fill" id="cp-detail-security-bar" style="width: 0%"></div>
+          </div>
+          <div class="cp-detail-bar-value" id="cp-detail-security-value">0%</div>
+        </div>
+
+        <div class="cp-detail-bar-container">
+          <div class="cp-detail-bar-label">THREAT LEVEL</div>
+          <div class="cp-detail-bar cp-detail-bar-alert">
+            <div class="cp-detail-bar-fill cp-detail-bar-fill-alert" id="cp-detail-threat-bar" style="width: 0%"></div>
+          </div>
+          <div class="cp-detail-bar-value" id="cp-detail-threat-value">0%</div>
+        </div>
+      </div>
+
+      <div class="cp-panel-actions">
+        <button class="cp-action-btn cp-action-btn-primary" id="cp-btn-focus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          FOCUS
+        </button>
+        <button class="cp-action-btn" id="cp-btn-isolate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18.36 6.64a9 9 0 11-12.73 0M12 2v10"/>
+          </svg>
+          ISOLATE
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── BOTTOM — CONTROL BAR ── -->
+    <footer class="cp-control-bar">
+      <div class="cp-control-group">
+        <span class="cp-control-label">LAYOUT</span>
+        <div class="cp-control-buttons">
+          <button class="cp-control-btn active" data-layout="force">FORCE</button>
+          <button class="cp-control-btn" data-layout="layered">LAYERED</button>
+          <button class="cp-control-btn" data-layout="mrtree">TREE</button>
+        </div>
+      </div>
+
+      <div class="cp-control-group">
+        <span class="cp-control-label">VIEW</span>
+        <div class="cp-control-buttons">
+          <button class="cp-control-btn" id="cp-btn-fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+            </svg>
+          </button>
+          <button class="cp-control-btn" id="cp-btn-reset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cp-control-group">
+        <span class="cp-control-label">EXPORT</span>
+        <div class="cp-control-buttons">
+          <button class="cp-control-btn" id="cp-btn-png">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            PNG
+          </button>
+          <button class="cp-control-btn" id="cp-btn-json">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="cp-control-status">
+        <span class="cp-control-fps" id="cp-fps">FPS: 60</span>
+        <span class="cp-control-hint">Drag to rotate • Scroll to zoom</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LOADING SCREEN
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="cp-loading-screen" class="cp-loading-screen">
+    <div class="cp-loading-content">
+      <div class="cp-loading-glitch" data-text="INITIALIZING">INITIALIZING</div>
+      <div class="cp-loading-sub">CYBER LINK NETWORK PROTOCOL v2.0</div>
+      <div class="cp-loading-bar">
+        <div class="cp-loading-bar-fill"></div>
+      </div>
+      <div class="cp-loading-status" id="cp-loading-status">LOADING GRAPH ENGINE...</div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="./script.js"></script>
+</body>
+</html>

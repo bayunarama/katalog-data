@@ -1,0 +1,62 @@
+{
+  "metaData": { "status": true, "title": "Construction Analytics" },
+  "data": {
+    "project": { "name": "Cluster Harmoni Bandung", "unit": "Unit 7A — 3 Lantai", "overallProgress": 62, "target": 68 },
+    "milestones": [
+      { "id": "pondasi", "label": "Pondasi", "pct": 100, "status": "done" },
+      { "id": "struktur-l1", "label": "Struktur L1", "pct": 100, "status": "done" },
+      { "id": "struktur-l2", "label": "Struktur L2", "pct": 100, "status": "done" },
+      { "id": "struktur-l3", "label": "Struktur L3", "pct": 75, "status": "active" },
+      { "id": "mep", "label": "MEP", "pct": 20, "status": "pending" },
+      { "id": "finishing", "label": "Finishing", "pct": 0, "status": "pending" }
+    ],
+    "progressTrend": [32, 38, 43, 48, 52, 56, 59, 62],
+    "budget": {
+      "actual": 1240, "planned": 1130, "rab": 1850,
+      "deviation": 127, "actualPct": 67, "plannedPct": 59,
+      "breakdown": [
+        { "name": "Struktur", "value": 480 },
+        { "name": "Material", "value": 320 },
+        { "name": "Tenaga Kerja", "value": 280 },
+        { "name": "Overhead", "value": 160 }
+      ]
+    },
+    "materials": [
+      { "id": "semen", "name": "Semen Portland", "stock": 18, "unit": "sak", "min": 50, "status": "reorder" },
+      { "id": "besi", "name": "Besi Beton D13", "stock": 240, "unit": "btg", "min": 100, "status": "ok" },
+      { "id": "kayu", "name": "Kayu Bekisting", "stock": 42, "unit": "lbr", "min": 40, "status": "low" },
+      { "id": "pasir", "name": "Pasir Bangunan", "stock": 3, "unit": "m³", "min": 10, "status": "reorder" },
+      { "id": "bata", "name": "Bata Merah", "stock": 1800, "unit": "bj", "min": 500, "status": "ok" }
+    ],
+    "workforce": {
+      "active": 24, "planned": 28, "manhours": 192, "manhourTarget": 224, "efficiency": 85.7,
+      "weeklyActual": [216, 208, 192, 200, 192, 96, 0],
+      "weeklyPlan": [224, 224, 224, 224, 224, 112, 0],
+      "roles": [
+        { "name": "Tukang Batu", "count": 8, "pct": 80 },
+        { "name": "Tukang Besi", "count": 6, "pct": 60 },
+        { "name": "Tukang Kayu", "count": 5, "pct": 50 },
+        { "name": "Helper / Kuli", "count": 5, "pct": 50 }
+      ]
+    },
+    "weather": {
+      "lostDays": 14,
+      "deliveryShift": 18,
+      "originalDate": "15 Agustus 2026",
+      "revisedDate": "02 September 2026",
+      "monthlyRainDays": [18, 22, 15, 12, 14, 8],
+      "forecast": [
+        { "day": "Sen", "icon": "cloud-rain", "temp": 22 },
+        { "day": "Sel", "icon": "cloud-rain", "temp": 21 },
+        { "day": "Rab", "icon": "sun", "temp": 26 },
+        { "day": "Kam", "icon": "cloud", "temp": 24 },
+        { "day": "Jum", "icon": "cloud-rain", "temp": 20 }
+      ]
+    },
+    "costTrend": {
+      "months": ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agt"],
+      "actual": [85, 180, 320, 480, 650, 820, 1020, 1240],
+      "planned": [92, 185, 310, 460, 600, 760, 960, 1130]
+    }
+  }
+}

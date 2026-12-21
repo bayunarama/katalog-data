@@ -1,0 +1,234 @@
+/* ============================================================================
+   Collapsible sidebar — shared across all app mockups
+   State class : html.sb-collapsed  (managed by js/sidebar-collapse.js)
+   Scope       : desktop only (>=1024px). Mobile drawers keep their own logic.
+   ========================================================================== */
+
+/* ── Toggle button ────────────────────────────────────────────────────────── */
+.sb-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sidebar-foreground, inherit);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.sb-collapse-btn:hover { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.sb-collapse-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; opacity: 1; }
+.sb-collapse-btn i { font-size: 15px; line-height: 1; }
+html.sb-collapsed .sb-collapse-btn { margin-left: 0; }
+html.sb-collapsed .sb-collapse-btn i { transform: rotate(180deg); }
+
+/* IMA sidebar is hard-coded black regardless of theme tokens */
+aside.sidebar[data-ui="sidebar"] .sb-collapse-btn { color: rgb(255 255 255 / 0.72); }
+
+@media (max-width: 1023.98px) {
+  .sb-collapse-btn { display: none !important; }
+}
+
+/* ── Collapsed rail ───────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  html.sb-collapsed {
+    --sb-w-collapsed: 68px;
+    /* soft grey separator dots, derived from the sidebar text colour */
+    --sb-dot: color-mix(in srgb, var(--sidebar-foreground, #8a8f98) 32%, transparent);
+  }
+  /* IMA sidebar is hard-coded black regardless of theme tokens */
+  html.sb-collapsed .sidebar[data-ui="sidebar"] { --sb-dot: rgb(255 255 255 / 0.28); }
+
+  /* Smooth width / layout changes are intentionally avoided: the shell must
+     switch columns atomically so the sidebar never overlaps the content. */
+
+  /* 1. Width + shell layout ------------------------------------------------ */
+  html.sb-collapsed .sidebar {
+    width: var(--sb-w-collapsed) !important;
+    min-width: var(--sb-w-collapsed) !important;
+    flex: 0 0 var(--sb-w-collapsed) !important;
+  }
+  /* IMA: sidebar is the first grid column of .app-shell */
+  html.sb-collapsed .app-shell { grid-template-columns: var(--sb-w-collapsed) minmax(0, 1fr); }
+  /* RAHA: fixed sidebar + margin-offset shell */
+  html.sb-collapsed .shell { margin-left: var(--sb-w-collapsed); }
+
+  /* 2. Brand row: compact logo stays, expand icon appears on hover --------- */
+  html.sb-collapsed .sidebar .brand,
+  html.sb-collapsed .sidebar [data-ui="sidebar-brand"] {
+    position: relative;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* hide wordmarks only — compact marks stay visible as the rail logo */
+  html.sb-collapsed .sidebar .brand__txt,
+  html.sb-collapsed .sidebar .brand-text,
+  html.sb-collapsed .sidebar .brand-name,
+  html.sb-collapsed .sidebar .brand-tag,
+  html.sb-collapsed .sidebar .brand__name,
+  html.sb-collapsed .sidebar .brand__ver { display: none !important; }
+  /* IMA only ships a wide wordmark: crop it down to the MI monogram */
+  html.sb-collapsed .sidebar [data-ui="sidebar-brand"] > a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 28px;
+    overflow: hidden;
+  }
+  html.sb-collapsed .sidebar [data-ui="sidebar-brand"] .brand-logo {
+    display: block !important;
+    height: 28px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  /* ISA/monitoring/newsroom: use the same MI monogram instead of the target mark */
+  html.sb-collapsed .sidebar .brand-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 28px;
+    overflow: hidden;
+  }
+  html.sb-collapsed .sidebar .brand-logo-full {
+    display: block !important;
+    width: 40px !important;
+    height: 28px !important;
+    max-width: none !important;
+    object-fit: cover;
+    object-position: left center;
+  }
+  /* ISA shell keeps the sidebar surface colour (white in light theme) */
+  html.sb-collapsed .sidebar .brand-link .brand-mark { display: none !important; }
+  html.sb-collapsed .sidebar .brand-mark,
+  html.sb-collapsed .sidebar .brand__logo,
+  html.sb-collapsed .sidebar .brand-logo,
+  html.sb-collapsed .sidebar .brand-logo-full { transition: opacity 0.14s ease; }
+
+  /* Expand button overlays the logo and is hidden until the logo is hovered
+     (ChatGPT-style reveal). Keyboard focus also reveals it. */
+  html.sb-collapsed .sb-collapse-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.92);
+    transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+  }
+  html.sb-collapsed .sidebar .brand:hover .sb-collapse-btn,
+  html.sb-collapsed .sidebar [data-ui="sidebar-brand"]:hover .sb-collapse-btn,
+  html.sb-collapsed .sb-collapse-btn:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  html.sb-collapsed .sidebar .brand:hover .brand-mark,
+  html.sb-collapsed .sidebar .brand:hover .brand__logo,
+  html.sb-collapsed .sidebar .brand:hover .brand-logo-full,
+  html.sb-collapsed .sidebar [data-ui="sidebar-brand"]:hover .brand-logo { opacity: 0; }
+
+  /* 3. App switcher: coloured app icon only -------------------------------- */
+  html.sb-collapsed .sidebar .app-switcher { margin: 8px 16px 4px !important; }
+  html.sb-collapsed .sidebar .app-switcher__trigger,
+  html.sb-collapsed .sidebar .app-switcher__btn {
+    width: 36px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+  html.sb-collapsed .sidebar .app-switcher__meta,
+  html.sb-collapsed .sidebar .app-switcher__txt,
+  html.sb-collapsed .sidebar .app-switcher__chevron,
+  html.sb-collapsed .sidebar .app-switcher__chev { display: none !important; }
+  html.sb-collapsed .sidebar .app-switcher__icon,
+  html.sb-collapsed .sidebar .app-switcher__ic {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 18px !important;
+  }
+
+  /* 4. Nav: group headers become dots, items become icon rail -------------- */
+  html.sb-collapsed .side-nav { padding: 8px 8px 14px !important; overflow-x: hidden; }
+
+  html.sb-collapsed .sidebar .side-group-btn,
+  html.sb-collapsed .sidebar .nav-group-btn {
+    width: 5px !important;
+    height: 5px !important;
+    min-height: 5px !important;
+    margin: 14px auto !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+    background: var(--sb-dot, currentColor) !important;
+  }
+  html.sb-collapsed .sidebar .side-group-btn > *,
+  html.sb-collapsed .sidebar .nav-group-btn > * { display: none !important; }
+  /* collapsed rail always shows every item, even inside closed groups */
+  html.sb-collapsed .sidebar .nav-group[data-open="false"] .nav-sub,
+  html.sb-collapsed .sidebar .nav-group[data-open="false"] .side-sub { display: flex !important; }
+
+  html.sb-collapsed .sidebar .side-item,
+  html.sb-collapsed .sidebar .nav-item {
+    justify-content: center !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  html.sb-collapsed .sidebar .side-item > span,
+  html.sb-collapsed .sidebar .side-item .lbl,
+  html.sb-collapsed .sidebar .side-item__t,
+  html.sb-collapsed .sidebar .nav-item > span,
+  html.sb-collapsed .sidebar .nav-text { display: none !important; }
+  html.sb-collapsed .sidebar .side-item > i,
+  html.sb-collapsed .sidebar .nav-item > i { font-size: 16px !important; }
+
+  /* 5. Footer (RAHA utility + user) --------------------------------------- */
+  html.sb-collapsed .sidebar .sidebar-foot { padding: 8px 8px 10px !important; }
+
+  /* 6. RAHA footer (utility + user) --------------------------------------- */
+  html.sb-collapsed .sidebar .utility {
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 8px 0 !important;
+  }
+  html.sb-collapsed .sidebar .utility > span,
+  html.sb-collapsed .sidebar .utility .ext { display: none !important; }
+  html.sb-collapsed .sidebar .user {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 !important;
+  }
+  html.sb-collapsed .sidebar .user-meta { display: none !important; }
+  html.sb-collapsed .sidebar .logout { margin-left: 0 !important; }
+  html.sb-collapsed .sidebar .nav-label {
+    width: 5px !important;
+    height: 5px !important;
+    margin: 14px auto !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+    opacity: 1 !important;
+    background: var(--sb-dot, currentColor);
+  }
+}

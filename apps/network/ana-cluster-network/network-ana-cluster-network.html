@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANA — Cluster Network</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Active design system tokens (web / media-intel-2027) -->
+  <link rel="stylesheet" href="../../../design/web/media-intel-2027/variable.css" />
+
+  <!-- Three.js (peer dependency of ForceGraph3D) -->
+  <script src="https://unpkg.com/three@0.136.0/build/three.min.js"></script>
+
+  <!-- ForceGraph3D -->
+  <script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+
+  <!-- ELK.js (layout generation) -->
+  <script src="https://unpkg.com/elkjs@0.9.3/lib/elk.bundled.js"></script>
+
+  <!-- GSAP (camera + DOM animations) -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <!-- Framer Motion (HUD micro-interactions) -->
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.dev.js"></script>
+
+  <!-- Postprocessing (classic build, same Three r136) -->
+  <script src="https://unpkg.com/three@0.136.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/Pass.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/MaskPass.js"></script>
+  <script src="https://unpkg.com/three@0.136.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+  <style>
+    :root {
+      --hud-bg: color-mix(in srgb, var(--card) 82%, transparent);
+      --hud-bg-strong: color-mix(in srgb, var(--card) 94%, transparent);
+      --hud-border: var(--border);
+      --hud-shadow: var(--shadow-float);
+      --text-strong: var(--foreground);
+      --text-soft: var(--muted-foreground);
+      --accent: var(--primary);
+      --accent-soft: color-mix(in srgb, var(--primary) 22%, transparent);
+      --grid-dot: color-mix(in srgb, var(--border) 65%, transparent);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--background);
+      color: var(--text-strong);
+      font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Stage ── */
+    #graph-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .stage-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.35;
+    }
+
+    /* ── HUD primitives ── */
+    .hud {
+      position: fixed;
+      z-index: 5;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      border-radius: var(--radius-xl, 8px);
+      box-shadow: var(--hud-shadow);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+    }
+
+    .hud__label {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* ── Top bar ── */
+    .hud-top {
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      border: 1px solid var(--accent-soft);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .brand__mark::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand__txt { min-width: 0; line-height: 1.2; }
+
+    .brand__name {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand__sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .hud-sep {
+      width: 1px;
+      height: 24px;
+      flex: none;
+      background: var(--hud-border);
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border: 1px solid var(--hud-border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card) 60%, transparent);
+      color: var(--text-soft);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .chip b { color: var(--text-strong); font-weight: 700; }
+
+    .chip--accent {
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 999px;
+      background: var(--success-base);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--success-base) 70%, transparent);
+    }
+
+    .top-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 10px;
+      border-right: 1px solid var(--hud-border);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .stats b { color: var(--text-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      width: 210px;
+      padding: 0 9px;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--background) 55%, transparent);
+      color: var(--text-soft);
+      transition: border-color 0.16s ease;
+    }
+
+    .search:focus-within { border-color: color-mix(in srgb, var(--primary) 60%, transparent); }
+
+    .search svg { width: 13px; height: 13px; flex: none; }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-strong);
+      font: inherit;
+      font-size: 11.5px;
+    }
+
+    .search input::placeholder { color: var(--color-text-placeholder, var(--muted-foreground)); }
+
+    /* ── Legend ── */
+    .hud-legend {
+      left: 16px;
+      bottom: 16px;
+      max-width: 420px;
+      padding: 10px 12px;
+    }
+
+    .legend__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 16px;
+      margin-top: 7px;
+    }
+
+    .legend__item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .legend__swatch {
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 999px;
+      background: var(--tone);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--tone) 65%, transparent);
+    }
+
+    .legend__item b { color: var(--text-strong); font-weight: 600; }
+
+    /* ── Control bar ── */
+    .hud-controls {
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      max-width: calc(100vw - 480px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ctb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .ctb:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--text-strong); }
+
+    .ctb.is-on { background: color-mix(in srgb, var(--primary) 16%, transparent); color: color-mix(in srgb, var(--primary) 88%, var(--foreground)); }
+
+    .ctb svg { width: 14px; height: 14px; }
+
+    .ctb__sep { width: 1px; height: 16px; margin: 0 3px; background: var(--hud-border); }
+
+    /* ── Node panel ── */
+    .hud-panel {
+      top: 86px;
+      right: 16px;
+      width: 320px;
+      max-height: calc(100vh - 190px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(14px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .hud-panel.is-open {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--hud-border);
+    }
+
+    .panel-avatar {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+      background: color-mix(in srgb, var(--tone) 14%, transparent);
+      color: var(--tone);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .panel-title { min-width: 0; flex: 1; }
+
+    .panel-title h2 {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-title p {
+      margin-top: 3px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .panel-close {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .panel-close:hover { color: var(--text-strong); border-color: var(--text-soft); }
+    .panel-close svg { width: 12px; height: 12px; }
+
+    .panel-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .pmetric {
+      padding: 7px 8px;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--background) 45%, transparent);
+    }
+
+    .pmetric span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .pmetric b {
+      display: block;
+      margin-top: 3px;
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .panel-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .panel-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .panel-row:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); color: var(--text-strong); }
+
+    .panel-row i {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 999px;
+      background: var(--tone);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--tone) 60%, transparent);
+    }
+
+    .panel-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .panel-row b { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; }
+
+    .panel-actions { display: grid; gap: 6px; }
+
+    .pbtn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-strong);
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pbtn:hover { border-color: color-mix(in srgb, var(--primary) 55%, transparent); color: color-mix(in srgb, var(--primary) 85%, var(--foreground)); }
+
+    .pbtn svg { width: 13px; height: 13px; flex: none; }
+
+    .panel-foot { padding: 10px 12px; border-top: 1px solid var(--hud-border); }
+
+    /* ── Tooltip ── */
+    .tooltip {
+      position: fixed;
+      z-index: 9;
+      padding: 6px 9px;
+      border: 1px solid var(--hud-border);
+      border-radius: 6px;
+      background: var(--hud-bg-strong);
+      box-shadow: var(--hud-shadow);
+      color: var(--text-strong);
+      font-size: 11px;
+      pointer-events: none;
+      white-space: nowrap;
+      transform: translate(12px, 12px);
+    }
+
+    .tooltip small {
+      display: block;
+      margin-top: 2px;
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* ── Loading ── */
+    .loading {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .loading.is-hidden { opacity: 0; visibility: hidden; }
+
+    .loading__inner { display: grid; place-items: center; gap: 14px; }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 2px solid color-mix(in srgb, var(--primary) 22%, transparent);
+      border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+    }
+
+    .loading__txt {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .loading__err {
+      max-width: 340px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--error-base, #c0392b);
+      text-align: center;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 1100px) {
+      .hud-controls { max-width: calc(100vw - 32px); }
+      .stats { display: none; }
+      .hud-panel { width: calc(100vw - 32px); }
+    }
+
+    @media (max-width: 760px) {
+      .hud-top { flex-wrap: wrap; }
+      .top-right { width: 100%; margin-left: 0; }
+      .search { width: 100%; }
+      .hud-legend { display: none; }
+      .hud-controls { bottom: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="graph-container"></div>
+  <div class="stage-grid" aria-hidden="true"></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- ══ HUD · top bar ══ -->
+  <header class="hud hud-top" data-hud>
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__txt">
+        <span class="brand__name">Media Intelligence</span>
+        <span class="brand__sub">ANA v1.0 · Cluster Network</span>
+      </span>
+    </div>
+
+    <span class="hud-sep" aria-hidden="true"></span>
+
+    <div class="chips">
+      <span class="chip chip--accent"><i class="dot" aria-hidden="true"></i><b>Pemberitaan Nasional</b></span>
+      <span class="chip">Last 30 days</span>
+      <span class="chip">Platform <b>All</b></span>
+      <span class="chip">Co-mention</span>
+    </div>
+
+    <div class="top-right">
+      <div class="stats">
+        <span><b id="statNodes">0</b> nodes</span>
+        <span><b id="statEdges">0</b> edges</span>
+        <span><b id="statClusters">8</b> clusters</span>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search entities…" aria-label="Search entities" autocomplete="off" />
+      </label>
+    </div>
+  </header>
+
+  <!-- ══ HUD · legend ══ -->
+  <div class="hud hud-legend" data-hud>
+    <span class="hud__label">Clusters</span>
+    <div class="legend__grid" id="legend"></div>
+  </div>
+
+  <!-- ══ HUD · controls ══ -->
+  <div class="hud hud-controls" role="toolbar" aria-label="Network controls" data-hud>
+    <button class="ctb is-on" type="button" id="tbLabels" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke-linecap="round"/></svg>
+      Labels
+    </button>
+    <button class="ctb is-on" type="button" id="tbParticles" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="1.6"/><circle cx="18" cy="17" r="1.6"/><path d="M8 11l8-3.2M8 13l8 3.2" stroke-linecap="round"/></svg>
+      Flow
+    </button>
+    <button class="ctb is-on" type="button" id="tbBloom" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke-linecap="round"/></svg>
+      Bloom
+    </button>
+    <span class="ctb__sep" aria-hidden="true"></span>
+    <button class="ctb" type="button" id="tbReforce" title="Reforce layout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" stroke-linecap="round"/><path d="M20 4.5V10h-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Reforce
+    </button>
+    <button class="ctb" type="button" id="tbFit" title="Fit to view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Fit
+    </button>
+    <span class="ctb__sep" aria-hidden="true"></span>
+    <button class="ctb" type="button" id="tbPng" title="Export PNG">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.4 3.4 3.1 3-2.7 4 3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PNG
+    </button>
+    <button class="ctb" type="button" id="tbSvg" title="Export SVG">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke-linecap="round"/><path d="M8 15l3-4 3 2 4-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SVG
+    </button>
+    <button class="ctb" type="button" id="tbJson" title="Export JSON">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" stroke-linecap="round"/></svg>
+      JSON
+    </button>
+    <button class="ctb" type="button" id="tbFull" title="Fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M16 20h4v-4M8 20H4v-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- ══ HUD · node panel ══ -->
+  <aside class="hud hud-panel" id="nodePanel" aria-label="Node details" aria-hidden="true">
+    <div class="panel-head">
+      <span class="panel-avatar" id="panelAvatar" style="--tone: var(--chart-1)">C</span>
+      <div class="panel-title">
+        <h2 id="panelName">Congress</h2>
+        <p id="panelMeta">Group 1 · Organisation</p>
+      </div>
+      <button class="panel-close" type="button" id="panelClose" aria-label="Tutup panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="panel-metrics">
+        <div class="pmetric"><span>Degree</span><b id="pmDegree">0</b></div>
+        <div class="pmetric"><span>Betweenness</span><b id="pmBetween">0.000</b></div>
+        <div class="pmetric"><span>Links</span><b id="pmLinks">0</b></div>
+      </div>
+
+      <div>
+        <span class="hud__label">Connected entities</span>
+        <div class="panel-list" id="panelNeighbours"></div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <div class="panel-actions">
+        <a class="pbtn" id="panelStatLink" href="../../../mockup/web-html/project/ANA-Project/web-statistic.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z" stroke-linejoin="round"/></svg>
+          Go to Statistic
+        </a>
+        <button class="pbtn" type="button" id="panelEgo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="19" cy="16.5" r="1.6"/><circle cx="5" cy="16.5" r="1.6"/><path d="M12 6.1v3.3M13.9 13.4l3.6 2M10.1 13.4l-3.6 2" stroke-linecap="round"/></svg>
+          Ego view
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <div class="loading" id="loading">
+    <div class="loading__inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <span class="loading__txt">Building the network…</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

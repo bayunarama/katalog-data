@@ -1,0 +1,4 @@
+[     203ms] TypeError: Cannot read properties of null (reading 'querySelector')
+    at http://localhost:8765/js/script.js:14:7
+    at http://localhost:8765/js/script.js:27:3
+[     631ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8765/favicon.ico:0

@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d)})()</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSSN Alerting — Management Console</title>
+  <link rel="stylesheet" href="css/bssn-ds/variable.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+    fetch('css/bssn-ds/tailwind.css').then(function(r){return r.text()}).then(function(css){var s=document.createElement('style');s.setAttribute('type','text/tailwindcss');s.textContent=css;document.head.appendChild(s)});
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased">
+  <div class="flex min-h-screen" data-ui="app-shell">
+
+  <!-- Sidebar / Nav -->
+  <aside id="sidebar" class="group/rail sticky top-0 z-40 hidden h-screen w-[275px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-150 lg:flex data-[collapsed]:w-18" data-ui="sidebar">
+    <div class="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-4 group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-hidden="true"><i class="ph-fill ph-shield-check text-icon-xl"></i></span>
+      <div class="min-w-0 group-data-[collapsed]/rail:hidden">
+        <p class="truncate text-body-lg font-medium text-sidebar-foreground">BSSN</p>
+        <p class="truncate text-label-lg text-muted-foreground">Badan Siber dan Sandi Negara</p>
+      </div>
+    </div>
+
+    <nav class="relative min-h-0 grow overflow-y-auto scroll-thin p-3" aria-label="Navigasi utama">
+      <ul class="space-y-1">
+        <li><a href="#" title="Home" class="focus-ring flex h-10 items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0"><i class="ph ph-squares-four text-icon-xl" aria-hidden="true"></i><span class="group-data-[collapsed]/rail:hidden">Home</span></a></li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-news" title="News Analytics" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-newspaper-clipping text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">News Analytics</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-news" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-squares-four text-icon-lg" aria-hidden="true"></i>Dashboard</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-chart-line text-icon-lg" aria-hidden="true"></i>Timeline</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-share-network text-icon-lg" aria-hidden="true"></i>Media Share</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-map-trifold text-icon-lg" aria-hidden="true"></i>Maps</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-socmed" title="Socmed Analysis" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-share-network text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Socmed Analysis</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-socmed" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-chart-bar text-icon-lg" aria-hidden="true"></i>Post Analytics</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-heart text-icon-lg" aria-hidden="true"></i>Engagement</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-network" title="Network" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-share-nodes text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Network</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-network" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-share-nodes text-icon-lg" aria-hidden="true"></i>Topology</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-gauge text-icon-lg" aria-hidden="true"></i>Traffic Analysis</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#" title="Dashboard Comparison" class="focus-ring flex h-10 items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0"><i class="ph ph-headphones text-icon-xl" aria-hidden="true"></i><span class="group-data-[collapsed]/rail:hidden">Dashboard Comparison</span></a></li>
+        <li><a href="#" title="Report" class="focus-ring flex h-10 items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0"><i class="ph ph-file-text text-icon-xl" aria-hidden="true"></i><span class="group-data-[collapsed]/rail:hidden">Report</span></a></li>
+        <li><a href="#" title="Digital Assistant" class="focus-ring flex h-10 items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0"><i class="ph ph-sparkle text-icon-xl" aria-hidden="true"></i><span class="group-data-[collapsed]/rail:hidden">Digital Assistant</span></a></li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-tools" title="Tools" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-wrench text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Tools</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-tools" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-chats-circle text-icon-lg" aria-hidden="true"></i>Counter Narrative</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-note-pencil text-icon-lg" aria-hidden="true"></i>Anotasi</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-case" title="Case" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-briefcase text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Case</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-case" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-folder text-icon-lg" aria-hidden="true"></i>Case List</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-paper-plane-tilt text-icon-lg" aria-hidden="true"></i>Issue Dispatch</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-profiling" title="Profiling" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-users text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Profiling</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-profiling" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-medal text-icon-lg" aria-hidden="true"></i>Person Rank</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-megaphone text-icon-lg" aria-hidden="true"></i>Spoke Person</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="true" aria-controls="nav-signaledesk" title="Signaledesk" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg bg-sidebar-accent px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-alarm text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">Signaledesk</span>
+            <i class="ph ph-caret-down caret rotate-180 text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-signaledesk" class="space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="web-alert-management.html" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-list text-icon-lg" aria-hidden="true"></i>Manajemen Peringatan</a></li>
+            <li><a href="web-alert-management.html" aria-current="page" class="focus-ring flex h-10 items-center gap-3 rounded-lg bg-primary pl-7 pr-3 text-body-lg font-medium text-primary-foreground transition duration-150"><i class="ph-fill ph-whatsapp text-icon-lg" aria-hidden="true"></i>Penerima &amp; Log Digest</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="nav-settings" title="System &amp; Settings" class="focus-ring flex h-10 w-full items-center gap-3 rounded-lg px-3 text-body-lg font-medium text-sidebar-foreground transition duration-150 hover:bg-sidebar-accent group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:px-0">
+            <i class="ph ph-gear text-icon-xl" aria-hidden="true"></i>
+            <span class="grow text-left group-data-[collapsed]/rail:hidden">System &amp; Settings</span>
+            <i class="ph ph-caret-down caret text-icon-md text-muted-foreground transition duration-150 group-data-[collapsed]/rail:hidden" aria-hidden="true"></i>
+          </button>
+          <ul id="nav-settings" class="hidden space-y-1 group-data-[collapsed]/rail:hidden">
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-user-gear text-icon-lg" aria-hidden="true"></i>User &amp; Roles</a></li>
+            <li><a href="#" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-sliders text-icon-lg" aria-hidden="true"></i>General Config</a></li>
+            <li><a href="web-display-customization.html" class="focus-ring flex h-10 items-center gap-3 rounded-lg pl-7 pr-3 text-body-lg text-muted-foreground transition duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground"><i class="ph ph-paint-brush text-icon-lg" aria-hidden="true"></i>Kustomisasi Tampilan</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="shrink-0 border-t border-sidebar-border px-4 py-2.5 group-data-[collapsed]/rail:hidden">
+      <div class="flex items-center justify-between gap-2 text-label-lg text-muted-foreground">
+        <span class="truncate">Signaledesk · BSSN RI</span>
+        <span class="size-2 shrink-0 rounded-full bg-success" role="img" aria-label="Bot terhubung"></span>
+      </div>
+    </div>
+    <div class="flex shrink-0 justify-center border-t border-sidebar-border p-3">
+      <div class="grid w-full grid-cols-3 gap-1 rounded-lg border border-sidebar-border bg-sidebar-accent p-1 group-data-[collapsed]/rail:grid-cols-1" data-ui="toggle-group">
+        <button type="button" class="focus-ring-inset h-8 rounded-lg text-muted-foreground" aria-label="Mode terang" aria-pressed="false" data-theme-mode="light" title="Mode terang"><i class="ph ph-sun text-icon-md"></i></button>
+        <button type="button" class="focus-ring-inset h-8 rounded-lg text-muted-foreground" aria-label="Mode gelap" aria-pressed="false" data-theme-mode="dark" title="Mode gelap"><i class="ph ph-moon text-icon-md"></i></button>
+        <button type="button" class="focus-ring-inset h-8 rounded-lg text-muted-foreground" aria-label="Mode sistem" aria-pressed="false" data-theme-mode="system" title="Mode sistem"><i class="ph ph-desktop text-icon-md"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+
+  <!-- Header / Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-border-primary bg-card" data-ui="top-bar">
+    <div class="flex h-16 items-center justify-between gap-4 px-5">
+      <div class="flex min-w-0 items-center gap-3">
+        <button id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar" class="focus-ring hidden size-9 shrink-0 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px lg:inline-flex">
+          <i class="ph ph-sidebar-simple text-icon-md" aria-hidden="true"></i>
+        </button>
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground" aria-hidden="true"><i class="ph-fill ph-shield-check text-icon-xl"></i></span>
+        <div class="min-w-0">
+          <h1 class="truncate text-h4 font-medium">BSSN Alerting — Management Console</h1>
+          <p class="mt-0.5 truncate text-label-lg text-muted-foreground">Berdasarkan Dokumen Spesifikasi: brief_alerting (3).md</p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-3">
+        <span class="inline-flex h-5 items-center gap-1.5 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success" data-ui="badge">
+          <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+          Bot: +6283181200604
+        </span>
+        <button id="trigger-digest" type="button" class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-4 text-body-lg font-medium text-primary-foreground shadow-button transition duration-150 hover:bg-primary-bold active:translate-y-px">
+          <i class="ph-fill ph-lightning text-icon-md" aria-hidden="true"></i>
+          Picu Digest Manual
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tab Bar (underline) -->
+  <div class="border-b border-border-primary bg-background">
+    <div role="tablist" aria-label="Bagian alert management" class="flex gap-6 px-5">
+      <button type="button" role="tab" id="tab-recipients" aria-selected="true" aria-controls="panel-recipients" tabindex="0" class="focus-ring -mb-px inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-primary text-body-lg font-medium text-primary transition duration-150">
+        <i class="ph-fill ph-users-three text-icon-md" aria-hidden="true"></i>
+        Penerima Alert &amp; Log Digest (Topic &amp; Case)
+        <span class="inline-flex h-5 items-center rounded-lg border border-primary-soft bg-primary-light px-1.5 font-mono text-label-sm tabular-nums text-primary">4</span>
+      </button>
+      <button type="button" role="tab" id="tab-groups" aria-selected="false" aria-controls="panel-groups" tabindex="-1" class="focus-ring -mb-px inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent text-body-lg font-medium text-muted-foreground transition duration-150 hover:border-border-secondary hover:text-foreground">
+        <i class="ph-fill ph-chats-circle text-icon-md" aria-hidden="true"></i>
+        Manajemen Grup &amp; Isu (Issue Dispatch)
+        <span class="inline-flex h-5 items-center rounded-lg border border-border-primary bg-secondary px-1.5 font-mono text-label-sm tabular-nums text-muted-foreground">3 Grup</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="p-5 pb-20">
+
+    <!-- Panel: Penerima Alert & Log Digest -->
+    <div role="tabpanel" id="panel-recipients" aria-labelledby="tab-recipients">
+      <div class="flex flex-col gap-4">
+
+        <!-- Metric Cards -->
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan penerima alert">
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Total Kontak Terdaftar</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">4</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Penerima Submission Alert terjadwal</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-light text-primary" aria-hidden="true"><i class="ph ph-users-three text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Superadmin (All Workspaces)</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">2</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Menerima digest seluruh workspace</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-quinary-light text-quinary-base" aria-hidden="true"><i class="ph ph-globe-hemisphere-east text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Admin Workspace (Spesifik)</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">2</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Hanya menerima digest workspace sendiri</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-quaternary-light text-quaternary-base" aria-hidden="true"><i class="ph ph-buildings text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Jadwal Pengiriman</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">09:00 &amp; 16:00</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">WIB (Setiap hari termasuk libur)</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success-light text-success" aria-hidden="true"><i class="ph ph-clock text-icon-xl"></i></span>
+          </div>
+        </section>
+
+        <!-- WhatsApp Recipients -->
+        <section class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-primary bg-card" data-ui="card">
+          <header class="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-border-primary px-4 py-3">
+            <div class="min-w-0">
+              <h2 class="text-body-lg font-medium">WhatsApp Recipients</h2>
+              <p class="mt-1 text-body-sm text-muted-foreground">Superadmin/admin workspace numbers that receive Submission Alerts</p>
+            </div>
+            <button type="button" class="focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-4 text-body-lg font-medium text-primary-foreground shadow-button transition duration-150 hover:bg-primary-bold active:translate-y-px">
+              <i class="ph-fill ph-plus-circle text-icon-md" aria-hidden="true"></i>
+              Tambah Penerima
+            </button>
+          </header>
+
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center gap-3 border-b border-border-primary px-4 py-3" data-ui="toolbar">
+            <div class="relative" data-ui="dropdown-menu">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Role</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Role</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-48 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Role</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Superadmin</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Admin Workspace</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <div class="relative" data-ui="dropdown-menu">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Workspace</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Workspace</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-48 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Workspace</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>All Workspaces</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>BSSN Daerah Jogjakarta</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>BSSN Daerah Jawa Barat</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <label class="relative ml-auto block w-full sm:w-64">
+              <span class="sr-only">Cari nama atau telepon</span>
+              <i class="ph ph-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-icon-md text-muted-foreground" aria-hidden="true"></i>
+              <input id="recipient-search" type="search" placeholder="Cari nama atau telepon..." class="focus-ring h-8 w-full rounded-lg border border-input bg-secondary px-3 pl-9 text-body-lg text-foreground placeholder:text-muted-foreground transition duration-150" />
+            </label>
+          </div>
+
+          <!-- Table -->
+          <div class="min-w-0 overflow-x-auto scroll-thin" data-ui="table">
+            <table class="w-full text-left text-body-sm text-foreground border-separate border-spacing-0">
+              <thead class="sticky top-0 z-10 bg-card">
+                <tr>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Nama Kontak</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Nomor WhatsApp</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Role</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Workspace Cakupan</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Status Aktif</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-right text-label-lg font-medium text-foreground">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recipients-body" class="[&>tr:last-child>td]:border-b-0">
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-role="superadmin" data-workspace="all-ws">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Rangga Saputra</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">+6281120447781</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-primary-soft bg-primary-light px-2 text-label-lg font-medium text-primary"><i class="ph-fill ph-shield-check text-icon-sm" aria-hidden="true"></i>Superadmin</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center rounded-lg border border-border-primary bg-secondary px-2 text-label-lg font-medium text-foreground">All Workspaces</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Status aktif Rangga Saputra" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-test-msg focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px" data-phone="+6281120447781"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Send Test Message</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Rangga Saputra" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Rangga Saputra" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-role="superadmin" data-workspace="all-ws">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Siti Rahmawati</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">+6281288990011</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-primary-soft bg-primary-light px-2 text-label-lg font-medium text-primary"><i class="ph-fill ph-shield-check text-icon-sm" aria-hidden="true"></i>Superadmin</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center rounded-lg border border-border-primary bg-secondary px-2 text-label-lg font-medium text-foreground">All Workspaces</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Status aktif Siti Rahmawati" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-test-msg focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px" data-phone="+6281288990011"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Send Test Message</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Siti Rahmawati" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Siti Rahmawati" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-role="admin" data-workspace="jogja">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Bayu Handoko</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">+6281190274410</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-border-primary bg-secondary px-2 text-label-lg font-medium text-foreground"><i class="ph-fill ph-buildings text-icon-sm text-muted-foreground" aria-hidden="true"></i>Admin Workspace</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center rounded-lg border border-warning-soft bg-warning-light px-2 text-label-lg font-medium text-warning">BSSN Daerah Jogjakarta</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Status aktif Bayu Handoko" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-test-msg focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px" data-phone="+6281190274410"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Send Test Message</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Bayu Handoko" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Bayu Handoko" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-role="admin" data-workspace="jabar">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Dewi Oktaviana</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">+6281311223344</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-border-primary bg-secondary px-2 text-label-lg font-medium text-foreground"><i class="ph-fill ph-buildings text-icon-sm text-muted-foreground" aria-hidden="true"></i>Admin Workspace</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-6 items-center rounded-lg border border-warning-soft bg-warning-light px-2 text-label-lg font-medium text-warning">BSSN Daerah Jawa Barat</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Status aktif Dewi Oktaviana" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-test-msg focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px" data-phone="+6281311223344"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Send Test Message</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Dewi Oktaviana" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Dewi Oktaviana" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr id="recipients-empty" hidden>
+                  <td colspan="6" class="px-4">
+                    <div class="flex flex-col items-center justify-center gap-1 px-6 py-10 text-center" role="status">
+                      <i class="ph ph-users-three text-icon-2xl text-muted-foreground" aria-hidden="true"></i>
+                      <p class="text-body-sm font-medium text-foreground">Tidak ada kontak</p>
+                      <p class="text-body-sm text-muted-foreground">Ubah filter role atau workspace, atau kata kunci pencarian.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section: Riwayat Eksekusi & Delivery Log -->
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-h6 font-medium">Riwayat Eksekusi &amp; Delivery Log (Topic &amp; Case Digest)</h2>
+            <p class="mt-1 text-body-sm text-muted-foreground">Audit trail eksekusi scheduler Submission Digest &amp; Decision Digest serta status delivery ke nomor dinas</p>
+          </div>
+          <span class="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-lg border border-quinary-soft bg-quinary-light px-2 text-label-lg font-medium text-quinary-base" data-ui="badge">
+            <i class="ph-fill ph-shield-check text-icon-sm" aria-hidden="true"></i>
+            Audit Trail
+          </span>
+        </div>
+
+        <!-- Two log cards -->
+        <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <!-- Riwayat Slot Digest -->
+          <div class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-primary bg-card" data-ui="card">
+            <header class="flex shrink-0 items-start justify-between gap-3 border-b border-border-primary px-4 py-3">
+              <div class="min-w-0">
+                <h3 class="text-body-lg font-medium">Riwayat Slot Digest (<span class="font-mono">alert_digest_runs</span>)</h3>
+                <p class="mt-1 text-body-sm text-muted-foreground">Audit trail eksekusi scheduler otomatis &amp; manual</p>
+              </div>
+            </header>
+            <div class="min-w-0 overflow-x-auto scroll-thin" data-ui="table">
+              <table class="w-full text-left text-body-sm text-foreground border-separate border-spacing-0">
+                <thead class="sticky top-0 z-10 bg-card">
+                  <tr>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Waktu Slot</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Jenis Digest</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Items / WA</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="[&>tr:last-child>td]:border-b-0">
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 09:00 WIB</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono">Submission Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">5 items / 4 WA</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Done</span>
+                    </td>
+                  </tr>
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 10:00 WIB</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono">Decision Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">2 items / 2 WA</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Done</span>
+                    </td>
+                  </tr>
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 11:00 WIB</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono">Decision Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">0 items / 0 WA</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-border-primary bg-secondary px-1.5 text-label-sm font-medium uppercase tracking-wide text-muted-foreground"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Skipped (Empty)</span>
+                    </td>
+                  </tr>
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">21 Okt 16:00 WIB</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono">Submission Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">7 items / 4 WA</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Done</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Delivery Log WhatsApp -->
+          <div class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-primary bg-card" data-ui="card">
+            <header class="flex shrink-0 items-start justify-between gap-3 border-b border-border-primary px-4 py-3">
+              <div class="min-w-0">
+                <h3 class="text-body-lg font-medium">Delivery Log WhatsApp</h3>
+                <p class="mt-1 text-body-sm text-muted-foreground">Status pengiriman pesan ke gateway dinas WhatsApp</p>
+              </div>
+            </header>
+            <div class="min-w-0 overflow-x-auto scroll-thin" data-ui="table">
+              <table class="w-full text-left text-body-sm text-foreground border-separate border-spacing-0">
+                <thead class="sticky top-0 z-10 bg-card">
+                  <tr>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Waktu Kirim</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Jenis Pesan</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Penerima</th>
+                    <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="[&>tr:last-child>td]:border-b-0">
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 09:00:04</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Submission Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-medium">Rangga Saputra (Superadmin)</span>
+                        <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6281120447781</span>
+                        <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Pesan</button>
+                      </div>
+                    </td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Sent</span>
+                    </td>
+                  </tr>
+                  <tr class="js-log-details" hidden>
+                    <td colspan="4" class="border-b border-border-primary px-4 py-3">
+                      <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">📰 SUBMISSION DIGEST - 09.00 WIB
+Jenis: Submission Digest | Penerima: Rangga Saputra (Superadmin)
+
+ISU: [Uji Coba Pengiriman Bot Dinas] Sinkronisasi Issue Brief Otomatis untuk Satgas Tanggap Siber BSSN - Komdigi
+
+Status: Digest terkirim via gateway dinas WhatsApp — status delivery: Sent.
+
+REKOMENDASI MITIGASI:
+1. Evaluasi topik prioritas sebelum jadwal digest berikutnya.
+2. Perbarui daftar nomor penerima bila ada perubahan personel.</div>
+                    </td>
+                  </tr>
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 09:00:05</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Submission Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-medium">Bayu Handoko (Admin WS)</span>
+                        <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6281190274410</span>
+                        <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Pesan</button>
+                      </div>
+                    </td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Sent</span>
+                    </td>
+                  </tr>
+                  <tr class="js-log-details" hidden>
+                    <td colspan="4" class="border-b border-border-primary px-4 py-3">
+                      <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">📰 SUBMISSION DIGEST - 09.00 WIB
+Jenis: Submission Digest | Penerima: Bayu Handoko (Admin WS)
+
+ISU: [Uji Coba Pengiriman Bot Dinas] Sinkronisasi Issue Brief Otomatis untuk Satgas Tanggap Siber BSSN - Komdigi
+
+Status: Digest terkirim via gateway dinas WhatsApp — status delivery: Sent.
+
+REKOMENDASI MITIGASI:
+1. Evaluasi topik prioritas sebelum jadwal digest berikutnya.
+2. Perbarui daftar nomor penerima bila ada perubahan personel.</div>
+                    </td>
+                  </tr>
+                  <tr class="transition-colors duration-150 hover:bg-accent">
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 10:00:02</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle font-medium">Decision Digest</td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-medium">analyst03 (Pembuat Case)</span>
+                        <span class="text-label-lg text-muted-foreground">- (Tidak Ada No WA)</span>
+                      </div>
+                    </td>
+                    <td class="border-b border-border-primary px-4 py-3 align-middle">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-border-primary bg-secondary px-1.5 text-label-sm font-medium uppercase tracking-wide text-muted-foreground"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Skipped (NO_PHONE)</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Panel: Manajemen Grup & Isu -->
+    <div role="tabpanel" id="panel-groups" aria-labelledby="tab-groups" hidden>
+      <div class="flex flex-col gap-4">
+
+        <!-- Notice: Bot Infiltration Engine -->
+        <div class="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-success-soft bg-success-light p-3 text-success">
+          <div class="flex min-w-0 items-start gap-2">
+            <i class="ph-fill ph-robot shrink-0 text-icon-xl" aria-hidden="true"></i>
+            <p class="text-body-lg"><span class="font-medium">WhatsApp Bot Infiltration &amp; Issue Dispatch Engine:</span> <span class="text-foreground">Manajemen grup WhatsApp target yang telah disusupi/di-insertkan bot dinas +6283181200604, pengaturan topik isu yang dilanggani, durasi masa aktif, serta pemantauan log outbox pengiriman Issue Brief.</span></p>
+          </div>
+          <span class="inline-flex h-5 shrink-0 items-center rounded-lg bg-success px-1.5 text-label-sm font-medium uppercase tracking-wide text-primary-foreground">Bot Live Injected</span>
+        </div>
+
+        <!-- Metric Cards -->
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan manajemen grup">
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Total Target Grup WA</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">3</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Grup terdaftar dengan bot aktif/standby</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-light text-primary" aria-hidden="true"><i class="ph ph-users-three text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Grup Aktif Siaga</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">2</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Siap menerima broadcast Issue Brief</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success-light text-success" aria-hidden="true"><i class="ph ph-check-circle text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Isu Topic Terdistribusi</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">6</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Topik aktif dilanggani berbagai grup</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-quinary-light text-quinary-base" aria-hidden="true"><i class="ph ph-tag text-icon-xl"></i></span>
+          </div>
+
+          <div class="flex min-w-0 items-start justify-between gap-3 rounded-lg border border-border-primary bg-card p-4" data-ui="card">
+            <div class="min-w-0">
+              <p class="truncate text-label-lg font-medium uppercase tracking-wide text-muted-foreground">Total Issue Brief Terkirim</p>
+              <p class="mt-2 text-h2 font-medium leading-none font-mono tabular-nums text-foreground">4 Pesan</p>
+              <p class="mt-2 text-body-lg text-muted-foreground">Log pesan outbox ke seluruh grup</p>
+            </div>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-quaternary-light text-quaternary-base" aria-hidden="true"><i class="ph ph-paper-plane-tilt text-icon-xl"></i></span>
+          </div>
+        </section>
+
+        <!-- Sub-tabs (in-page jump) -->
+        <nav aria-label="Bagian Manajemen Grup &amp; Isu" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-jump="sec-groups" aria-current="true" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-primary bg-primary px-3 text-body-md font-medium text-primary-foreground transition duration-150 active:translate-y-px">
+            <i class="ph-fill ph-users-three text-icon-md" aria-hidden="true"></i>Daftar Grup WhatsApp Target ( <span id="cnt-groups" class="tabular-nums">3</span> )
+          </button>
+          <button type="button" data-jump="sec-log" aria-current="false" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground hover:bg-accent transition duration-150 active:translate-y-px">
+            <i class="ph-fill ph-chats-circle text-icon-md" aria-hidden="true"></i>Log Message Pengiriman Issue Brief ( 4 )
+          </button>
+        </nav>
+
+        <!-- Panel: Daftar Grup WhatsApp Target -->
+        <section id="sec-groups" class="scroll-mt-20 flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-primary bg-card" data-ui="card">
+          <header class="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-border-primary px-4 py-3">
+            <div class="min-w-0">
+              <h2 class="text-body-lg font-medium">Daftar Grup WhatsApp Target (Bot Infiltrated)</h2>
+              <p class="mt-1 text-body-sm text-muted-foreground">Grup WhatsApp yang disusupi bot dinas untuk menerima broadcast Issue Alert Brief terkurasi</p>
+            </div>
+            <button id="btn-register-group" type="button" class="focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-4 text-body-lg font-medium text-primary-foreground shadow-button transition duration-150 hover:bg-primary-bold active:translate-y-px">
+              <i class="ph-fill ph-plus-circle text-icon-md" aria-hidden="true"></i>
+              Daftarkan Grup WhatsApp
+            </button>
+          </header>
+
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center gap-3 border-b border-border-primary px-4 py-3" data-ui="toolbar" data-filter-toolbar="groups-body">
+            <div class="relative" data-ui="dropdown-menu" data-key="status">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Status</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Status</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-48 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Status</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Aktif</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Kadaluarsa</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <div class="relative" data-ui="dropdown-menu" data-key="topic">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Isu Topic</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Isu Topic</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-72 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Isu Topic</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Judi Online &amp; Slot Gacor</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Bocoran Data Pribadi &amp; Ransomware</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Phishing Portal Instansi Pemerintah</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Kerentanan Infrastruktur Kritis (IKK)</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Hoaks Rekrutmen CPNS &amp; Bansos</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Pinjol Ilegal &amp; Pemerasan Keuangan</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <label class="relative ml-auto block w-full sm:w-64">
+              <span class="sr-only">Cari nama grup atau link</span>
+              <i class="ph ph-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-icon-md text-muted-foreground" aria-hidden="true"></i>
+              <input type="search" placeholder="Cari nama grup atau link..." class="focus-ring h-8 w-full rounded-lg border border-input bg-secondary px-3 pl-9 text-body-sm text-foreground placeholder:text-muted-foreground transition duration-150" />
+            </label>
+          </div>
+
+          <!-- Table -->
+          <div class="min-w-0 overflow-x-auto scroll-thin" data-ui="table">
+            <table class="w-full text-left text-body-sm text-foreground border-separate border-spacing-0">
+              <thead class="sticky top-0 z-10 bg-card">
+                <tr>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Nama Grup WhatsApp</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Link Undangan Grup WA</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Isu Topic Yang Dilanggani</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Masa Aktif (Active Until)</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Status</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-right text-label-lg font-medium text-foreground">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="groups-body" class="[&>tr:last-child>td]:border-b-0">
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-status="Aktif" data-until="2026-12-31T23:59" data-topic="Judi Online &amp; Slot Gacor|Bocoran Data Pribadi &amp; Ransomware|Phishing Portal Instansi Pemerintah">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="font-medium">Satgas Tanggap Siber BSSN - Komdigi</span>
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><i class="ph-fill ph-robot text-icon-xs" aria-hidden="true"></i>Bot Admin</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="whitespace-nowrap border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center gap-1.5">
+                      <i class="ph ph-link text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+                      <span class="font-mono" title="https://chat.whatsapp.com/G5rTk812L">https://chat.whatsapp.com/G5rTk812L</span>
+                      <button type="button" class="js-copy focus-ring inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" data-link="https://chat.whatsapp.com/G5rTk812L" aria-label="Salin link undangan grup" title="Salin link"><i class="ph ph-copy text-icon-sm" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                  <td class="js-topic-cell border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center rounded-lg border border-error-soft bg-error-light px-2 text-label-lg font-medium text-error"># Judi Online &amp; Slot Gacor</span>
+                      <span class="inline-flex h-6 items-center rounded-lg border border-quinary-soft bg-quinary-light px-2 text-label-lg font-medium text-quinary-base"># Bocoran Data Pribadi &amp; Ransomware</span>
+                      <span class="inline-flex h-6 items-center rounded-lg border border-quinary-soft bg-quinary-light px-2 text-label-lg font-medium text-quinary-base"># Phishing Portal Instansi Pemerintah</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-success-soft bg-success-light px-2 text-label-lg font-medium text-success"><i class="ph-fill ph-clock text-icon-sm" aria-hidden="true"></i>Aktif s/d</span>
+                      <span class="js-until-text font-mono text-label-lg tabular-nums text-muted-foreground">31 Des 2026 23.59 WIB</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Status bot Satgas Tanggap Siber BSSN - Komdigi" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-broadcast focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Broadcast Test Brief</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Satgas Tanggap Siber BSSN - Komdigi" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Satgas Tanggap Siber BSSN - Komdigi" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-status="Aktif" data-until="2026-11-30T18:00" data-topic="Bocoran Data Pribadi &amp; Ransomware|Kerentanan Infrastruktur Kritis (IKK)">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="font-medium">Helpdesk Penanganan Insiden Siber Nasional</span>
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><i class="ph-fill ph-robot text-icon-xs" aria-hidden="true"></i>Bot Member</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="whitespace-nowrap border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center gap-1.5">
+                      <i class="ph ph-link text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+                      <span class="font-mono" title="https://chat.whatsapp.com/K99aBc124">https://chat.whatsapp.com/K99aBc124</span>
+                      <button type="button" class="js-copy focus-ring inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" data-link="https://chat.whatsapp.com/K99aBc124" aria-label="Salin link undangan grup" title="Salin link"><i class="ph ph-copy text-icon-sm" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                  <td class="js-topic-cell border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center rounded-lg border border-quinary-soft bg-quinary-light px-2 text-label-lg font-medium text-quinary-base"># Bocoran Data Pribadi &amp; Ransomware</span>
+                      <span class="inline-flex h-6 items-center rounded-lg border border-quinary-soft bg-quinary-light px-2 text-label-lg font-medium text-quinary-base"># Kerentanan Infrastruktur Kritis (IKK)</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-success-soft bg-success-light px-2 text-label-lg font-medium text-success"><i class="ph-fill ph-clock text-icon-sm" aria-hidden="true"></i>Aktif s/d</span>
+                      <span class="js-until-text font-mono text-label-lg tabular-nums text-muted-foreground">30 Nov 2026 18.00 WIB</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Status bot Helpdesk Penanganan Insiden Siber Nasional" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-broadcast focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Broadcast Test Brief</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Helpdesk Penanganan Insiden Siber Nasional" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Helpdesk Penanganan Insiden Siber Nasional" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-status="Kadaluarsa" data-until="2026-10-25T23:59" data-topic="Hoaks Rekrutmen CPNS &amp; Bansos|Pinjol Ilegal &amp; Pemerasan Keuangan">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="font-medium">Posko Monitoring Disinformasi &amp; Pemilu</span>
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><i class="ph-fill ph-robot text-icon-xs" aria-hidden="true"></i>Bot Member</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="whitespace-nowrap border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center gap-1.5">
+                      <i class="ph ph-link text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+                      <span class="font-mono" title="https://chat.whatsapp.com/Zx81Lm999">https://chat.whatsapp.com/Zx81Lm999</span>
+                      <button type="button" class="js-copy focus-ring inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" data-link="https://chat.whatsapp.com/Zx81Lm999" aria-label="Salin link undangan grup" title="Salin link"><i class="ph ph-copy text-icon-sm" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                  <td class="js-topic-cell border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center rounded-lg border border-warning-soft bg-warning-light px-2 text-label-lg font-medium text-warning"># Hoaks Rekrutmen CPNS &amp; Bansos</span>
+                      <span class="inline-flex h-6 items-center rounded-lg border border-warning-soft bg-warning-light px-2 text-label-lg font-medium text-warning"># Pinjol Ilegal &amp; Pemerasan Keuangan</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-error-soft bg-error-light px-2 text-label-lg font-medium text-error"><i class="ph-fill ph-clock text-icon-sm" aria-hidden="true"></i>Kadaluarsa</span>
+                      <span class="js-until-text font-mono text-label-lg tabular-nums text-muted-foreground">25 Okt 2026 23.59 WIB</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Status bot Posko Monitoring Disinformasi &amp; Pemilu" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                      <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                    </button>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-broadcast focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Broadcast Test Brief</button>
+                      <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit Posko Monitoring Disinformasi &amp; Pemilu" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+                      <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus Posko Monitoring Disinformasi &amp; Pemilu" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr id="groups-empty" hidden>
+                  <td colspan="6" class="px-4">
+                    <div class="flex flex-col items-center justify-center gap-1 px-6 py-10 text-center" role="status">
+                      <i class="ph ph-users-three text-icon-2xl text-muted-foreground" aria-hidden="true"></i>
+                      <p class="text-body-sm font-medium text-foreground">Tidak ada grup</p>
+                      <p class="text-body-sm text-muted-foreground">Ubah filter status atau topik, atau kata kunci pencarian.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel: Log Message Pengiriman Issue Brief -->
+        <section id="sec-log" class="scroll-mt-20 flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-primary bg-card" data-ui="card">
+          <header class="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-border-primary px-4 py-3">
+            <div class="min-w-0">
+              <h2 class="text-body-lg font-medium">Log Message Pengiriman Issue Brief ke Grup</h2>
+              <p class="mt-1 text-body-sm text-muted-foreground">Riwayat real-time broadcast rangkuman isu dan status delivery bot ke grup WhatsApp terkait</p>
+            </div>
+            <div class="flex shrink-0 flex-wrap items-center gap-2">
+              <button id="simulate-dispatch" type="button" class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-primary bg-secondary px-4 text-body-lg font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px">
+                <i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>
+                Simulasi Dispatch Issue Brief
+              </button>
+              <button id="refresh-log" type="button" class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-primary bg-secondary px-4 text-body-lg font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px">
+                <i class="ph-fill ph-arrows-clockwise text-icon-md" aria-hidden="true"></i>
+                Refresh Log
+              </button>
+            </div>
+          </header>
+
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center gap-3 border-b border-border-primary px-4 py-3" data-ui="toolbar" data-filter-toolbar="log-body">
+            <div class="relative" data-ui="dropdown-menu" data-key="target">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Target Grup</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Grup Target</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-72 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Grup Target</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Satgas Tanggap Siber BSSN - Komdigi</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Helpdesk Penanganan Insiden Siber Nasional</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Posko Monitoring Disinformasi &amp; Pemilu</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <div class="relative" data-ui="dropdown-menu" data-key="topic">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Topik</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Topik</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-72 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Topik</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Judi Online &amp; Slot Gacor</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Bocoran Data Pribadi &amp; Ransomware</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Phishing Portal Instansi Pemerintah</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Hoaks Rekrutmen CPNS &amp; Bansos</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <div class="relative" data-ui="dropdown-menu" data-key="delivery">
+              <button type="button" class="focus-ring inline-flex h-8 items-center gap-2 rounded-lg border border-border-primary bg-card px-3 text-body-md font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px" aria-haspopup="menu" aria-expanded="false">
+                <span class="text-muted-foreground">Filter Status Delivery</span>
+                <span class="h-4 w-px bg-border-primary" aria-hidden="true"></span>
+                <span data-dropdown-value>Semua Status</span>
+                <i class="ph ph-caret-down text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+              </button>
+              <div class="absolute left-0 top-full z-50 mt-1 hidden min-w-48 rounded-lg border border-border-primary bg-popover p-1 shadow-menu" role="menu">
+                <button type="button" role="menuitemradio" aria-checked="true" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg bg-primary-light px-3 text-left text-body-lg text-primary transition duration-150 hover:bg-accent"><span>Semua Status</span><i class="ph-fill ph-check text-icon-sm check"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Sent</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Delivered</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+                <button type="button" role="menuitemradio" aria-checked="false" class="focus-ring flex h-8 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-body-lg text-foreground transition duration-150 hover:bg-accent"><span>Skipped</span><i class="ph-fill ph-check text-icon-sm check hidden"></i></button>
+              </div>
+            </div>
+
+            <label class="relative ml-auto block w-full sm:w-64">
+              <span class="sr-only">Cari judul atau isi brief</span>
+              <i class="ph ph-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-icon-md text-muted-foreground" aria-hidden="true"></i>
+              <input type="search" placeholder="Cari judul atau isi brief..." class="focus-ring h-8 w-full rounded-lg border border-input bg-secondary px-3 pl-9 text-body-sm text-foreground placeholder:text-muted-foreground transition duration-150" />
+            </label>
+          </div>
+
+          <!-- Table -->
+          <div class="min-w-0 overflow-x-auto scroll-thin" data-ui="table">
+            <table class="w-full text-left text-body-sm text-foreground border-separate border-spacing-0">
+              <thead class="sticky top-0 z-10 bg-card">
+                <tr>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Waktu Kirim</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Target Grup WA</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Topik Isu &amp; Urgensi</th>
+                  <th scope="col" class="w-72 max-w-72 border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Ringkasan Pesan Issue Brief</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-label-lg font-medium text-foreground">Status Delivery</th>
+                  <th scope="col" class="whitespace-nowrap border-b border-border-primary px-4 py-2.5 text-right text-label-lg font-medium text-foreground">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="log-body" class="[&>tr:last-child>td]:border-b-0">
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-target="Satgas Tanggap Siber BSSN - Komdigi" data-topic="Judi Online &amp; Slot Gacor" data-delivery="Sent">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 11:20:15 WIB</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-medium">Satgas Tanggap Siber BSSN - Komdigi</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">Bot: +6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-error-soft bg-error-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-error"><i class="ph-fill ph-warning-octagon text-icon-xs" aria-hidden="true"></i>Urgent 92/100</span>
+                      <span class="inline-flex items-center gap-1.5 text-body-sm"><i class="ph-fill ph-tag text-icon-sm text-muted-foreground" aria-hidden="true"></i>Judi Online &amp; Slot Gacor</span>
+                    </div>
+                  </td>
+                  <td class="w-72 max-w-72 border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="line-clamp-2 font-medium">Sindikat Promosi Slot Gacor Menyusup ke 142 Subdomain Sekolah &amp; Pemda</span>
+                      <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Pesan</button>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Sent</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-view-wa focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-device-mobile text-icon-md" aria-hidden="true"></i>Lihat di WA</button>
+                      <button type="button" class="js-resend focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-arrows-clockwise text-icon-md" aria-hidden="true"></i>Resend</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="js-log-details" hidden>
+                  <td colspan="6" class="border-b border-border-primary px-4 py-3">
+                    <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">🚨 ISSUE ALERT BRIEF - 11.20 WIB
+Level: CRITICAL | Skor Viralitas: 92/100
+
+ISU: [Judi Online &amp; Slot Gacor] Sindikat Promosi Slot Gacor Menyusup ke 142 Subdomain Sekolah &amp; Pemda
+
+Status: Bot dinas +6283181200604 mengirim Issue Brief ke Satgas Tanggap Siber BSSN - Komdigi — status delivery: Sent.
+
+PIHAK YANG DISEBUT:
+• BSSN Alerting Engine — Generator Rangkuman Isu Intelijen
+• Admin Grup Satgas Tanggap Siber BSSN - Komdigi — Target Penerima Brief
+
+REKOMENDASI MITIGASI:
+1. Pastikan nomor bot +6283181200604 tetap berada di dalam grup WhatsApp.
+2. Evaluasi masa aktif grup sebelum mencapai batas kadaluarsa.</div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-target="Helpdesk Penanganan Insiden Siber Nasional" data-topic="Bocoran Data Pribadi &amp; Ransomware" data-delivery="Delivered">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 10:45:00 WIB</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-medium">Helpdesk Penanganan Insiden Siber Nasional</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">Bot: +6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-warning-soft bg-warning-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-warning"><i class="ph-fill ph-warning text-icon-xs" aria-hidden="true"></i>High 85/100</span>
+                      <span class="inline-flex items-center gap-1.5 text-body-sm"><i class="ph-fill ph-tag text-icon-sm text-muted-foreground" aria-hidden="true"></i>Bocoran Data Pribadi &amp; Ransomware</span>
+                    </div>
+                  </td>
+                  <td class="w-72 max-w-72 border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="line-clamp-2 font-medium">Klaim Penjualan 500rb Data Pegawai Pemprov di Darkweb Forum</span>
+                      <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Issue Brief</button>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-info-soft bg-info-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-info"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Delivered</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-view-wa focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-device-mobile text-icon-md" aria-hidden="true"></i>Lihat di WA</button>
+                      <button type="button" class="js-resend focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-arrows-clockwise text-icon-md" aria-hidden="true"></i>Resend</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="js-log-details" hidden>
+                  <td colspan="6" class="border-b border-border-primary px-4 py-3">
+                    <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">🚨 ISSUE ALERT BRIEF - 10.45 WIB
+Level: HIGH | Skor Viralitas: 85/100
+
+ISU: [Bocoran Data Pribadi &amp; Ransomware] Klaim Penjualan 500rb Data Pegawai Pemprov di Darkweb Forum
+
+Status: Bot dinas +6283181200604 mengirim Issue Brief ke Helpdesk Penanganan Insiden Siber Nasional — status delivery: Delivered.
+
+PIHAK YANG DISEBUT:
+• BSSN Alerting Engine — Generator Rangkuman Isu Intelijen
+• Admin Grup Helpdesk Penanganan Insiden Siber Nasional — Target Penerima Brief
+
+REKOMENDASI MITIGASI:
+1. Pastikan nomor bot +6283181200604 tetap berada di dalam grup WhatsApp.
+2. Evaluasi masa aktif grup sebelum mencapai batas kadaluarsa.</div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-target="Satgas Tanggap Siber BSSN - Komdigi" data-topic="Phishing Portal Instansi Pemerintah" data-delivery="Sent">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">22 Okt 09:15:32 WIB</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-medium">Satgas Tanggap Siber BSSN - Komdigi</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">Bot: +6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-warning-soft bg-warning-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-warning"><i class="ph-fill ph-warning text-icon-xs" aria-hidden="true"></i>High 88/100</span>
+                      <span class="inline-flex items-center gap-1.5 text-body-sm"><i class="ph-fill ph-tag text-icon-sm text-muted-foreground" aria-hidden="true"></i>Phishing Portal Instansi Pemerintah</span>
+                    </div>
+                  </td>
+                  <td class="w-72 max-w-72 border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="line-clamp-2 font-medium">37 Domain Phishing Berkedok Portal Bantuan Sosial Kemensos &amp; BSSN</span>
+                      <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Issue Brief</button>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Sent</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-view-wa focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-device-mobile text-icon-md" aria-hidden="true"></i>Lihat di WA</button>
+                      <button type="button" class="js-resend focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-arrows-clockwise text-icon-md" aria-hidden="true"></i>Resend</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="js-log-details" hidden>
+                  <td colspan="6" class="border-b border-border-primary px-4 py-3">
+                    <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">🚨 ISSUE ALERT BRIEF - 09.15 WIB
+Level: HIGH | Skor Viralitas: 88/100
+
+ISU: [Phishing Portal Instansi Pemerintah] 37 Domain Phishing Berkedok Portal Bantuan Sosial Kemensos &amp; BSSN
+
+Status: Bot dinas +6283181200604 mengirim Issue Brief ke Satgas Tanggap Siber BSSN - Komdigi — status delivery: Sent.
+
+PIHAK YANG DISEBUT:
+• BSSN Alerting Engine — Generator Rangkuman Isu Intelijen
+• Admin Grup Satgas Tanggap Siber BSSN - Komdigi — Target Penerima Brief
+
+REKOMENDASI MITIGASI:
+1. Pastikan nomor bot +6283181200604 tetap berada di dalam grup WhatsApp.
+2. Evaluasi masa aktif grup sebelum mencapai batas kadaluarsa.</div>
+                  </td>
+                </tr>
+
+                <tr class="transition-colors duration-150 hover:bg-accent" data-row data-target="Posko Monitoring Disinformasi &amp; Pemilu" data-topic="Hoaks Rekrutmen CPNS &amp; Bansos" data-delivery="Skipped">
+                  <td class="border-b border-border-primary px-4 py-3 align-middle font-mono tabular-nums">21 Okt 17:30:10 WIB</td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-medium">Posko Monitoring Disinformasi &amp; Pemilu</span>
+                      <span class="font-mono text-label-lg tabular-nums text-muted-foreground">Bot: +6283181200604</span>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col items-start gap-1.5">
+                      <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-border-primary bg-secondary px-1.5 text-label-sm font-medium uppercase tracking-wide text-muted-foreground"><i class="ph-fill ph-info text-icon-xs" aria-hidden="true"></i>Medium 64/100</span>
+                      <span class="inline-flex items-center gap-1.5 text-body-sm"><i class="ph-fill ph-tag text-icon-sm text-muted-foreground" aria-hidden="true"></i>Hoaks Rekrutmen CPNS &amp; Bansos</span>
+                    </div>
+                  </td>
+                  <td class="w-72 max-w-72 border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="line-clamp-2 font-medium">Surat Edaran Palsu Pengangkatan Honorer Menjadi CPNS Tanpa Tes</span>
+                      <button type="button" class="js-toggle-details focus-ring inline-flex items-center gap-1 self-start rounded-lg text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light"><i class="ph ph-caret-down text-icon-sm" aria-hidden="true"></i>Buka Isi Issue Brief</button>
+                    </div>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-border-primary bg-secondary px-1.5 text-label-sm font-medium uppercase tracking-wide text-muted-foreground"><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Skipped</span>
+                  </td>
+                  <td class="border-b border-border-primary px-4 py-3 align-middle">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" class="js-view-wa focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-device-mobile text-icon-md" aria-hidden="true"></i>Lihat di WA</button>
+                      <button type="button" class="js-resend focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-primary bg-secondary px-3 text-body-sm font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px"><i class="ph-fill ph-arrows-clockwise text-icon-md" aria-hidden="true"></i>Resend</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="js-log-details" hidden>
+                  <td colspan="6" class="border-b border-border-primary px-4 py-3">
+                    <div class="rounded-lg border border-border-primary bg-secondary p-5 font-mono text-body-lg leading-6 whitespace-pre-wrap text-foreground">🚨 ISSUE ALERT BRIEF - 17.30 WIB
+Level: MEDIUM | Skor Viralitas: 64/100
+
+ISU: [Hoaks Rekrutmen CPNS &amp; Bansos] Surat Edaran Palsu Pengangkatan Honorer Menjadi CPNS Tanpa Tes
+
+Status: Pesan dilewati (Skipped) oleh penyaringan scheduler — urgency 64/100 di bawah ambang dispatch broadcast.
+
+PIHAK YANG DISEBUT:
+• BSSN Alerting Engine — Generator Rangkuman Isu Intelijen
+• Admin Grup Posko Monitoring Disinformasi &amp; Pemilu — Target Brief
+
+REKOMENDASI MITIGASI:
+1. Pastikan nomor bot +6283181200604 tetap berada di dalam grup WhatsApp.
+2. Evaluasi masa aktif grup sebelum mencapai batas kadaluarsa.</div>
+                  </td>
+                </tr>
+
+                <tr id="log-empty" hidden>
+                  <td colspan="6" class="px-4">
+                    <div class="flex flex-col items-center justify-center gap-1 px-6 py-10 text-center" role="status">
+                      <i class="ph ph-chats-circle text-icon-2xl text-muted-foreground" aria-hidden="true"></i>
+                      <p class="text-body-sm font-medium text-foreground">Tidak ada log pengiriman</p>
+                      <p class="text-body-sm text-muted-foreground">Ubah filter grup, topik, atau status delivery.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  </div>
+  </div>
+
+  <style>
+    .wa-chat-bg {
+      background-image: radial-gradient(var(--border-primary) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+  </style>
+  <dialog id="dlg-broadcast" aria-labelledby="dlg-broadcast-title" class="m-auto w-[calc(100%-2rem)] max-w-dialog-md max-h-[calc(100dvh-2rem)] p-0 overflow-hidden rounded-lg border border-border-primary bg-popover text-popover-foreground shadow-dialog backdrop:bg-overlay">
+    <div class="flex max-h-[calc(100dvh-2rem)] flex-col">
+      <header class="flex shrink-0 items-center justify-between gap-3 p-6">
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-hidden="true"><i class="ph-fill ph-users-three text-icon-2xl"></i></span>
+          <div class="min-w-0">
+            <h2 id="dlg-broadcast-title" class="truncate text-h6 font-medium text-foreground">Nama Grup</h2>
+            <p class="mt-0.5 flex min-w-0 items-center gap-1.5 text-label-lg text-muted-foreground">
+              <span class="size-1.5 shrink-0 rounded-full bg-success" role="img" aria-label="Bot terhubung"></span>
+              <span class="truncate font-mono tabular-nums">Bot: +6283181200604</span>
+              <span class="shrink-0 font-mono tabular-nums" id="dlg-broadcast-role">(Admin)</span>
+            </p>
+          </div>
+        </div>
+        <button id="dlg-broadcast-close" type="button" class="focus-ring inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" aria-label="Tutup preview broadcast" title="Tutup"><i class="ph ph-x text-icon-md" aria-hidden="true"></i></button>
+      </header>
+      <div class="h-px shrink-0 bg-border-primary"></div>
+
+      <div class="wa-chat-bg grow min-h-0 overflow-y-auto scroll-thin p-6">
+        <div class="rounded-lg border border-border-primary bg-card p-5" data-ui="card">
+          <p class="flex items-center gap-1.5 font-mono text-body-lg font-medium text-primary" id="dlg-broadcast-bot"><i class="ph ph-robot text-icon-md" aria-hidden="true"></i>BSSN Siaga Siber Bot (+6283181200604)</p>
+          <p class="mt-4 whitespace-pre-wrap font-mono text-body-lg leading-6 text-foreground" id="dlg-broadcast-msg"></p>
+        </div>
+      </div>
+
+      <footer class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border-primary p-6">
+        <p class="flex items-center gap-1.5 text-label-lg text-muted-foreground"><i class="ph ph-shield-check text-icon-md text-success" aria-hidden="true"></i>Format Terstandar BSSN</p>
+        <button id="dlg-broadcast-close-btn" type="button" class="focus-ring inline-flex h-8 items-center rounded-lg border border-border-primary bg-secondary px-4 text-body-lg font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px">Tutup Preview</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-edit-group" aria-labelledby="dlg-edit-title" class="m-auto w-[calc(100%-2rem)] max-w-[46rem] max-h-[min(calc(100dvh-6rem),42rem)] p-0 overflow-hidden rounded-lg border border-border-primary bg-popover text-popover-foreground shadow-dialog backdrop:bg-overlay">
+    <div class="flex max-h-[min(calc(100dvh-6rem),42rem)] flex-col">
+      <header class="flex shrink-0 items-center justify-between gap-3 p-6">
+        <h2 id="dlg-edit-title" class="inline-flex min-w-0 items-center gap-2 text-h5 font-medium text-foreground">
+          <i class="ph ph-pencil-simple text-icon-lg text-primary" aria-hidden="true"></i>
+          <span id="dlg-edit-heading">Edit Grup WhatsApp Target</span>
+        </h2>
+        <button id="dlg-edit-close" type="button" class="focus-ring inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" aria-label="Tutup form edit grup" title="Tutup"><i class="ph ph-x text-icon-md" aria-hidden="true"></i></button>
+      </header>
+      <div class="h-px shrink-0 bg-border-primary"></div>
+
+      <form id="dlg-edit-form" class="flex min-h-0 flex-col">
+        <div class="grow min-h-0 overflow-y-auto scroll-thin p-6">
+          <div class="grid gap-5">
+
+            <div>
+              <label for="eg-name" class="text-body-md font-medium text-foreground">Nama Grup WhatsApp <span class="text-error">*</span></label>
+              <div class="mt-1.5">
+                <input id="eg-name" name="name" type="text" required class="focus-ring h-8 w-full rounded-lg border border-input bg-card px-3 text-body-lg text-foreground placeholder:text-font-placeholder aria-invalid:border-error" />
+              </div>
+              <p class="mt-1.5 text-label-lg text-muted-foreground">Nama grup yang telah atau akan di-insertkan bot dinas BSSN.</p>
+            </div>
+
+            <div>
+              <label for="eg-link" class="text-body-md font-medium text-foreground">Link Undangan Grup WA (Invite Link) <span class="text-error">*</span></label>
+              <div class="mt-1.5">
+                <input id="eg-link" name="link" type="url" required class="focus-ring h-8 w-full rounded-lg border border-input bg-card px-3 font-mono text-body-lg text-foreground placeholder:text-font-placeholder aria-invalid:border-error" />
+              </div>
+              <p class="mt-1.5 text-label-lg text-muted-foreground">Tautan resmi WhatsApp untuk verifikasi dan injeksi bot ke dalam grup.</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-lg border border-border-primary bg-secondary p-4">
+              <div class="min-w-0">
+                <p class="text-body-lg font-medium text-foreground">Status Aktif Grup</p>
+                <p class="mt-0.5 text-label-lg text-muted-foreground">Kirim broadcast hanya jika status grup aktif.</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <span id="eg-active-label" class="text-label-lg font-medium uppercase tracking-wide text-success">Aktif</span>
+                <button id="eg-active" type="button" role="switch" aria-checked="true" aria-label="Status aktif grup" class="group/sw relative inline-flex h-5 w-9 shrink-0 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+                  <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="eg-until" class="text-body-md font-medium text-foreground">Masa Aktif Grup (Active Sampai Kapan) <span class="text-error">*</span></label>
+              <div class="mt-1.5">
+                <input id="eg-until" name="until" type="datetime-local" class="focus-ring h-8 w-full rounded-lg border border-input bg-card px-3 text-body-lg text-foreground" />
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <span class="text-label-lg text-muted-foreground">Set Cepat:</span>
+                <button type="button" data-quick-days="7" class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-card px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">+7 Hari</button>
+                <button type="button" data-quick-days="30" class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-card px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">+30 Hari</button>
+                <button type="button" data-quick-days="90" class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-card px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">+90 Hari</button>
+                <button type="button" data-quick-days="365" class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-card px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">1 Tahun</button>
+                <button type="button" data-quick-clear class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-card px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">Hapus Batas</button>
+              </div>
+              <p class="mt-2 text-label-lg text-muted-foreground">Jika telah melewati tanggal ini, sistem otomatis menonaktifkan broadcast Issue Brief ke grup.</p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-body-md font-medium text-foreground">Pilih Isu Topic untuk Issue Brief di Grup Ini <span class="text-error">*</span></p>
+                <div class="flex items-center gap-2">
+                  <button id="eg-select-all" type="button" class="focus-ring inline-flex h-7 items-center rounded-lg border border-primary-soft bg-primary-light px-2.5 text-body-md font-medium text-primary transition duration-150 hover:bg-accent active:translate-y-px">Pilih Semua</button>
+                  <button id="eg-clear-all" type="button" class="focus-ring inline-flex h-7 items-center rounded-lg border border-border-primary bg-secondary px-2.5 text-body-md text-foreground transition duration-150 hover:bg-accent active:translate-y-px">Batal Semua</button>
+                </div>
+              </div>
+
+              <div id="eg-topics" class="mt-2 grid gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Judi Online &amp; Slot Gacor" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Judi Online &amp; Slot Gacor</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Kejahatan Siber</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Hoaks Rekrutmen CPNS &amp; Bansos" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Hoaks Rekrutmen CPNS &amp; Bansos</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Disinformasi Publik</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Bocoran Data Pribadi &amp; Ransomware" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Bocoran Data Pribadi &amp; Ransomware</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Insiden Siber Kritis</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Pinjol Ilegal &amp; Pemerasan Keuangan" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Pinjol Ilegal &amp; Pemerasan Keuangan</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Fintech Ilegal</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Phishing Portal Instansi Pemerintah" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Phishing Portal Instansi Pemerintah</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Serangan Siber / Malware</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-secondary p-3 transition duration-150 hover:border-border-secondary has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+                  <input type="checkbox" value="Kerentanan Infrastruktur Kritis (IKK)" class="mt-0.5 size-4 shrink-0 accent-primary" />
+                  <span class="min-w-0">
+                    <span class="block text-body-lg font-medium text-foreground">Kerentanan Infrastruktur Kritis (IKK)</span>
+                    <span class="mt-0.5 block text-label-lg text-muted-foreground">Kategori: Pertahanan Siber</span>
+                  </span>
+                </label>
+              </div>
+
+              <p class="mt-3 flex items-start gap-1.5 text-label-lg text-warning">
+                <i class="ph ph-info shrink-0 text-icon-md" aria-hidden="true"></i>
+                Hanya rangkuman Issue Brief dari topik terpilih yang akan di-dispatch ke grup ini.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border-primary p-6">
+          <button id="dlg-edit-cancel" type="button" class="focus-ring inline-flex h-9 items-center rounded-lg border border-border-primary bg-secondary px-4 text-body-lg font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px">Batal</button>
+          <button type="submit" class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-body-lg font-medium text-primary-foreground shadow-button transition duration-150 hover:bg-primary-bold active:translate-y-px">
+            <i class="ph ph-floppy-disk text-icon-md" aria-hidden="true"></i>
+            Simpan Grup WhatsApp
+          </button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-delete-group" aria-labelledby="dlg-delete-title" class="m-auto w-[calc(100%-2rem)] max-w-150 max-h-[calc(100dvh-2rem)] p-0 overflow-hidden rounded-lg border border-border-primary bg-popover text-popover-foreground shadow-dialog backdrop:bg-overlay" data-ui="dialog">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h2 id="dlg-delete-title" class="inline-flex min-w-0 items-center gap-2 text-h5 font-medium text-foreground">
+          <i class="ph ph-trash text-icon-lg text-error" aria-hidden="true"></i>
+          Hapus Grup WhatsApp Target
+        </h2>
+        <button id="dlg-delete-close" type="button" class="focus-ring inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" aria-label="Tutup konfirmasi hapus" title="Tutup"><i class="ph ph-x text-icon-md" aria-hidden="true"></i></button>
+      </div>
+      <p class="mt-1.5 text-body-lg text-muted-foreground">Grup yang dihapus akan berhenti menerima Issue Brief dari bot dinas BSSN.</p>
+
+      <div class="mt-5 flex flex-col items-start gap-2 rounded-lg border border-error-soft bg-error-light p-4">
+        <p class="min-w-0 text-body-lg text-foreground">Grup <span id="dlg-delete-name" class="truncate font-medium text-error"></span> akan dihapus permanen dari daftar target broadcast.</p>
+        <ul class="ml-1 flex flex-col gap-1 text-label-lg text-muted-foreground">
+          <li class="flex items-start gap-1.5"><i class="ph ph-minus shrink-0 text-icon-sm" aria-hidden="true"></i>Bot akan keluar dari grup WhatsApp terkait.</li>
+          <li class="flex items-start gap-1.5"><i class="ph ph-minus shrink-0 text-icon-sm" aria-hidden="true"></i>Riwayat Issue Brief &amp; Delivery Log grup ini tetap tersimpan.</li>
+          <li class="flex items-start gap-1.5"><i class="ph ph-minus shrink-0 text-icon-sm" aria-hidden="true"></i>Tindakan ini tidak dapat dibatalkan.</li>
+        </ul>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
+        <button id="dlg-delete-cancel" type="button" class="focus-ring inline-flex h-9 items-center rounded-lg border border-border-primary bg-secondary px-4 text-body-lg font-medium text-foreground transition duration-150 hover:bg-accent active:translate-y-px">Batal</button>
+        <button id="dlg-delete-confirm" type="button" class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg bg-error px-4 text-body-lg font-medium text-primary-foreground shadow-button transition duration-150 hover:bg-error-bold active:translate-y-px">
+          <i class="ph ph-trash text-icon-md" aria-hidden="true"></i>
+          Ya, Hapus Grup
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="groups-row-template">
+    <tr class="transition-colors duration-150 hover:bg-accent" data-row data-status="Aktif" data-until="" data-topic="">
+      <td class="border-b border-border-primary px-4 py-3 align-middle">
+        <div class="flex flex-col items-start gap-1.5">
+          <span class="js-name font-medium">Nama Grup Baru</span>
+          <span class="inline-flex h-5 items-center gap-1 rounded-lg border border-success-soft bg-success-light px-1.5 text-label-sm font-medium uppercase tracking-wide text-success"><i class="ph-fill ph-robot text-icon-xs" aria-hidden="true"></i>Bot Member</span>
+          <span class="font-mono text-label-lg tabular-nums text-muted-foreground">+6283181200604</span>
+        </div>
+      </td>
+      <td class="whitespace-nowrap border-b border-border-primary px-4 py-3 align-middle">
+        <div class="flex items-center gap-1.5">
+          <i class="ph ph-link text-icon-sm text-muted-foreground" aria-hidden="true"></i>
+          <span class="js-link font-mono">- </span>
+          <button type="button" class="js-copy focus-ring inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground" data-link="" aria-label="Salin link undangan grup" title="Salin link"><i class="ph ph-copy text-icon-sm" aria-hidden="true"></i></button>
+        </div>
+      </td>
+      <td class="js-topic-cell border-b border-border-primary px-4 py-3 align-middle">
+        <div class="flex flex-col items-start gap-1.5"></div>
+      </td>
+      <td class="border-b border-border-primary px-4 py-3 align-middle">
+        <div class="flex flex-col items-start gap-1.5">
+          <span class="inline-flex h-6 items-center gap-1.5 rounded-lg border border-success-soft bg-success-light px-2 text-label-lg font-medium text-success"><i class="ph-fill ph-clock text-icon-sm" aria-hidden="true"></i>Aktif s/d</span>
+          <span class="js-until-text font-mono text-label-lg tabular-nums text-muted-foreground">Tanpa batas</span>
+        </div>
+      </td>
+      <td class="border-b border-border-primary px-4 py-3 align-middle">
+        <button type="button" role="switch" aria-checked="true" aria-label="Status bot" class="group/sw relative inline-flex h-5 w-9 rounded-full border border-border-secondary bg-secondary aria-checked:border-primary aria-checked:bg-primary focus-ring">
+          <span class="absolute left-0.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition duration-150 group-aria-checked/sw:translate-x-4 group-aria-checked/sw:bg-primary-foreground" aria-hidden="true"></span>
+        </button>
+      </td>
+      <td class="border-b border-border-primary px-4 py-3 align-middle">
+        <div class="flex items-center justify-end gap-1.5">
+          <button type="button" class="js-broadcast focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-body-sm font-medium text-primary transition duration-150 hover:bg-primary-light active:translate-y-px"><i class="ph-fill ph-paper-plane-tilt text-icon-md" aria-hidden="true"></i>Broadcast Test Brief</button>
+          <button type="button" class="js-edit focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground transition duration-150 hover:bg-accent hover:text-foreground active:translate-y-px" aria-label="Edit grup" title="Edit"><i class="ph ph-pencil-simple text-icon-md" aria-hidden="true"></i></button>
+          <button type="button" class="js-delete focus-ring inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-error transition duration-150 hover:bg-accent active:translate-y-px" aria-label="Hapus grup" title="Hapus"><i class="ph ph-trash text-icon-md" aria-hidden="true"></i></button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <button onclick="downloadPage()" class="focus-ring fixed bottom-16 right-5 z-50 inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground shadow-button hover:bg-accent" title="Download HTML" aria-label="Download HTML"><i class="ph-bold ph-download-simple text-icon-md"></i></button>
+  <button id="theme-toggle" class="focus-ring fixed bottom-5 right-5 z-50 inline-flex size-8 items-center justify-center rounded-lg border border-border-primary bg-secondary text-muted-foreground shadow-button hover:bg-accent" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"><i class="ph ph-sun icon-sun text-icon-md"></i><i class="ph ph-moon icon-moon hidden text-icon-md"></i></button>
+  <script src="js/script.js"></script>
+  <script>
+    (function () {
+      // --- Tabs (underline, arrow keys, URL hash) ---
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var activeChip = ['border-primary-soft', 'bg-primary-light', 'text-primary'];
+      var idleChip = ['border-border-primary', 'bg-secondary', 'text-muted-foreground'];
+
+      function setChip(chip, on) {
+        activeChip.concat(idleChip).forEach(function (c) { chip.classList.remove(c); });
+        (on ? activeChip : idleChip).forEach(function (c) { chip.classList.add(c); });
+      }
+
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          t.classList.toggle('border-primary', on);
+          t.classList.toggle('border-transparent', !on);
+          t.classList.toggle('text-primary', on);
+          t.classList.toggle('text-muted-foreground', !on);
+          t.classList.toggle('hover:border-border-secondary', !on);
+          t.classList.toggle('hover:text-foreground', !on);
+          setChip(t.querySelector('span'), on);
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (history.replaceState) history.replaceState(null, '', '#' + tab.id);
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { selectTab(tab); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+        });
+      });
+      if (location.hash) {
+        var fromHash = document.querySelector(location.hash + '[role="tab"]');
+        if (fromHash) selectTab(fromHash);
+      }
+
+      // --- Dropdowns ---
+      function closeMenus(except) {
+        document.querySelectorAll('[data-ui="dropdown-menu"]').forEach(function (wrap) {
+          if (wrap === except) return;
+          wrap.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', 'false');
+          wrap.querySelector('[role="menu"]').classList.add('hidden');
+        });
+      }
+
+      document.querySelectorAll('[data-ui="dropdown-menu"]').forEach(function (wrap) {
+        var trigger = wrap.querySelector('[aria-haspopup="menu"]');
+        var menu = wrap.querySelector('[role="menu"]');
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = trigger.getAttribute('aria-expanded') === 'true';
+          closeMenus(wrap);
+          trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+          menu.classList.toggle('hidden', open);
+        });
+        trigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { trigger.setAttribute('aria-expanded', 'false'); menu.classList.add('hidden'); trigger.focus(); }
+        });
+        menu.querySelectorAll('[role="menuitemradio"]').forEach(function (item) {
+          item.addEventListener('click', function () {
+            menu.querySelectorAll('[role="menuitemradio"]').forEach(function (other) {
+              var on = other === item;
+              other.setAttribute('aria-checked', on ? 'true' : 'false');
+              other.classList.toggle('bg-primary-light', on);
+              other.classList.toggle('text-primary', on);
+              other.classList.toggle('text-foreground', !on);
+              other.querySelector('.check').classList.toggle('hidden', !on);
+            });
+            trigger.querySelector('[data-dropdown-value]').textContent = item.querySelector('span').textContent;
+            trigger.setAttribute('aria-expanded', 'false');
+            menu.classList.add('hidden');
+            applyAllFilters();
+          });
+        });
+      });
+      document.addEventListener('click', function () { closeMenus(null); });
+
+      // --- Recipient filters (role + workspace + search) ---
+      var roleMap = { 'Semua Role': 'all', 'Superadmin': 'superadmin', 'Admin Workspace': 'admin' };
+      var wsMap = { 'Semua Workspace': 'all', 'All Workspaces': 'all-ws', 'BSSN Daerah Jogjakarta': 'jogja', 'BSSN Daerah Jawa Barat': 'jabar' };
+
+      function dropdownValue(index) {
+        return document.querySelectorAll('[data-ui="dropdown-menu"] [data-dropdown-value]')[index].textContent.trim();
+      }
+
+      function applyFilters() {
+        var query = (document.getElementById('recipient-search').value || '').toLowerCase().trim();
+        var role = roleMap[dropdownValue(0)] || 'all';
+        var ws = wsMap[dropdownValue(1)] || 'all';
+        var rows = document.querySelectorAll('#recipients-body tr[data-row]');
+        var shown = 0;
+        rows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var match = (role === 'all' || row.dataset.role === role) &&
+                      (ws === 'all' || row.dataset.workspace === ws) &&
+                      (!query || text.includes(query));
+          row.hidden = !match;
+          if (match) shown++;
+        });
+        document.getElementById('recipients-empty').hidden = shown !== 0;
+      }
+
+      document.getElementById('recipient-search').addEventListener('input', applyFilters);
+
+      // --- Generic filter toolbars (tab 2) ---
+      var genericToolbars = [];
+      document.querySelectorAll('[data-filter-toolbar]').forEach(function (bar) {
+        var bodyId = bar.dataset.filterToolbar;
+        var search = bar.querySelector('input[type="search"]');
+        function apply() {
+          var state = {};
+          bar.querySelectorAll('[data-ui="dropdown-menu"]').forEach(function (wrap) {
+            state[wrap.dataset.key] = wrap.querySelector('[data-dropdown-value]').textContent.trim();
+          });
+          var query = search ? search.value.toLowerCase().trim() : '';
+          var rows = document.querySelectorAll('#' + bodyId + ' tr[data-row]');
+          var shown = 0;
+          rows.forEach(function (row) {
+            var ok = true;
+            Object.keys(state).forEach(function (key) {
+              var value = state[key];
+              if (value.indexOf('Semua') === 0) return;
+              if ((row.dataset[key] || '').split('|').indexOf(value) === -1) ok = false;
+            });
+            if (ok && query && row.textContent.toLowerCase().indexOf(query) === -1) ok = false;
+            row.hidden = !ok;
+            if (ok) shown++;
+            var det = row.nextElementSibling;
+            if (!ok && det && det.classList.contains('js-log-details')) det.hidden = true;
+          });
+          var empty = document.getElementById(bodyId + '-empty');
+          if (empty) empty.hidden = shown !== 0;
+        }
+        if (search) search.addEventListener('input', apply);
+        genericToolbars.push(apply);
+      });
+
+      function applyAllFilters() {
+        applyFilters();
+        genericToolbars.forEach(function (apply) { apply(); });
+      }
+
+      // --- Switches (delegated; switch modal edit mengatur dirinya sendiri) ---
+      document.addEventListener('click', function (e) {
+        var sw = e.target.closest('[role="switch"]');
+        if (!sw || sw.id === 'eg-active') return;
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      });
+
+      // --- Toast ---
+      function showToast(message) {
+        var toast = document.createElement('div');
+        toast.className = 'fixed bottom-20 left-1/2 z-[60] flex h-8 -translate-x-1/2 items-center gap-2 rounded-lg border border-border-primary bg-popover px-4 text-body-lg shadow-menu';
+        toast.setAttribute('role', 'status');
+        toast.innerHTML = '<i class="ph-fill ph-check-circle text-icon-lg text-success" aria-hidden="true"></i><span></span>';
+        toast.querySelector('span').textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(function () { toast.remove(); }, 2400);
+      }
+
+      document.getElementById('trigger-digest').addEventListener('click', function () {
+        showToast('Digest manual dipicu — antrean sedang diproses');
+      });
+      document.querySelectorAll('.js-test-msg').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Pesan uji terkirim ke ' + btn.dataset.phone);
+        });
+      });
+
+      document.querySelectorAll('.js-toggle-details').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          var det = row ? row.nextElementSibling : null;
+          if (!det || !det.classList.contains('js-log-details')) return;
+          var opening = det.hidden;
+          det.hidden = !opening;
+          var caret = btn.querySelector('i');
+          if (caret) caret.classList.toggle('rotate-180', opening);
+          var textNode = btn.lastChild;
+          if (textNode && textNode.nodeType === 3) {
+            textNode.nodeValue = opening
+              ? textNode.nodeValue.replace('Buka ', 'Tutup ')
+              : textNode.nodeValue.replace('Tutup ', 'Buka ');
+          }
+        });
+      });
+
+      // --- Tab 2 actions ---
+      // --- Broadcast Test Brief: preview modal per grup ---
+      var dlgBroadcast = document.getElementById('dlg-broadcast');
+      function formatBriefTime() {
+        try {
+          var fmt = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' });
+          return fmt.format(new Date()).replace(':', '.') + ' WIB';
+        } catch (e) { return '14.31 WIB'; }
+      }
+      function buildBriefText(groupName, role, topics, time) {
+        return '🚨 ISSUE ALERT BRIEF - ' + time + '\n' +
+          'Level: HIGH | Skor Viralitas: 87/100\n\n' +
+          'ISU: [Uji Coba Pengiriman Bot Dinas] Sinkronisasi Issue Brief Otomatis untuk ' + groupName + '\n\n' +
+          'Status: Pengujian Koneksi Jalur Bot Berhasil — Bot aktif memantau klaster topik: ' + topics + '.\n\n' +
+          'PIHAK YANG DISEBUT:\n' +
+          '• BSSN Alerting Engine — Generator Rangkuman Isu Intelijen\n' +
+          '• Admin Grup ' + groupName + ' — Target Penerima Brief\n\n' +
+          'REKOMENDASI MITIGASI:\n' +
+          '1. Pastikan nomor bot +6283181200604 tetap berada di dalam grup WhatsApp.\n' +
+          '2. Verifikasi keaktifan admin grup serta masa aktif link undangan yang terdaftar.\n' +
+          '3. Review cakupan topik terpilih dan jadwal digest berikutnya.';
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-broadcast');
+        if (!btn) return;
+        var row = btn.closest('tr');
+        if (!row || !dlgBroadcast) { showToast('Broadcast test brief terkirim'); return; }
+        var nameEl = row.querySelector('[data-row] td span.font-medium') || row.querySelector('td span.font-medium');
+        var roleName = (row.dataset.role || (nameEl.parentElement.querySelector('.uppercase') ? nameEl.parentElement.querySelector('.uppercase').textContent.trim().replace(/^Bot\s+/i, '') : 'Admin'));
+        var topics = (row.dataset.topic || '').split('|').filter(Boolean).join(', ');
+        document.getElementById('dlg-broadcast-title').textContent = nameEl.textContent.trim();
+        document.getElementById('dlg-broadcast-role').textContent = '(' + roleName + ')';
+        document.getElementById('dlg-broadcast-msg').textContent = buildBriefText(nameEl.textContent.trim(), roleName, topics || 'Judi Online & Slot Gacor', formatBriefTime());
+        dlgBroadcast.showModal();
+      });
+      function closeBroadcast() { if (dlgBroadcast && dlgBroadcast.open) dlgBroadcast.close(); }
+      document.getElementById('dlg-broadcast-close').addEventListener('click', closeBroadcast);
+      document.getElementById('dlg-broadcast-close-btn').addEventListener('click', closeBroadcast);
+      dlgBroadcast.addEventListener('click', function (e) { if (e.target === dlgBroadcast) closeBroadcast(); });
+      dlgBroadcast.addEventListener('close', function () {
+        var scroll = dlgBroadcast.querySelector('.wa-chat-bg');
+        if (scroll) scroll.scrollTop = 0;
+      });
+
+      // --- Edit Grup WhatsApp Target ---
+      var dlgEdit = document.getElementById('dlg-edit-group');
+      var egForm = document.getElementById('dlg-edit-form');
+      var egName = document.getElementById('eg-name');
+      var egLink = document.getElementById('eg-link');
+      var egUntil = document.getElementById('eg-until');
+      var egActive = document.getElementById('eg-active');
+      var egActiveLabel = document.getElementById('eg-active-label');
+      var egTopics = document.getElementById('eg-topics');
+      var egRow = null;
+
+      function fmtUntilValue(value) {
+        if (!value) return 'Tanpa batas';
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return value;
+        var date = new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mm = String(d.getMinutes()).padStart(2, '0');
+        return date + ' ' + hh + '.' + mm + ' WIB';
+      }
+
+      function syncActiveLabel() {
+        var on = egActive.getAttribute('aria-checked') === 'true';
+        egActiveLabel.textContent = on ? 'Aktif' : 'Nonaktif';
+        egActiveLabel.className = 'text-label-lg font-medium uppercase tracking-wide ' + (on ? 'text-success' : 'text-muted-foreground');
+      }
+
+      egActive.addEventListener('click', function () {
+        egActive.setAttribute('aria-checked', egActive.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+        syncActiveLabel();
+      });
+
+      document.querySelectorAll('[data-quick-days]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = new Date();
+          d.setDate(d.getDate() + Number(btn.dataset.quickDays));
+          var off = d.getTimezoneOffset();
+          var local = new Date(d.getTime() - off * 60000).toISOString().slice(0, 16);
+          egUntil.value = local;
+        });
+      });
+      document.querySelector('[data-quick-clear]').addEventListener('click', function () { egUntil.value = ''; });
+
+      document.getElementById('eg-select-all').addEventListener('click', function () {
+        egTopics.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = true; });
+      });
+      document.getElementById('eg-clear-all').addEventListener('click', function () {
+        egTopics.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; });
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-edit');
+        if (!btn || !btn.closest('#groups-body') || !dlgEdit) return;
+        egRow = btn.closest('tr');
+        if (!egRow) return;
+        document.getElementById('dlg-edit-heading').textContent = 'Edit Grup WhatsApp Target';
+        var nameEl = egRow.querySelector('td span.font-medium');
+        egName.value = nameEl ? nameEl.textContent.trim() : '';
+        var copyBtn = egRow.querySelector('.js-copy');
+        egLink.value = copyBtn ? (copyBtn.dataset.link || '') : '';
+        var rowSwitch = egRow.querySelector('[role="switch"]');
+        egActive.setAttribute('aria-checked', rowSwitch ? rowSwitch.getAttribute('aria-checked') : 'true');
+        syncActiveLabel();
+        egUntil.value = egRow.dataset.until || '';
+        var topics = (egRow.dataset.topic || '').split('|').filter(Boolean);
+        egTopics.querySelectorAll('input[type="checkbox"]').forEach(function (c) {
+          c.checked = topics.indexOf(c.value) !== -1;
+        });
+        dlgEdit.showModal();
+        egName.focus();
+      });
+
+      document.getElementById('btn-register-group').addEventListener('click', function () {
+        if (!dlgEdit) return;
+        egRow = null;
+        document.getElementById('dlg-edit-heading').textContent = 'Daftarkan Grup WhatsApp Target';
+        egName.value = '';
+        egLink.value = '';
+        egUntil.value = '';
+        egActive.setAttribute('aria-checked', 'true');
+        syncActiveLabel();
+        egTopics.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; });
+        dlgEdit.showModal();
+        egName.focus();
+      });
+
+      function closeEdit() { if (dlgEdit && dlgEdit.open) dlgEdit.close(); }
+
+      var TOPIC_TONE = {
+        'Judi Online & Slot Gacor': 'error',
+        'Hoaks Rekrutmen CPNS & Bansos': 'warning',
+        'Pinjol Ilegal & Pemerasan Keuangan': 'warning'
+      };
+      function rebuildTopicChips(row, topics) {
+        var cell = row.querySelector('.js-topic-cell');
+        if (!cell || !cell.firstElementChild) return;
+        var wrap = cell.firstElementChild;
+        wrap.textContent = '';
+        topics.forEach(function (topic) {
+          var tone = TOPIC_TONE[topic] || 'quinary';
+          var chip = document.createElement('span');
+          chip.className = 'inline-flex h-6 items-center rounded-lg border px-2 text-label-lg font-medium border-' + tone + '-soft bg-' + tone + '-light text-' + tone + (tone === 'quinary' ? '-base' : '');
+          chip.textContent = '# ' + topic;
+          wrap.appendChild(chip);
+        });
+      }
+      document.getElementById('dlg-edit-close').addEventListener('click', closeEdit);
+      document.getElementById('dlg-edit-cancel').addEventListener('click', closeEdit);
+      dlgEdit.addEventListener('click', function (e) { if (e.target === dlgEdit) closeEdit(); });
+
+      egForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var modeRegister = !egRow;
+        if (modeRegister) {
+          var tpl = document.getElementById('groups-row-template');
+          if (!tpl) return;
+          egRow = tpl.content.firstElementChild.cloneNode(true);
+          document.querySelector('#groups-body').appendChild(egRow);
+          var nm0 = egName.value.trim() || 'grup';
+          egRow.querySelector('.js-edit').setAttribute('aria-label', 'Edit ' + nm0);
+          egRow.querySelector('.js-delete').setAttribute('aria-label', 'Hapus ' + nm0);
+        }
+        var nameEl = egRow.querySelector('td span.font-medium');
+        if (nameEl) nameEl.textContent = egName.value.trim();
+        var linkCell = egRow.querySelector('.js-copy');
+        if (linkCell) {
+          linkCell.dataset.link = egLink.value.trim();
+          var linkText = linkCell.parentElement.querySelector('span.font-mono');
+          if (linkText) { linkText.textContent = egLink.value.trim(); linkText.title = egLink.value.trim(); }
+        }
+        var rowSwitch = egRow.querySelector('[role="switch"]');
+        if (rowSwitch) rowSwitch.setAttribute('aria-checked', egActive.getAttribute('aria-checked'));
+        egRow.dataset.until = egUntil.value;
+        var untilText = egRow.querySelector('.js-until-text');
+        if (untilText) untilText.textContent = fmtUntilValue(egUntil.value);
+
+        var checked = [];
+        egTopics.querySelectorAll('input[type="checkbox"]').forEach(function (c) { if (c.checked) checked.push(c.value); });
+        egRow.dataset.topic = checked.join('|');
+        egRow.dataset.status = egActive.getAttribute('aria-checked') === 'true' ? 'Aktif' : 'Kadaluarsa';
+        rebuildTopicChips(egRow, checked);
+        updateGroupCounters();
+
+        closeEdit();
+        showToast(modeRegister ? 'Grup WhatsApp "' + egName.value.trim() + '" didaftarkan' : 'Grup WhatsApp diperbarui');
+      });
+
+      // --- Delete Grup WhatsApp Target (confirm) ---
+      var dlgDelete = document.getElementById('dlg-delete-group');
+      var delRow = null;
+      function updateGroupCounters() {
+        var rows = document.querySelectorAll('#groups-body tr[data-row]');
+        var shown = 0;
+        var active = 0;
+        rows.forEach(function (r) { if (!r.hidden) shown++; if (r.dataset.status === 'Aktif') active++; });
+        var cnt = document.getElementById('cnt-groups');
+        if (cnt) cnt.textContent = String(shown);
+        var cards = document.querySelectorAll('section[aria-label="Ringkasan manajemen grup"] [data-ui="card"] p.text-h2');
+        if (cards[0]) cards[0].textContent = String(rows.length);
+        if (cards[1]) cards[1].textContent = String(active);
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-delete');
+        if (!btn || !btn.closest('#groups-body') || !dlgDelete) return;
+        delRow = btn.closest('tr');
+        if (!delRow) return;
+        var nameEl = delRow.querySelector('td span.font-medium');
+        document.getElementById('dlg-delete-name').textContent = nameEl ? nameEl.textContent.trim() : 'grup ini';
+        dlgDelete.showModal();
+        document.getElementById('dlg-delete-cancel').focus();
+      });
+
+      function closeDelete() { if (dlgDelete && dlgDelete.open) dlgDelete.close(); }
+      document.getElementById('dlg-delete-close').addEventListener('click', closeDelete);
+      document.getElementById('dlg-delete-cancel').addEventListener('click', closeDelete);
+      dlgDelete.addEventListener('click', function (e) { if (e.target === dlgDelete) closeDelete(); });
+      document.getElementById('dlg-delete-confirm').addEventListener('click', function () {
+        if (!delRow) return;
+        var nameEl = delRow.querySelector('td span.font-medium');
+        var name = nameEl ? nameEl.textContent.trim() : '';
+        delRow.remove();
+        delRow = null;
+        applyAllFilters();
+        closeDelete();
+        updateGroupCounters();
+        showToast('Grup WhatsApp "' + name + '" dihapus');
+      });
+      document.querySelectorAll('.js-resend').forEach(function (btn) {
+        btn.addEventListener('click', function () { showToast('Issue Brief dikirim ulang'); });
+      });
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-copy');
+        if (!btn) return;
+        var link = btn.dataset.link || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(
+            function () { showToast('Link undangan disalin'); },
+            function () { showToast('Gagal menyalin link'); }
+          );
+        } else {
+          showToast('Link undangan disalin');
+        }
+      });
+      document.getElementById('simulate-dispatch').addEventListener('click', function () {
+        showToast('Simulasi dispatch Issue Brief dijalankan');
+      });
+      document.getElementById('refresh-log').addEventListener('click', function () {
+        showToast('Log pengiriman diperbarui');
+      });
+
+      // --- Sub-tab in-page jump ---
+      var jumpBtns = Array.prototype.slice.call(document.querySelectorAll('[data-jump]'));
+      function setJump(active) {
+        jumpBtns.forEach(function (btn) {
+          var on = btn === active;
+          btn.setAttribute('aria-current', on ? 'true' : 'false');
+          btn.classList.toggle('border-primary', on);
+          btn.classList.toggle('bg-primary', on);
+          btn.classList.toggle('text-primary-foreground', on);
+          btn.classList.toggle('border-border-primary', !on);
+          btn.classList.toggle('bg-card', !on);
+          btn.classList.toggle('text-foreground', !on);
+          btn.classList.toggle('hover:bg-accent', !on);
+        });
+      }
+      jumpBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setJump(btn);
+          document.getElementById(btn.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      window.addEventListener('scroll', function () {
+        var log = document.getElementById('sec-log');
+        if (!log || document.getElementById('panel-groups').hidden) return;
+        setJump(log.getBoundingClientRect().top <= 160 ? jumpBtns[1] : jumpBtns[0]);
+      }, { passive: true });
+
+      // --- Sidebar: collapse toggle + group expand/collapse ---
+      var sidebar = document.getElementById('sidebar');
+      var sidebarToggle = document.getElementById('sidebar-toggle');
+
+      function setCollapsed(collapsed) {
+        if (collapsed) sidebar.setAttribute('data-collapsed', '');
+        else sidebar.removeAttribute('data-collapsed');
+        sidebarToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        try { localStorage.setItem('sidebar', collapsed ? 'collapsed' : 'expanded'); } catch (e) {}
+      }
+
+      if (sidebar && sidebarToggle) {
+        try {
+          if (localStorage.getItem('sidebar') === 'collapsed') setCollapsed(true);
+        } catch (e) {}
+        sidebarToggle.addEventListener('click', function () {
+          setCollapsed(!sidebar.hasAttribute('data-collapsed'));
+        });
+      }
+
+      document.querySelectorAll('#sidebar button[aria-controls]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var list = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!list) return;
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          list.classList.toggle('hidden', expanded);
+          btn.classList.toggle('bg-sidebar-accent', !expanded);
+          var caret = btn.querySelector('.caret');
+          if (caret) caret.classList.toggle('rotate-180', !expanded);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

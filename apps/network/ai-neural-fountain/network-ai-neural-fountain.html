@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Neural Fountain — Network Burst</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- BSI design tokens -->
+  <link rel="stylesheet" href="../../../design/web/bsi/variable.css">
+
+  <!-- three.js -->
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+  <!-- ForceGraph3D -->
+  <script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <style>
+    :root {
+      /* deep navy backdrop — slight blue tint */
+      --ai-void:   color-mix(in srgb, var(--foreground) 78%, var(--quaternary) 18%);
+      --ai-mid:    color-mix(in srgb, var(--foreground) 70%, var(--secondary) 22%);
+
+      --hue-purple: var(--secondary);
+      --hue-blue:   var(--quaternary);
+      --hue-cyan:   var(--primary);
+      --hue-soft:   color-mix(in srgb, var(--quaternary) 60%, var(--background));
+
+      --text-bright: var(--background);
+      --text-soft:   color-mix(in srgb, var(--background) 70%, transparent);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw; height: 100vh; overflow: hidden;
+      background: var(--ai-void);
+      color: var(--text-bright);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ═══ DARK NAVY BACKDROP w/ vignette + subtle radial purple from bottom ═══ */
+    .ai-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 90%, color-mix(in srgb, var(--hue-purple) 28%, transparent), transparent 55%),
+        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--hue-blue) 14%, transparent), transparent 60%),
+        radial-gradient(ellipse at center, transparent 50%, color-mix(in srgb, var(--foreground) 60%, black) 100%),
+        var(--ai-void);
+    }
+
+    #graph-container { position: fixed; inset: 0; z-index: 1; }
+
+    /* ═══ FLOATING DATA LABELS (HTML, billboarded each frame) ═══ */
+    .data-label {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-bright);
+      background: color-mix(in srgb, var(--ai-void) 70%, transparent);
+      border: 1px solid color-mix(in srgb, var(--hue-cyan) 55%, transparent);
+      padding: 2px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--hue-cyan) 30%, transparent);
+      backdrop-filter: blur(2px);
+      transition: opacity 0.3s;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .data-label.bin {
+      border-color: color-mix(in srgb, var(--text-bright) 50%, transparent);
+      background: transparent;
+      box-shadow: none;
+    }
+    .data-label.pct {
+      color: var(--hue-cyan);
+      border-color: color-mix(in srgb, var(--hue-cyan) 70%, transparent);
+    }
+    .data-label.visible { opacity: 1; }
+
+    /* ═══ LOADING ═══ */
+    .loading {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--ai-void);
+      display: grid; place-items: center;
+      transition: opacity 0.8s ease;
+    }
+    .loading.hidden { opacity: 0; pointer-events: none; }
+    .load-ring { width: 100px; height: 100px; color: var(--hue-cyan); }
+    .load-title {
+      font-size: 12px; letter-spacing: 4px; font-weight: 700;
+      color: var(--hue-cyan); margin-top: 20px; text-align: center;
+      text-shadow: 0 0 14px color-mix(in srgb, var(--hue-cyan) 60%, transparent);
+    }
+    .load-sub {
+      font-size: 10px; letter-spacing: 2px;
+      color: var(--text-soft); margin-top: 8px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ai-bg"></div>
+  <div id="graph-container"></div>
+  <div id="label-layer"></div>
+
+  <div class="loading" id="loading">
+    <div>
+      <svg class="load-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 3">
+          <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="16s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6">
+          <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="10s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="50" cy="50" r="5" fill="currentColor" opacity="0.9"/>
+      </svg>
+      <div class="load-title">SYNTHESIZING NEURAL FOUNTAIN</div>
+      <div class="load-sub">Generating 600 nodes // computing edge graph</div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

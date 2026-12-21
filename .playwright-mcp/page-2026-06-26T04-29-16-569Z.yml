@@ -1,0 +1,200 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - generic [ref=e3]:
+      - img [ref=e5]
+      - generic [ref=e10]: Metric
+    - navigation [ref=e11] [cursor=pointer]:
+      - link " Dashboard" [ref=e12]:
+        - /url: "#"
+        - generic [ref=e13]: 
+        - text: Dashboard
+      - link " Analytics" [ref=e14]:
+        - /url: "#"
+        - generic [ref=e15]: 
+        - text: Analytics
+      - link " Orders" [ref=e16]:
+        - /url: "#"
+        - generic [ref=e17]: 
+        - text: Orders
+      - link " Customers" [ref=e18]:
+        - /url: "#"
+        - generic [ref=e19]: 
+        - text: Customers
+      - link " Settings" [ref=e21]:
+        - /url: "#"
+        - generic [ref=e22]: 
+        - text: Settings
+    - generic [ref=e24]:
+      - generic [ref=e25]: AC
+      - generic [ref=e26]:
+        - paragraph [ref=e27]: Alex Chen
+        - paragraph [ref=e28]: alex@metric.co
+  - generic [ref=e29]:
+    - banner [ref=e30]:
+      - generic [ref=e32]:
+        - generic [ref=e33]: 
+        - textbox "Search orders, customers, or metrics..." [ref=e34]
+      - generic [ref=e35]:
+        - button "" [ref=e36] [cursor=pointer]:
+          - generic [ref=e37]: 
+        - generic [ref=e39]:
+          - generic [ref=e41]: AC
+          - generic [ref=e42]: 
+    - main [ref=e43]:
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - heading "Good morning, Alex" [level=1] [ref=e46]
+          - paragraph [ref=e47]: Here's what's happening with your business today.
+        - generic [ref=e48]:
+          - button "7 days" [ref=e49] [cursor=pointer]
+          - button "30 days" [ref=e50] [cursor=pointer]
+          - button "90 days" [ref=e51] [cursor=pointer]
+      - generic [ref=e52]:
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]: Total Revenue
+            - generic [ref=e57]: 
+          - generic [ref=e59]:
+            - text: $48,295
+            - generic [ref=e60]:
+              - generic [ref=e61]: 
+              - generic [ref=e62]: +12.5%
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]: Total Orders
+            - generic [ref=e68]: 
+          - generic [ref=e70]:
+            - text: 1,842
+            - generic [ref=e71]:
+              - generic [ref=e72]: 
+              - generic [ref=e73]: +8.2%
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - generic [ref=e77]: New Customers
+            - generic [ref=e79]: 
+          - generic [ref=e81]:
+            - text: "384"
+            - generic [ref=e82]:
+              - generic [ref=e83]: 
+              - generic [ref=e84]: "-3.1%"
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - generic [ref=e88]: Conversion Rate
+            - generic [ref=e90]: 
+          - generic [ref=e92]:
+            - text: 3.24%
+            - generic [ref=e93]:
+              - generic [ref=e94]: 
+              - generic [ref=e95]: +2.1%
+      - generic [ref=e97]:
+        - generic [ref=e99]:
+          - generic [ref=e100]:
+            - heading "Revenue Overview" [level=3] [ref=e101]
+            - paragraph [ref=e102]: Daily revenue — last 30 days
+          - generic [ref=e103]:
+            - button "Monthly" [ref=e104] [cursor=pointer]
+            - button "Weekly" [ref=e105] [cursor=pointer]
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - heading "Activity" [level=3] [ref=e112]
+            - generic [ref=e113]: Today
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e117]: 
+              - generic [ref=e118]:
+                - paragraph [ref=e119]: "New order #ORD-2841"
+                - paragraph [ref=e120]: 2 min ago
+              - generic [ref=e121]: $1,280
+            - generic [ref=e122]:
+              - generic [ref=e124]: 
+              - generic [ref=e125]:
+                - paragraph [ref=e126]: Sarah Johnson registered
+                - paragraph [ref=e127]: 18 min ago
+              - generic [ref=e128]: New
+            - generic [ref=e129]:
+              - generic [ref=e131]: 
+              - generic [ref=e132]:
+                - paragraph [ref=e133]: "Payment pending #PAY-912"
+                - paragraph [ref=e134]: 1 hr ago
+              - generic [ref=e135]: Pending
+            - generic [ref=e136]:
+              - generic [ref=e138]: 
+              - generic [ref=e139]:
+                - paragraph [ref=e140]: "Invoice #INV-673 paid"
+                - paragraph [ref=e141]: 3 hrs ago
+              - generic [ref=e142]: $4,500
+      - generic [ref=e143]:
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - heading "Recent Orders" [level=3] [ref=e146]
+            - paragraph [ref=e147]: Showing 5 of 1,842 transactions
+          - button " Export CSV" [ref=e148] [cursor=pointer]:
+            - generic [ref=e149]: 
+            - text: Export CSV
+        - table [ref=e151]:
+          - rowgroup [ref=e152]:
+            - row "Order Customer Product Amount Status Date" [ref=e153]:
+              - columnheader "Order" [ref=e154]
+              - columnheader "Customer" [ref=e155]
+              - columnheader "Product" [ref=e156]
+              - columnheader "Amount" [ref=e157]
+              - columnheader "Status" [ref=e158]
+              - columnheader "Date" [ref=e159]
+          - rowgroup [ref=e160]:
+            - row "#ORD-2841 Emily Davis MacBook Pro 16\" $2,499.00 Completed Jun 26, 2026" [ref=e161] [cursor=pointer]:
+              - cell "#ORD-2841" [ref=e162]
+              - cell "Emily Davis" [ref=e163]
+              - cell "MacBook Pro 16\"" [ref=e164]
+              - cell "$2,499.00" [ref=e165]
+              - cell "Completed" [ref=e166]:
+                - generic [ref=e167]: Completed
+              - cell "Jun 26, 2026" [ref=e169]
+            - row "#ORD-2840 Michael Torres AirPods Max $549.00 Pending Jun 26, 2026" [ref=e170] [cursor=pointer]:
+              - cell "#ORD-2840" [ref=e171]
+              - cell "Michael Torres" [ref=e172]
+              - cell "AirPods Max" [ref=e173]
+              - cell "$549.00" [ref=e174]
+              - cell "Pending" [ref=e175]:
+                - generic [ref=e176]: Pending
+              - cell "Jun 26, 2026" [ref=e178]
+            - row "#ORD-2839 Sarah Kim iPad Pro 12.9\" $1,099.00 Completed Jun 25, 2026" [ref=e179] [cursor=pointer]:
+              - cell "#ORD-2839" [ref=e180]
+              - cell "Sarah Kim" [ref=e181]
+              - cell "iPad Pro 12.9\"" [ref=e182]
+              - cell "$1,099.00" [ref=e183]
+              - cell "Completed" [ref=e184]:
+                - generic [ref=e185]: Completed
+              - cell "Jun 25, 2026" [ref=e187]
+            - row "#ORD-2838 David Park Magic Keyboard $299.00 Cancelled Jun 25, 2026" [ref=e188] [cursor=pointer]:
+              - cell "#ORD-2838" [ref=e189]
+              - cell "David Park" [ref=e190]
+              - cell "Magic Keyboard" [ref=e191]
+              - cell "$299.00" [ref=e192]
+              - cell "Cancelled" [ref=e193]:
+                - generic [ref=e194]: Cancelled
+              - cell "Jun 25, 2026" [ref=e196]
+            - row "#ORD-2837 Lisa Wang iPhone 16 Pro $1,199.00 Completed Jun 24, 2026" [ref=e197] [cursor=pointer]:
+              - cell "#ORD-2837" [ref=e198]
+              - cell "Lisa Wang" [ref=e199]
+              - cell "iPhone 16 Pro" [ref=e200]
+              - cell "$1,199.00" [ref=e201]
+              - cell "Completed" [ref=e202]:
+                - generic [ref=e203]: Completed
+              - cell "Jun 24, 2026" [ref=e205]
+        - generic [ref=e206]:
+          - generic [ref=e207]: 1–5 of 1,842 orders
+          - generic [ref=e208] [cursor=pointer]:
+            - button "" [disabled] [ref=e209]:
+              - generic [ref=e210]: 
+            - button "1" [ref=e211]
+            - button "2" [ref=e212]
+            - button "3" [ref=e213]
+            - generic [ref=e214]: …
+            - button "12" [ref=e215]
+            - button "" [ref=e216]:
+              - generic [ref=e217]: 
+  - button "" [ref=e218] [cursor=pointer]:
+    - generic [ref=e219]: 
+  - button "" [ref=e220] [cursor=pointer]:
+    - generic [ref=e221]: 
+    - text: 

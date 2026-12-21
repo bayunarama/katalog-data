@@ -1,0 +1,89 @@
+{
+  "metaData": {
+    "status": true,
+    "title": "Traffic Analytics — High-Precision Metric Cards",
+    "lastUpdated": "2026-05-20T08:00:00Z"
+  },
+  "data": {
+    "realTimeStatus": {
+      "congestionIndex": {
+        "value": 67,
+        "unit": "%",
+        "status": "warning",
+        "changeVs30Min": 8.5,
+        "sparkline": [42, 45, 50, 55, 58, 61, 60, 63, 64, 67, 65, 67]
+      },
+      "averageNetworkSpeed": {
+        "value": 28,
+        "unit": "km/h",
+        "freeFlowSpeed": 55,
+        "deviation": -27,
+        "deviationPercent": -49.1,
+        "sparkline": [52, 49, 44, 40, 36, 33, 31, 30, 29, 28, 28, 28]
+      },
+      "activeIncidents": {
+        "total": 14,
+        "breakdown": {
+          "accident": { "count": 3, "impact": "high" },
+          "roadwork": { "count": 7, "impact": "medium" },
+          "breakdown": { "count": 4, "impact": "low" }
+        },
+        "newInLast5Min": 2,
+        "sparkline": [6, 7, 8, 9, 10, 11, 11, 12, 13, 13, 14, 14]
+      }
+    },
+    "efficiency": {
+      "travelTimeIndex": {
+        "value": 1.82,
+        "unit": "x",
+        "status": "warning",
+        "avgDelayPer10Km": 6.4,
+        "sparkline": [1.2, 1.3, 1.4, 1.5, 1.6, 1.65, 1.7, 1.72, 1.75, 1.78, 1.80, 1.82]
+      },
+      "routeReliabilityScore": {
+        "value": 74,
+        "unit": "%",
+        "threshold": 90,
+        "status": "critical",
+        "sparkline": [91, 89, 87, 85, 83, 80, 79, 77, 76, 75, 74, 74]
+      },
+      "bottleneckSeverityScore": {
+        "value": 312,
+        "unit": "pts",
+        "status": "critical",
+        "topBottleneck": "Jl. Sudirman KM 12",
+        "durationMin": 48,
+        "lengthKm": 6.5,
+        "sparkline": [80, 100, 130, 160, 200, 230, 260, 280, 295, 305, 310, 312]
+      }
+    },
+    "volumeCapacity": {
+      "inflowOutflow": {
+        "inflow": 12400,
+        "outflow": 9800,
+        "unit": "veh/h",
+        "vcRatio": 0.87,
+        "vcStatus": "warning",
+        "sparkline": [8200, 9000, 9800, 10500, 11200, 11800, 12100, 12300, 12350, 12400, 12400, 12400]
+      },
+      "peakLoadHour": {
+        "estimatedTime": "17:30",
+        "minutesUntilPeak": 95,
+        "confidence": 88,
+        "sparkline": [30, 45, 50, 60, 70, 75, 80, 82, 85, 87, 88, 88]
+      },
+      "vehicleComposition": {
+        "private": 68,
+        "publicTransport": 18,
+        "logistics": 14,
+        "unit": "%",
+        "sparkline": [
+          { "private": 65, "public": 20, "logistics": 15 },
+          { "private": 66, "public": 19, "logistics": 15 },
+          { "private": 67, "public": 19, "logistics": 14 },
+          { "private": 68, "public": 18, "logistics": 14 }
+        ]
+      }
+    }
+  }
+}

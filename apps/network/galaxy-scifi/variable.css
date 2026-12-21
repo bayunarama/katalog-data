@@ -1,0 +1,59 @@
+/* ═══════════════════════════════════════════════════════════════
+   GALAXY SCI-FI — Network Builder Custom Variables
+   Extends BSI Design System with sci-fi tokens
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ═══════════════════════════════════════════════════════════════
+     NETWORK THEME — Deep Space Sci-Fi
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Void & Background */
+  --void-deep: #030306;
+  --void-black: #050508;
+  --space-dark: #0a0a12;
+  --space-mid: #12121f;
+
+  /* Nebula Colors */
+  --nebula-purple: var(--secondary-deep);
+  --nebula-blue: var(--quaternary-deep);
+  --nebula-cyan: var(--primary-deep);
+
+  /* Energy & Plasma */
+  --plasma-cyan: #00f5ff;
+  --plasma-cyan-glow: rgba(0, 245, 255, 0.5);
+  --plasma-blue: #0088ff;
+  --plasma-blue-glow: rgba(0, 136, 255, 0.5);
+  --plasma-purple: #bf5fff;
+  --plasma-purple-glow: rgba(191, 95, 255, 0.5);
+  --plasma-pink: #ff5fa2;
+  --plasma-pink-glow: rgba(255, 95, 162, 0.5);
+  --plasma-gold: #ffd700;
+  --plasma-gold-glow: rgba(255, 215, 0, 0.5);
+
+  /* Star Colors */
+  --star-white: #ffffff;
+  --star-blue: #88ccff;
+  --star-orange: #ffaa66;
+  --star-red: #ff6666;
+
+  /* Grid & Lines */
+  --grid-line: rgba(0, 245, 255, 0.08);
+  --grid-line-bright: rgba(0, 245, 255, 0.15);
+
+  /* UI Panel Glass */
+  --glass-bg: rgba(10, 10, 18, 0.85);
+  --glass-border: rgba(0, 245, 255, 0.15);
+  --glass-glow: rgba(0, 245, 255, 0.1);
+
+  /* Text */
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-glow: var(--plasma-cyan);
+  --text-hologram: rgba(0, 245, 255, 0.8);
+
+  /* Fonts */
+  --font-scifi: 'Orbitron', 'Rajdhani', monospace;
+  --font-body: 'Rajdhani', var(--font-sans);
+  --font-mono: 'JetBrains Mono', monospace;
+}

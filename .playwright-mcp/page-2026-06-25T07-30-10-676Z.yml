@@ -1,0 +1,214 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "Vitrine" [ref=e4] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=e5]:
+        - link "Collection" [ref=e6] [cursor=pointer]:
+          - /url: "#collection"
+        - link "Philosophy" [ref=e7] [cursor=pointer]:
+          - /url: "#philosophy"
+        - link "Categories" [ref=e8] [cursor=pointer]:
+          - /url: "#categories"
+        - link "Contact" [ref=e9] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=e10]:
+        - button " Sign In" [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]: 
+          - generic [ref=e13]: Sign In
+        - text: 
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e19]: Curated Luxury Marketplace
+        - heading "The art of rarity." [level=1] [ref=e21]:
+          - text: The art
+          - text: of rarity.
+        - paragraph [ref=e22]: An intimately curated gallery of the world's most exceptional pieces. Each one authenticated, each one a statement — because what you carry should never be ordinary.
+        - generic [ref=e23]:
+          - button "Explore the Collection " [ref=e24] [cursor=pointer]:
+            - text: Explore the Collection
+            - generic [ref=e25]: 
+          - button "Private Viewing" [ref=e26] [cursor=pointer]
+        - generic [ref=e27]:
+          - generic [ref=e28]:
+            - text: 12+
+            - paragraph [ref=e29]: Years Curating
+          - generic [ref=e30]:
+            - text: 4,800+
+            - paragraph [ref=e31]: Pieces Authenticated
+          - generic [ref=e32]:
+            - text: 100%
+            - paragraph [ref=e33]: Verified Origin
+      - generic [ref=e35]:
+        - img "Curated luxury piece" [ref=e36]
+        - generic [ref=e37]: Just Arrived
+    - generic [ref=e38]:
+      - generic [ref=e39]: Scroll
+      - generic [ref=e40]: 
+  - generic [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - generic [ref=e45]: This Season
+        - heading "Curated arrivals, selected for you." [level=2] [ref=e46]:
+          - text: Curated arrivals,
+          - text: selected for you.
+      - paragraph [ref=e47]: Each piece passes through rigorous authentication before earning its place. No compromises, ever.
+    - generic [ref=e48]:
+      - article [ref=e49] [cursor=pointer]:
+        - generic [ref=e50]:
+          - img "Designer bag" [ref=e51]
+          - generic [ref=e52]: New
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - heading "Bottega Intrecciato Tote" [level=3] [ref=e56]
+              - paragraph [ref=e57]: Calfskin · Nero Black
+            - generic [ref=e58]: IDR 48M
+          - generic [ref=e59]:
+            - generic [ref=e60]: 
+            - generic [ref=e61]: 
+            - generic [ref=e62]: 
+            - generic [ref=e63]: 
+            - generic [ref=e64]: 
+            - generic [ref=e65]: Certified Authentic
+      - article [ref=e66] [cursor=pointer]:
+        - generic [ref=e67]:
+          - img "Luxury watch" [ref=e68]
+          - generic [ref=e69]: Rare
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - heading "Cartier Tank Française" [level=3] [ref=e73]
+              - paragraph [ref=e74]: 18K Rose Gold · Diamond Bezel
+            - generic [ref=e75]: IDR 285M
+          - generic [ref=e76]:
+            - generic [ref=e77]: 
+            - generic [ref=e78]: 
+            - generic [ref=e79]: 
+            - generic [ref=e80]: 
+            - generic [ref=e81]: 
+            - generic [ref=e82]: Certified Authentic
+      - article [ref=e83] [cursor=pointer]:
+        - generic [ref=e84]:
+          - img "Luxury handbag" [ref=e85]
+          - generic [ref=e86]: 1 of 50
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - heading "Hermès Kelly 28 Sellier" [level=3] [ref=e90]
+              - paragraph [ref=e91]: Epsom Leather · Palladium HW
+            - generic [ref=e92]: IDR 620M
+          - generic [ref=e93]:
+            - generic [ref=e94]: 
+            - generic [ref=e95]: 
+            - generic [ref=e96]: 
+            - generic [ref=e97]: 
+            - generic [ref=e98]: 
+            - generic [ref=e99]: Certified Authentic
+    - button "View Full Collection " [ref=e101] [cursor=pointer]:
+      - text: View Full Collection
+      - generic [ref=e102]: 
+  - generic [ref=e105]:
+    - generic [ref=e106]:
+      - generic [ref=e108]: Our Philosophy
+      - heading "Luxury is not a transaction. It's a relationship." [level=2] [ref=e110]:
+        - text: Luxury is not
+        - text: a transaction.
+        - text: It's a relationship.
+      - paragraph [ref=e111]: We don't just sell objects. We curate provenance, verify authenticity, and connect discerning collectors with pieces that hold meaning across generations.
+    - generic [ref=e113]:
+      - generic [ref=e114]:
+        - generic [ref=e116]: 
+        - generic [ref=e117]:
+          - heading "Multi-Point Authentication" [level=4] [ref=e118]
+          - paragraph [ref=e119]: 12-point inspection by master authenticators with decades of expertise in luxury goods.
+      - generic [ref=e120]:
+        - generic [ref=e122]: 
+        - generic [ref=e123]:
+          - heading "Global Provenance Network" [level=4] [ref=e124]
+          - paragraph [ref=e125]: Direct relationships with maisons, auction houses, and private collectors across 30+ countries.
+      - generic [ref=e126]:
+        - generic [ref=e128]: 
+        - generic [ref=e129]:
+          - heading "Private Client Services" [level=4] [ref=e130]
+          - paragraph [ref=e131]: Bespoke sourcing, private viewings, and a dedicated advisor who understands your collection.
+  - generic [ref=e133]:
+    - generic [ref=e134]:
+      - generic [ref=e135]: Browse by Category
+      - heading "Find your next signature piece." [level=2] [ref=e136]:
+        - text: Find your next
+        - text: signature piece.
+    - generic [ref=e137]:
+      - link " Handbags Birkin, Kelly, Flap Bag & more Explore " [ref=e138] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e140]: 
+        - generic [ref=e141]:
+          - heading "Handbags" [level=4] [ref=e142]
+          - paragraph [ref=e143]: Birkin, Kelly, Flap Bag & more
+        - generic [ref=e144]:
+          - text: Explore
+          - generic [ref=e145]: 
+      - link " Timepieces Rolex, Patek, AP & independents Explore " [ref=e146] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e148]: 
+        - generic [ref=e149]:
+          - heading "Timepieces" [level=4] [ref=e150]
+          - paragraph [ref=e151]: Rolex, Patek, AP & independents
+        - generic [ref=e152]:
+          - text: Explore
+          - generic [ref=e153]: 
+      - link " Jewelry Cartier, Van Cleef, Bvlgari Explore " [ref=e154] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e156]: 
+        - generic [ref=e157]:
+          - heading "Jewelry" [level=4] [ref=e158]
+          - paragraph [ref=e159]: Cartier, Van Cleef, Bvlgari
+        - generic [ref=e160]:
+          - text: Explore
+          - generic [ref=e161]: 
+      - link " Accessories Scarves, belts, small leather goods Explore " [ref=e162] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e164]: 
+        - generic [ref=e165]:
+          - heading "Accessories" [level=4] [ref=e166]
+          - paragraph [ref=e167]: Scarves, belts, small leather goods
+        - generic [ref=e168]:
+          - text: Explore
+          - generic [ref=e169]: 
+  - generic [ref=e171]:
+    - generic [ref=e172]: 
+    - blockquote [ref=e173]: "\"Vitrine understands that true luxury is about the story behind every stitch, every movement. They found me a piece I searched for across three continents.\""
+    - generic [ref=e174]:
+      - img "Anindya Kirana" [ref=e176]
+      - generic [ref=e177]: Anindya Kirana
+      - generic [ref=e178]: Collector · Jakarta
+  - generic [ref=e180]:
+    - text: Join the Circle
+    - heading "Be the first to discover exceptional arrivals." [level=2] [ref=e181]:
+      - text: Be the first to discover
+      - text: exceptional arrivals.
+    - paragraph [ref=e182]: Private invitations, early access to rare pieces, and insights from the world of collectible luxury — delivered with discretion.
+    - generic [ref=e183]:
+      - textbox "Your email address" [ref=e184]
+      - button "Subscribe" [ref=e185] [cursor=pointer]
+    - paragraph [ref=e186]: No spam. Unsubscribe anytime. We respect your privacy.
+  - contentinfo [ref=e187]:
+    - generic [ref=e188]:
+      - link "Vitrine" [ref=e189] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=e190]:
+        - link "Terms" [ref=e191] [cursor=pointer]:
+          - /url: "#"
+        - link "Privacy" [ref=e192] [cursor=pointer]:
+          - /url: "#"
+        - link "Authenticity" [ref=e193] [cursor=pointer]:
+          - /url: "#"
+        - link "Contact" [ref=e194] [cursor=pointer]:
+          - /url: "#"
+      - generic [ref=e195]: © 2026 Vitrine. All rights reserved.
+  - button "" [ref=e196] [cursor=pointer]:
+    - generic [ref=e197]: 
+  - button "" [ref=e198] [cursor=pointer]:
+    - generic [ref=e199]: 
+    - text: 

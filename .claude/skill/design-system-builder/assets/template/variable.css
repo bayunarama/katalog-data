@@ -1,0 +1,609 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FUSION DESIGN TOKENS (TEMPLATE)
+   Generated from design tokens — structural reference only
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+
+  /* ── BASE PALETTE ───────────────────────────────────────────────────── */
+
+  /* Neutral */
+  --base-neutral-50:  #FFFFFF;
+  --base-neutral-100: #F5F7FA;
+  --base-neutral-200: #E6E9F0;
+  --base-neutral-300: #B7BABD;
+  --base-neutral-400: #989B9F;
+  --base-neutral-500: #7A7C81;
+  --base-neutral-600: #5B5D63;
+  --base-neutral-700: #2D2E33;
+  --base-neutral-800: #101014;
+  --base-neutral-900: #050505;
+
+  /* Primary */
+  --base-primary-50:  #E7EFF8;
+  --base-primary-100: #B4CDEB;
+  --base-primary-200: #90B5DF;
+  --base-primary-300: #5D93D1;
+  --base-primary-400: #3D7EC8;
+  --base-primary-500: #0D5EB9;
+  --base-primary-600: #0C56A9;
+  --base-primary-700: #094384;
+  --base-primary-800: #073466;
+  --base-primary-900: #05274E;
+
+  /* Secondary */
+  --base-secondary-50:  #FFF1E6;
+  --base-secondary-100: #FFD2B0;
+  --base-secondary-200: #FFBD8A;
+  --base-secondary-300: #FF9F54;
+  --base-secondary-400: #FF8C33;
+  --base-secondary-500: #FF6F00;
+  --base-secondary-600: #E86500;
+  --base-secondary-700: #B54F00;
+  --base-secondary-800: #8C3D00;
+  --base-secondary-900: #6B2F00;
+
+  /* Tertiary */
+  --base-tertiary-50:  #E8F6F3;
+  --base-tertiary-100: #B7E2D9;
+  --base-tertiary-200: #94D3C7;
+  --base-tertiary-300: #63BFAE;
+  --base-tertiary-400: #45B39D;
+  --base-tertiary-500: #16A086;
+  --base-tertiary-600: #149279;
+  --base-tertiary-700: #10725E;
+  --base-tertiary-800: #0C5849;
+  --base-tertiary-900: #094338;
+
+  /* Quaternary */
+  --base-quaternary-50:  #F9E6EB;
+  --base-quaternary-100: #EEB0C2;
+  --base-quaternary-200: #E58AA4;
+  --base-quaternary-300: #DA5C84;
+  --base-quaternary-400: #D63D6E;
+  --base-quaternary-500: #CC003B;
+  --base-quaternary-600: #B00033;
+  --base-quaternary-700: #8B0028;
+  --base-quaternary-800: #6D001F;
+  --base-quaternary-900: #540018;
+
+  /* Quinary */
+  --base-quinary-50:  #F4ECF7;
+  --base-quinary-100: #DCC5E6;
+  --base-quinary-200: #CBA9D9;
+  --base-quinary-300: #B382C8;
+  --base-quinary-400: #A569BD;
+  --base-quinary-500: #8E44AD;
+  --base-quinary-600: #813E9D;
+  --base-quinary-700: #65307B;
+  --base-quinary-800: #4E255F;
+  --base-quinary-900: #3C1D49;
+
+  /* Success */
+  --base-success-50:  #E8F6F3;
+  --base-success-100: #B7E2D9;
+  --base-success-200: #94D3C7;
+  --base-success-300: #63BFAE;
+  --base-success-400: #45B39D;
+  --base-success-500: #16A086;
+  --base-success-600: #149279;
+  --base-success-700: #10725E;
+  --base-success-800: #0C5849;
+  --base-success-900: #094338;
+
+  /* Warning */
+  --base-warning-50:  #FFF7E6;
+  --base-warning-100: #FFE6B2;
+  --base-warning-200: #FFD98C;
+  --base-warning-300: #FFC959;
+  --base-warning-400: #FFBF37;
+  --base-warning-500: #FFAF05;
+  --base-warning-600: #E89F05;
+  --base-warning-700: #B57C04;
+  --base-warning-800: #8C6003;
+  --base-warning-900: #6B4A02;
+
+  /* Error */
+  --base-error-50:  #FAE9E9;
+  --base-error-100: #F1BCBC;
+  --base-error-200: #EA9C9C;
+  --base-error-300: #E06E6E;
+  --base-error-400: #DA5252;
+  --base-error-500: #D12727;
+  --base-error-600: #BE2323;
+  --base-error-700: #941C1C;
+  --base-error-800: #731515;
+  --base-error-900: #581010;
+
+  /* Info */
+  --base-info-50:  #E6F1F7;
+  --base-info-100: #B0D5E6;
+  --base-info-200: #8AC0D9;
+  --base-info-300: #55A4C8;
+  --base-info-400: #3492BD;
+  --base-info-500: #0177AD;
+  --base-info-600: #016C9D;
+  --base-info-700: #01547B;
+  --base-info-800: #01415F;
+  --base-info-900: #003249;
+
+  /* ── SEMANTIC ALIASES ─────────────────────────────────────────────────── */
+
+  /* Surface */
+  --bg-primary:   var(--base-neutral-50);
+  --bg-secondary: var(--base-neutral-100);
+
+  /* Border */
+  --border-primary:   var(--base-neutral-200);
+  --border-secondary: var(--base-neutral-300);
+
+  /* Text */
+  --text-color-primary:     var(--base-neutral-900);
+  --text-color-secondary:   var(--base-neutral-700);
+  --text-color-placeholder: var(--base-neutral-500);
+  --text-color-disabled:    var(--base-neutral-400);
+  --text-color-on-accent:   var(--base-neutral-50);
+
+  /* Brand — primary */
+  --primary-light: var(--base-primary-50);
+  --primary-soft:  var(--base-primary-200);
+  --primary-base:  var(--base-primary-500);
+  --primary-bold:  var(--base-primary-700);
+  --primary-deep:  var(--base-primary-900);
+
+  /* Brand — secondary */
+  --secondary-light: var(--base-secondary-50);
+  --secondary-soft:  var(--base-secondary-200);
+  --secondary-base:  var(--base-secondary-400);
+  --secondary-bold:  var(--base-secondary-600);
+  --secondary-deep:  var(--base-secondary-900);
+
+  /* Brand — tertiary */
+  --tertiary-light: var(--base-tertiary-50);
+  --tertiary-soft:  var(--base-tertiary-200);
+  --tertiary-base:  var(--base-tertiary-500);
+  --tertiary-bold:  var(--base-tertiary-700);
+  --tertiary-deep:  var(--base-tertiary-900);
+
+  /* Brand — quaternary */
+  --quaternary-light: var(--base-quaternary-50);
+  --quaternary-soft:  var(--base-quaternary-200);
+  --quaternary-base:  var(--base-quaternary-400);
+  --quaternary-bold:  var(--base-quaternary-700);
+  --quaternary-deep:  var(--base-quaternary-900);
+
+  /* Brand — quinary */
+  --quinary-light: var(--base-quinary-50);
+  --quinary-soft:  var(--base-quinary-200);
+  --quinary-base:  var(--base-quinary-400);
+  --quinary-bold:  var(--base-quinary-700);
+  --quinary-deep:  var(--base-quinary-900);
+
+  /* Neutral aliases */
+  --neutral-light: var(--base-neutral-100);
+  --neutral-soft:  var(--base-neutral-300);
+  --neutral-base:  var(--base-neutral-500);
+  --neutral-bold:  var(--base-neutral-700);
+  --neutral-deep:  var(--base-neutral-900);
+
+  /* State — success */
+  --success-light: var(--base-success-50);
+  --success-soft:  var(--base-success-200);
+  --success-base:  var(--base-success-500);
+  --success-bold:  var(--base-success-700);
+  --success-deep:  var(--base-success-900);
+
+  /* State — warning */
+  --warning-light: var(--base-warning-50);
+  --warning-soft:  var(--base-warning-200);
+  --warning-base:  var(--base-warning-400);
+  --warning-bold:  var(--base-warning-600);
+  --warning-deep:  var(--base-warning-900);
+
+  /* State — error */
+  --error-light: var(--base-error-50);
+  --error-soft:  var(--base-error-200);
+  --error-base:  var(--base-error-400);
+  --error-bold:  var(--base-error-700);
+  --error-deep:  var(--base-error-900);
+
+  /* State — info */
+  --info-light: var(--base-info-50);
+  --info-soft:  var(--base-info-200);
+  --info-base:  var(--base-info-400);
+  --info-bold:  var(--base-info-700);
+  --info-deep:  var(--base-info-900);
+
+  /* ── SPACING ──────────────────────────────────────────────────────────── */
+  --space-1:   0.25rem;   /*  4px */
+  --space-1-5: 0.375rem;  /*  6px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-2-5: 0.625rem;  /* 10px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-3-5: 0.875rem;  /* 14px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+
+  /* ── SHADOWS ─────────────────────────────────────────────────────────── */
+  --shadow-color: 10 10 10;
+  --shadow-2xs: 0 1px 1px 0 rgb(var(--shadow-color) / 0.04);
+  --shadow-xs:  0 1px 2px 0 rgb(var(--shadow-color) / 0.05);
+  --shadow-sm:  0 1px 3px 0 rgb(var(--shadow-color) / 0.07), 0 1px 2px -1px rgb(var(--shadow-color) / 0.04);
+  --shadow-md:  0 4px 8px -1px rgb(var(--shadow-color) / 0.08), 0 2px 4px -2px rgb(var(--shadow-color) / 0.05);
+  --shadow-lg:  0 8px 16px 0 rgb(var(--shadow-color) / 0.10), 0 4px 6px -2px rgb(var(--shadow-color) / 0.05);
+  --shadow-xl:  0 8px 36px 0 rgb(var(--shadow-color) / 0.16);
+  --shadow-2xl: 0 24px 48px -12px rgb(var(--shadow-color) / 0.20);
+  --inset-shadow-2xs: inset 0 1px 0 0 rgb(var(--shadow-color) / 0.05);
+  --inset-shadow-xs:  inset 0 1px 1px 0 rgb(var(--shadow-color) / 0.06);
+  --inset-shadow-sm:  inset 0 2px 4px 0 rgb(var(--shadow-color) / 0.06);
+
+  /* ── BORDER WIDTH ─────────────────────────────────────────────────────── */
+  --border-width-thin:  1px;
+  --border-width-md:    2px;
+  --border-width-thick: 3px;
+  --border-width-heavy: 4px;
+
+  /* ── BORDER RADIUS ────────────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  --radius-xl:   8px;
+  --radius-2xl:  8px;
+  --radius-3xl:  8px;
+  --radius-full: 9999px;
+  --radius:      var(--radius-md);
+
+  /* ── TYPOGRAPHY ───────────────────────────────────────────────────────── */
+
+  /* Font families */
+  --font-sans:  'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+
+  /* Font weights */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Font sizes */
+  --text-display:  3.5rem;     /* 56px */
+  --text-h1:       2.5rem;     /* 40px */
+  --text-h2:       2rem;       /* 32px */
+  --text-h3:       1.5rem;     /* 24px */
+  --text-h4:       1.25rem;    /* 20px */
+  --text-h5:       1.125rem;   /* 18px */
+  --text-h6:       1rem;       /* 16px */
+  --text-body-lg:  1rem;       /* 16px */
+  --text-body-md:  0.9375rem;  /* 15px */
+  --text-body-sm:  0.875rem;   /* 14px */
+  --text-label-lg: 0.875rem;  /* 14px */
+  --text-label-md: 0.8125rem; /* 13px */
+  --text-label-sm: 0.75rem;   /* 12px */
+
+  /* Line heights */
+  --leading-none:    1;
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose:   2;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight:   -0.025em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.025em;
+  --tracking-wider:    0.05em;
+  --tracking-widest:   0.12em;
+
+  /* ── SHADCN SEMANTIC ──────────────────────────────────────────────────── */
+  --background:            var(--base-neutral-50);
+  --foreground:            var(--base-neutral-900);
+  --card:                  var(--base-neutral-50);
+  --card-foreground:       var(--base-neutral-900);
+  --popover:               var(--base-neutral-50);
+  --popover-foreground:    var(--base-neutral-900);
+  --primary:               var(--base-primary-500);
+  --primary-foreground:    var(--base-neutral-50);
+  --secondary:             var(--base-secondary-400);
+  --secondary-foreground:  var(--base-neutral-900);
+  --tertiary:              var(--base-tertiary-500);
+  --tertiary-foreground:   var(--base-neutral-50);
+  --quaternary:            var(--base-quaternary-400);
+  --quaternary-foreground: var(--base-neutral-900);
+  --quinary:               var(--base-quinary-400);
+  --quinary-foreground:    var(--base-neutral-50);
+  --muted:                 var(--base-neutral-100);
+  --muted-foreground:      var(--base-neutral-700);
+  --accent:                var(--base-secondary-400);
+  --accent-foreground:     var(--base-neutral-900);
+  --destructive:           var(--base-error-400);
+  --destructive-foreground: var(--base-neutral-50);
+  --border:                var(--border-primary);
+  --input:                 var(--border-primary);
+  --ring:                  var(--base-primary-500);
+
+  /* ── SIDEBAR ──────────────────────────────────────────────────────────── */
+  --sidebar:                    var(--base-neutral-50);
+  --sidebar-foreground:         var(--base-neutral-900);
+  --sidebar-primary:            var(--base-primary-500);
+  --sidebar-primary-foreground: var(--base-neutral-50);
+  --sidebar-accent:             var(--base-secondary-400);
+  --sidebar-accent-foreground:  var(--base-neutral-900);
+  --sidebar-border:             var(--border-primary);
+  --sidebar-ring:               var(--base-primary-500);
+
+  /* ── CHART ────────────────────────────────────────────────────────────── */
+  --chart-1: var(--base-primary-500);
+  --chart-2: var(--base-secondary-400);
+  --chart-3: var(--base-tertiary-500);
+  --chart-4: var(--base-quaternary-400);
+  --chart-5: var(--base-quinary-400);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DARK MODE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.dark {
+
+  /* ── BASE PALETTE — dark mode ────────────────────────────────────────── */
+
+  /* Neutral */
+  --base-neutral-50:  #121314;
+  --base-neutral-100: #17181A;
+  --base-neutral-200: #222324;
+  --base-neutral-300: #616262;
+  --base-neutral-400: #7B7C7C;
+  --base-neutral-500: #969697;
+  --base-neutral-600: #B0B0B1;
+  --base-neutral-700: #CACBCB;
+  --base-neutral-800: #E5E5E5;
+  --base-neutral-900: #FFFFFF;
+
+  /* Primary */
+  --base-primary-50:  #15181F;
+  --base-primary-100: #224C7A;
+  --base-primary-200: #1B5EA9;
+  --base-primary-300: #0F5FBA;
+  --base-primary-400: #3D7EC8;
+  --base-primary-500: #5D93D1;
+  --base-primary-600: #90B5DF;
+  --base-primary-700: #B4CDEB;
+  --base-primary-800: #E7EFF8;
+  --base-primary-900: #FAFCFF;
+
+  /* Secondary */
+  --base-secondary-50:  #6B2F00;
+  --base-secondary-100: #8C3D00;
+  --base-secondary-200: #B54F00;
+  --base-secondary-300: #E86500;
+  --base-secondary-400: #FF6F00;
+  --base-secondary-500: #FF8C33;
+  --base-secondary-600: #FF9F54;
+  --base-secondary-700: #FFBD8A;
+  --base-secondary-800: #FFD2B0;
+  --base-secondary-900: #FFF1E6;
+
+  /* Tertiary */
+  --base-tertiary-50:  #094338;
+  --base-tertiary-100: #0C5849;
+  --base-tertiary-200: #10725E;
+  --base-tertiary-300: #149279;
+  --base-tertiary-400: #16A086;
+  --base-tertiary-500: #45B39D;
+  --base-tertiary-600: #63BFAE;
+  --base-tertiary-700: #94D3C7;
+  --base-tertiary-800: #B7E2D9;
+  --base-tertiary-900: #E8F6F3;
+
+  /* Quaternary */
+  --base-quaternary-50:  #540018;
+  --base-quaternary-100: #6D001F;
+  --base-quaternary-200: #8B0028;
+  --base-quaternary-300: #B00033;
+  --base-quaternary-400: #CC003B;
+  --base-quaternary-500: #D63D6E;
+  --base-quaternary-600: #DA5C84;
+  --base-quaternary-700: #E58AA4;
+  --base-quaternary-800: #EEB0C2;
+  --base-quaternary-900: #F9E6EB;
+
+  /* Quinary */
+  --base-quinary-50:  #3C1D49;
+  --base-quinary-100: #4E255F;
+  --base-quinary-200: #65307B;
+  --base-quinary-300: #813E9D;
+  --base-quinary-400: #8E44AD;
+  --base-quinary-500: #A569BD;
+  --base-quinary-600: #B382C8;
+  --base-quinary-700: #CBA9D9;
+  --base-quinary-800: #DCC5E6;
+  --base-quinary-900: #F4ECF7;
+
+  /* Success */
+  --base-success-50:  #094338;
+  --base-success-100: #0C5849;
+  --base-success-200: #10725E;
+  --base-success-300: #149279;
+  --base-success-400: #16A086;
+  --base-success-500: #45B39D;
+  --base-success-600: #63BFAE;
+  --base-success-700: #94D3C7;
+  --base-success-800: #B7E2D9;
+  --base-success-900: #E8F6F3;
+
+  /* Warning */
+  --base-warning-50:  #6B4A02;
+  --base-warning-100: #8C6003;
+  --base-warning-200: #B57C04;
+  --base-warning-300: #E89F05;
+  --base-warning-400: #FFAF05;
+  --base-warning-500: #FFBF37;
+  --base-warning-600: #FFC959;
+  --base-warning-700: #FFD98C;
+  --base-warning-800: #FFE6B2;
+  --base-warning-900: #FFF7E6;
+
+  /* Error */
+  --base-error-50:  #581010;
+  --base-error-100: #731515;
+  --base-error-200: #941C1C;
+  --base-error-300: #BE2323;
+  --base-error-400: #D12727;
+  --base-error-500: #DA5252;
+  --base-error-600: #E06E6E;
+  --base-error-700: #EA9C9C;
+  --base-error-800: #F1BCBC;
+  --base-error-900: #FAE9E9;
+
+  /* Info */
+  --base-info-50:  #003249;
+  --base-info-100: #01415F;
+  --base-info-200: #01547B;
+  --base-info-300: #016C9D;
+  --base-info-400: #0177AD;
+  --base-info-500: #3492BD;
+  --base-info-600: #55A4C8;
+  --base-info-700: #8AC0D9;
+  --base-info-800: #B0D5E6;
+  --base-info-900: #E6F1F7;
+
+  /* ── SEMANTIC ALIASES — dark mode ─────────────────────────────────────── */
+
+  /* Surface */
+  --bg-primary:   var(--base-neutral-50);
+  --bg-secondary: var(--base-neutral-100);
+
+  /* Border */
+  --border-primary:   var(--base-neutral-200);
+  --border-secondary: var(--base-neutral-400);
+
+  /* Text */
+  --text-color-primary:     var(--base-neutral-900);
+  --text-color-secondary:   var(--base-neutral-700);
+  --text-color-placeholder: var(--base-neutral-600);
+  --text-color-disabled:    var(--base-neutral-500);
+  --text-color-on-accent:   var(--base-neutral-50);
+
+  /* Brand aliases — dark mode (ramp flipped) */
+  --primary-light: var(--base-primary-100);
+  --primary-soft:  var(--base-primary-400);
+  --primary-base:  var(--base-primary-500);
+  --primary-bold:  var(--base-primary-300);
+  --primary-deep:  var(--base-primary-100);
+
+  --secondary-light: var(--base-secondary-900);
+  --secondary-soft:  var(--base-secondary-700);
+  --secondary-base:  var(--base-secondary-600);
+  --secondary-bold:  var(--base-secondary-400);
+  --secondary-deep:  var(--base-secondary-100);
+
+  --tertiary-light: var(--base-tertiary-900);
+  --tertiary-soft:  var(--base-tertiary-700);
+  --tertiary-base:  var(--base-tertiary-500);
+  --tertiary-bold:  var(--base-tertiary-300);
+  --tertiary-deep:  var(--base-tertiary-100);
+
+  --quaternary-light: var(--base-quaternary-900);
+  --quaternary-soft:  var(--base-quaternary-700);
+  --quaternary-base:  var(--base-quaternary-500);
+  --quaternary-bold:  var(--base-quaternary-300);
+  --quaternary-deep:  var(--base-quaternary-100);
+
+  --quinary-light: var(--base-quinary-900);
+  --quinary-soft:  var(--base-quinary-700);
+  --quinary-base:  var(--base-quinary-500);
+  --quinary-bold:  var(--base-quinary-300);
+  --quinary-deep:  var(--base-quinary-100);
+
+  --neutral-light: var(--base-neutral-200);
+  --neutral-soft:  var(--base-neutral-300);
+  --neutral-base:  var(--base-neutral-500);
+  --neutral-bold:  var(--base-neutral-700);
+  --neutral-deep:  var(--base-neutral-900);
+
+  /* State aliases — dark mode */
+  --success-light: var(--base-success-900);
+  --success-soft:  var(--base-success-700);
+  --success-base:  var(--base-success-500);
+  --success-bold:  var(--base-success-300);
+  --success-deep:  var(--base-success-100);
+
+  --warning-light: var(--base-warning-900);
+  --warning-soft:  var(--base-warning-700);
+  --warning-base:  var(--base-warning-500);
+  --warning-bold:  var(--base-warning-300);
+  --warning-deep:  var(--base-warning-100);
+
+  --error-light: var(--base-error-900);
+  --error-soft:  var(--base-error-700);
+  --error-base:  var(--base-error-500);
+  --error-bold:  var(--base-error-300);
+  --error-deep:  var(--base-error-100);
+
+  --info-light: var(--base-info-900);
+  --info-soft:  var(--base-info-700);
+  --info-base:  var(--base-info-500);
+  --info-bold:  var(--base-info-300);
+  --info-deep:  var(--base-info-100);
+
+  /* ── SHADOWS — dark mode ──────────────────────────────────────────────── */
+  --shadow-color: 250 250 250;
+  --shadow-2xs: 0 1px 1px 0 rgb(var(--shadow-color) / 0.04);
+  --shadow-xs:  0 1px 2px 0 rgb(var(--shadow-color) / 0.06);
+  --shadow-sm:  0 1px 3px 0 rgb(var(--shadow-color) / 0.08), 0 1px 2px -1px rgb(var(--shadow-color) / 0.05);
+  --shadow-md:  0 4px 8px -1px rgb(var(--shadow-color) / 0.10);
+  --shadow-lg:  0 8px 16px 0 rgb(var(--shadow-color) / 0.12);
+  --shadow-xl:  0 8px 36px 0 rgb(var(--shadow-color) / 0.16);
+  --shadow-2xl: 0 24px 48px -12px rgb(var(--shadow-color) / 0.20);
+
+  /* ── SHADCN SEMANTIC — dark mode ──────────────────────────────────────── */
+  --background:            var(--base-neutral-50);
+  --foreground:            var(--base-neutral-900);
+  --card:                  var(--base-neutral-100);
+  --card-foreground:       var(--base-neutral-900);
+  --popover:               var(--base-neutral-100);
+  --popover-foreground:    var(--base-neutral-900);
+  --primary:               var(--base-primary-500);
+  --primary-foreground:    var(--base-neutral-50);
+  --secondary:             var(--base-secondary-600);
+  --secondary-foreground:  var(--base-neutral-50);
+  --tertiary:              var(--base-tertiary-500);
+  --tertiary-foreground:   var(--base-neutral-50);
+  --quaternary:            var(--base-quaternary-500);
+  --quaternary-foreground: var(--base-neutral-50);
+  --quinary:               var(--base-quinary-500);
+  --quinary-foreground:    var(--base-neutral-50);
+  --muted:                 var(--base-neutral-200);
+  --muted-foreground:      var(--base-neutral-600);
+  --accent:                var(--base-secondary-600);
+  --accent-foreground:     var(--base-neutral-50);
+  --destructive:           var(--base-error-500);
+  --destructive-foreground: var(--base-neutral-50);
+  --border:                var(--border-primary);
+  --input:                 var(--border-secondary);
+  --ring:                  var(--base-primary-500);
+
+  /* ── SIDEBAR — dark mode ──────────────────────────────────────────────── */
+  --sidebar:                    var(--base-neutral-50);
+  --sidebar-foreground:         var(--base-neutral-900);
+  --sidebar-primary:            var(--base-primary-500);
+  --sidebar-primary-foreground: var(--base-neutral-50);
+  --sidebar-accent:             var(--base-secondary-600);
+  --sidebar-accent-foreground:  var(--base-neutral-50);
+  --sidebar-border:             var(--border-primary);
+  --sidebar-ring:               var(--base-primary-500);
+
+  /* ── CHART — dark mode ────────────────────────────────────────────────── */
+  --chart-1: var(--base-primary-500);
+  --chart-2: var(--base-secondary-600);
+  --chart-3: var(--base-tertiary-500);
+  --chart-4: var(--base-quaternary-500);
+  --chart-5: var(--base-quinary-500);
+}

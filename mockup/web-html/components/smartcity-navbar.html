@@ -1,0 +1,224 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :host {
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    height: 48px;
+    background: var(--bg-secondary, #1B1E26);
+    border-bottom: 1px solid var(--border-primary, #1B1E26);
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 1rem;
+    gap: 12px;
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 220px;
+    flex-shrink: 0;
+  }
+
+  .brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--primary-base, #60C8F0);
+    color: var(--primary-base, #60C8F0);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-color-primary, #FFFFFF);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-color-secondary, #B2B4B8);
+    display: block;
+    line-height: 1;
+  }
+
+  /* Spacer */
+  .spacer { flex: 1; }
+
+  /* Actions row */
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Live indicator */
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    animation: blink 1.2s step-start infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .live-text {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #22C55E;
+  }
+
+  /* Divider */
+  .divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border-primary, #1B1E26);
+    opacity: 0.5;
+  }
+
+  /* Clock */
+  .clock {
+    font-size: 0.75rem;
+    font-family: ui-monospace, 'Courier New', monospace;
+    letter-spacing: 0.06em;
+    color: var(--text-color-secondary, #B2B4B8);
+  }
+
+  /* City name */
+  .city-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-color-primary, #FFFFFF);
+    text-transform: uppercase;
+  }
+
+  /* Notification bell */
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: var(--text-color-secondary, #B2B4B8);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s;
+  }
+
+  .icon-btn:hover {
+    color: var(--text-color-primary, #FFFFFF);
+  }
+
+  .icon-btn .notif-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-base, #60C8F0);
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary-base, #60C8F0);
+    color: var(--bg-primary, #10141C);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+</style>
+
+<nav data-ui="smartcity-navbar">
+  <div class="brand">
+    <span class="brand-icon">
+      <i class="ph ph-traffic-cone"></i>
+    </span>
+    <div>
+      <span class="brand-text">Smart City</span>
+      <span class="brand-sub">ITS Platform</span>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="actions">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span class="live-text">LIVE</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="clock" id="sc-navbar-clock">--:--:--</span>
+
+    <div class="divider"></div>
+
+    <span class="city-name">Jakarta Metropolitan</span>
+
+    <div class="divider"></div>
+
+    <span class="icon-btn" title="Notifications">
+      <i class="ph ph-bell" style="font-size: 18px;"></i>
+      <span class="notif-dot"></span>
+    </span>
+
+    <div class="avatar" title="Andi Darmawan">AD</div>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    const el = document.getElementById('sc-navbar-clock');
+    function tick() {
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('en-GB');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>

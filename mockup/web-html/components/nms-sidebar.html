@@ -1,0 +1,223 @@
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :host {
+    display: block;
+    position: fixed;
+    top: 48px; left: 0; bottom: 0;
+    z-index: 30;
+    width: 220px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--sidebar-border, var(--border-primary));
+    font-family: 'Montserrat', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-secondary) transparent;
+  }
+  .scroll-area::-webkit-scrollbar { width: 4px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--border-secondary); }
+
+  .section-label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-color-disabled);
+    padding: 12px 16px 6px;
+  }
+
+  nav { padding: 0 8px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--sidebar-foreground);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+  }
+
+  .nav-item.active {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-primary);
+    font-weight: 600;
+    border-left-color: var(--sidebar-primary);
+  }
+
+  .nav-item .icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    margin-left: auto;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    background: var(--error-light);
+    color: var(--error-base);
+    letter-spacing: 0.02em;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border-primary);
+    margin: 8px 16px;
+  }
+
+  .footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-primary);
+    flex-shrink: 0;
+  }
+
+  .footer-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color-secondary);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .user-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-color-primary);
+  }
+
+  .user-role {
+    font-size: 0.625rem;
+    color: var(--text-color-placeholder);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+</style>
+
+<div class="scroll-area">
+  <p class="section-label">Monitoring</p>
+  <nav>
+    <a href="web-nms-overview.html" class="nav-item" data-page="overview">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H216v48H40ZM40,200V120H104v80Zm80,0V120h96v80Z"/>
+        </svg>
+      </span>
+      <span>Overview</span>
+    </a>
+    <a href="web-nms-devices.html" class="nav-item" data-page="devices">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M232,68H176V56a16,16,0,0,0-16-16H96A16,16,0,0,0,80,56v12H24A16,16,0,0,0,8,84V176a16,16,0,0,0,16,16H232a16,16,0,0,0,16-16V84A16,16,0,0,0,232,68ZM96,56h64V68H96ZM232,176H24V84H232Z"/>
+        </svg>
+      </span>
+      <span>Device List</span>
+    </a>
+    <a href="web-nms-alerts.html" class="nav-item" data-page="alerts">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z"/>
+        </svg>
+      </span>
+      <span>Alert Log</span>
+      <span class="badge" id="alert-badge">3</span>
+    </a>
+  </nav>
+
+  <div class="divider"></div>
+  <p class="section-label">System</p>
+  <nav>
+    <a href="#" class="nav-item">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.6,107.6,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.29,107.29,0,0,0-26.25-10.86,8,8,0,0,0-7.06,1.48L130.11,40h-4.22L107.25,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.94,34.49a8,8,0,0,0-3.93,6L67.37,64.2q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.48,7.06L40,125.84q-.06,2.16,0,4.32L25.11,148.8a8,8,0,0,0-1.48,7.06,107.6,107.6,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.48L125.84,216h4.32l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.48-7.06ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/>
+        </svg>
+      </span>
+      <span>System Settings</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+        </svg>
+      </span>
+      <span>User Management</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/>
+        </svg>
+      </span>
+      <span>Reports</span>
+    </a>
+  </nav>
+</div>
+
+<div class="footer">
+  <div class="footer-user">
+    <div class="avatar">
+      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="user-name">admin</div>
+      <div class="user-role">Network Admin</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const path = window.location.pathname;
+    const links = document.querySelectorAll('.nav-item[data-page]');
+    links.forEach(link => {
+      const page = link.dataset.page;
+      const href = link.getAttribute('href') || '';
+      if (
+        (page === 'overview' && (path.includes('overview') || path === '/' || path.endsWith('/'))) ||
+        (page === 'devices' && path.includes('devices')) ||
+        (page === 'alerts' && path.includes('alerts'))
+      ) {
+        link.classList.add('active');
+        const badge = link.querySelector('.badge');
+        if (badge) badge.style.background = 'var(--error-base)';
+      }
+    });
+  })();
+</script>

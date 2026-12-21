@@ -1,0 +1,107 @@
+{
+  "metaData": {
+    "status": true,
+    "title": "Inventory Asset Data",
+    "total": 12,
+    "page": 1,
+    "perPage": 12
+  },
+  "data": [
+    {
+      "id": "AST-0001",
+      "name": "Brand Identity Package 2024",
+      "category": "Architecture",
+      "storageSize": 4.2,
+      "status": "Published",
+      "tags": ["brand", "identity", "2024"]
+    },
+    {
+      "id": "AST-0002",
+      "name": "Product Review — Series 3",
+      "category": "Product Review",
+      "storageSize": 1.8,
+      "status": "In Progress",
+      "tags": ["product", "review", "series-3"]
+    },
+    {
+      "id": "AST-0003",
+      "name": "Cloud Architecture Diagram v2",
+      "category": "Architecture",
+      "storageSize": 0.3,
+      "status": "Published",
+      "tags": ["cloud", "architecture", "diagram"]
+    },
+    {
+      "id": "AST-0004",
+      "name": "AI Model Optimization Guide",
+      "category": "Tech Tutorial",
+      "storageSize": 2.1,
+      "status": "In Progress",
+      "tags": ["ai", "optimization", "guide"]
+    },
+    {
+      "id": "AST-0005",
+      "name": "Legacy Data Migration Scripts",
+      "category": "Architecture",
+      "storageSize": 0.8,
+      "status": "Archived",
+      "tags": ["legacy", "migration", "scripts"]
+    },
+    {
+      "id": "AST-0006",
+      "name": "Real-time Dashboard Prototype",
+      "category": "Product Review",
+      "storageSize": 3.5,
+      "status": "In Progress",
+      "tags": ["dashboard", "prototype", "realtime"]
+    },
+    {
+      "id": "AST-0007",
+      "name": "Kubernetes Deployment Walkthrough",
+      "category": "Tech Tutorial",
+      "storageSize": 6.1,
+      "status": "Published",
+      "tags": ["kubernetes", "deployment", "tutorial"]
+    },
+    {
+      "id": "AST-0008",
+      "name": "Q3 Performance Report",
+      "category": "Product Review",
+      "storageSize": 0.5,
+      "status": "Error",
+      "tags": ["q3", "performance", "report"]
+    },
+    {
+      "id": "AST-0009",
+      "name": "Microservices Blueprint",
+      "category": "Architecture",
+      "storageSize": 1.2,
+      "status": "Published",
+      "tags": ["microservices", "blueprint", "backend"]
+    },
+    {
+      "id": "AST-0010",
+      "name": "React Component Library Docs",
+      "category": "Tech Tutorial",
+      "storageSize": 0.9,
+      "status": "Archived",
+      "tags": ["react", "component", "docs"]
+    },
+    {
+      "id": "AST-0011",
+      "name": "Security Audit Framework",
+      "category": "Architecture",
+      "storageSize": 2.7,
+      "status": "Published",
+      "tags": ["security", "audit", "framework"]
+    },
+    {
+      "id": "AST-0012",
+      "name": "UX Research Findings 2024",
+      "category": "Product Review",
+      "storageSize": 1.4,
+      "status": "Error",
+      "tags": ["ux", "research", "2024"]
+    }
+  ]
+}

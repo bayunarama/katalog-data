@@ -1,0 +1,45 @@
+{
+  "metaData": {
+    "status": true,
+    "title": "Precision Agriculture — Field Data",
+    "totalAreaHa": 1240,
+    "waterStressAreaPct": 32,
+    "avgNdviScore": 0.61,
+    "activeAlerts": 5,
+    "activeMachines": 4
+  },
+  "data": {
+    "zones": [
+      { "id": "Z01", "name": "Block A — Padi", "cropType": "Padi", "plantingDate": "2026-03-01", "areaHa": 320, "ndviLevel": "healthy", "ndviScore": 0.82, "yieldEstimateKgHa": 6200, "waterStressPct": 8 },
+      { "id": "Z02", "name": "Block B — Jagung", "cropType": "Jagung", "plantingDate": "2026-02-15", "areaHa": 280, "ndviLevel": "mild-stress", "ndviScore": 0.55, "yieldEstimateKgHa": 4800, "waterStressPct": 38 },
+      { "id": "Z03", "name": "Block C — Kedelai", "cropType": "Kedelai", "plantingDate": "2026-02-28", "areaHa": 210, "ndviLevel": "drought", "ndviScore": 0.28, "yieldEstimateKgHa": 2100, "waterStressPct": 71 },
+      { "id": "Z04", "name": "Block D — Tebu", "cropType": "Tebu", "plantingDate": "2026-01-10", "areaHa": 430, "ndviLevel": "healthy", "ndviScore": 0.76, "yieldEstimateKgHa": 85000, "waterStressPct": 12 }
+    ],
+    "soilSensors": [
+      { "id": "SS01", "name": "Sensor A1", "lngLat": [107.618, -6.905], "moisture": 42, "temperature": 28.4, "nitrogen": 180, "phosphorus": 95, "potassium": 210, "lastUpdated": "2026-05-19T07:30:00Z" },
+      { "id": "SS02", "name": "Sensor B1", "lngLat": [107.624, -6.911], "moisture": 19, "temperature": 31.2, "nitrogen": 95, "phosphorus": 55, "potassium": 130, "lastUpdated": "2026-05-19T07:30:00Z" },
+      { "id": "SS03", "name": "Sensor C1", "lngLat": [107.630, -6.918], "moisture": 8, "temperature": 34.8, "nitrogen": 60, "phosphorus": 30, "potassium": 88, "lastUpdated": "2026-05-19T07:31:00Z" },
+      { "id": "SS04", "name": "Sensor D1", "lngLat": [107.612, -6.922], "moisture": 55, "temperature": 26.1, "nitrogen": 220, "phosphorus": 110, "potassium": 245, "lastUpdated": "2026-05-19T07:29:00Z" },
+      { "id": "SS05", "name": "Sensor B2", "lngLat": [107.627, -6.907], "moisture": 22, "temperature": 30.5, "nitrogen": 88, "phosphorus": 48, "potassium": 115, "lastUpdated": "2026-05-19T07:31:00Z" }
+    ],
+    "machines": [
+      { "id": "M01", "name": "Traktor Alpha", "type": "tractor", "status": "active", "lngLat": [107.620, -6.908], "batteryPct": 78, "tankPct": 62, "speed": 8.4, "zone": "Z02", "routePath": [[107.618,-6.906],[107.620,-6.908],[107.622,-6.910]] },
+      { "id": "M02", "name": "Drone Sprayer 01", "type": "sprayer-drone", "status": "active", "lngLat": [107.631, -6.919], "batteryPct": 45, "tankPct": 30, "speed": 22.0, "zone": "Z03", "routePath": [[107.629,-6.917],[107.631,-6.919],[107.633,-6.921]] },
+      { "id": "M03", "name": "Drone Sprayer 02", "type": "sprayer-drone", "status": "charging", "lngLat": [107.615, -6.903], "batteryPct": 12, "tankPct": 0, "speed": 0, "zone": "Z01", "routePath": [] },
+      { "id": "M04", "name": "Traktor Beta", "type": "tractor", "status": "idle", "lngLat": [107.613, -6.924], "batteryPct": 91, "tankPct": 88, "speed": 0, "zone": "Z04", "routePath": [] }
+    ],
+    "pestAlerts": [
+      { "id": "PA01", "zoneId": "Z02", "zoneName": "Block B — Jagung", "coordinates": [107.625, -6.912], "type": "Ulat Grayak (Armyworm)", "severity": "critical", "detectedAt": "2026-05-19T06:15:00Z", "description": "Pola warna daun abnormal terdeteksi di koordinat 6.912°S, 107.625°E. Sebaran meningkat 40% dalam 48 jam terakhir." },
+      { "id": "PA02", "zoneId": "Z03", "zoneName": "Block C — Kedelai", "coordinates": [107.631, -6.920], "type": "Busuk Akar (Root Rot)", "severity": "critical", "detectedAt": "2026-05-19T05:50:00Z", "description": "NDVI drop mendadak -0.22 dibanding minggu lalu. Kemungkinan infeksi jamur Fusarium." },
+      { "id": "PA03", "zoneId": "Z01", "zoneName": "Block A — Padi", "coordinates": [107.617, -6.902], "type": "Wereng Batang Coklat", "severity": "warning", "detectedAt": "2026-05-19T04:10:00Z", "description": "Anomali mikrotekstur daun terdeteksi. Direkomendasikan pemantauan lanjutan." },
+      { "id": "PA04", "zoneId": "Z02", "zoneName": "Block B — Jagung", "coordinates": [107.622, -6.909], "type": "Embun Tepung (Powdery Mildew)", "severity": "warning", "detectedAt": "2026-05-18T22:30:00Z", "description": "Deteksi pola putih pada citra drone. Kelembapan tinggi memperburuk kondisi." },
+      { "id": "PA05", "zoneId": "Z04", "zoneName": "Block D — Tebu", "coordinates": [107.611, -6.925], "type": "Penggerek Batang", "severity": "info", "detectedAt": "2026-05-18T18:00:00Z", "description": "Titik panas tunggal terdeteksi. Diperlukan konfirmasi lapangan." }
+    ],
+    "microClimates": [
+      { "zoneId": "Z01", "frostRisk": false, "windSpeed": 12, "humidity": 78, "temperature": 27 },
+      { "zoneId": "Z02", "frostRisk": false, "windSpeed": 22, "humidity": 55, "temperature": 31 },
+      { "zoneId": "Z03", "frostRisk": false, "windSpeed": 18, "humidity": 42, "temperature": 35 },
+      { "zoneId": "Z04", "frostRisk": false, "windSpeed": 8, "humidity": 82, "temperature": 26 }
+    ]
+  }
+}

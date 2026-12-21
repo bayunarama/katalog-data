@@ -1,0 +1,41 @@
+{
+  "metaData": {
+    "status": true,
+    "title": "Infrastructure & Dev Health",
+    "updatedAt": "2026-05-20T08:00:00Z"
+  },
+  "data": {
+    "metrics": {
+      "avgLatencyMs": 18,
+      "latencyDelta": -3.2,
+      "resourceSlackPct": 34,
+      "slackDelta": 2.1,
+      "mttrMinutes": 4.2,
+      "mttrDelta": -0.8,
+      "buildSuccessRate": 97.4,
+      "buildDelta": 1.2
+    },
+    "resourceAllocation": {
+      "nodes": ["Node Ryzen", "Node Xeon", "Node ARM"],
+      "series": [
+        { "name": "CPU Used", "data": [62, 74, 55] },
+        { "name": "CPU Idle", "data": [38, 26, 45] },
+        { "name": "RAM Used", "data": [70, 81, 60] },
+        { "name": "RAM Idle", "data": [30, 19, 40] }
+      ]
+    },
+    "systemLoad": {
+      "hours": ["00", "02", "04", "06", "08", "10", "12", "14", "16", "18", "20", "22"],
+      "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "values": [
+        [10, 8, 6, 5, 20, 60, 75, 80, 85, 70, 50, 30],
+        [12, 9, 7, 6, 22, 65, 78, 82, 88, 72, 55, 35],
+        [8,  7, 5, 4, 18, 55, 70, 75, 80, 65, 45, 25],
+        [15, 10, 8, 7, 25, 68, 80, 85, 90, 76, 58, 40],
+        [11, 9, 6, 5, 30, 70, 85, 88, 92, 80, 62, 42],
+        [5,  4, 3, 3, 10, 25, 35, 30, 28, 22, 18, 12],
+        [4,  3, 3, 2, 8,  20, 28, 25, 22, 18, 14, 10]
+      ]
+    }
+  }
+}

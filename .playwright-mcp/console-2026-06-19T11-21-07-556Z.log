@@ -1,0 +1,3 @@
+[     321ms] TypeError: Cannot read properties of null (reading 'querySelector')
+    at http://localhost:8765/js/script.js:14:7
+    at http://localhost:8765/js/script.js:27:3
