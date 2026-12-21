@@ -1233,6 +1233,47 @@
   html[data-theme="dark"] .acc-tab-n { color: #71717A; }
   html[data-theme="dark"] .acc-tab[aria-selected="true"] .acc-tab-n { color: #A1A1AA; }
   html[data-theme="dark"] .acc-meta { color: #71717A; }
+  /* Dark mode: header baris terbuka, form edit, editor alias, popover & modal */
+  html[data-theme="dark"] .row--entity.is-open > .row-head { background: #1B1B1F; }
+  html[data-theme="dark"] .fld > label, html[data-theme="dark"] .fld > legend { color: #A1A1AA; }
+  html[data-theme="dark"] .fld .req { color: #F87171; }
+  html[data-theme="dark"] .fhint, html[data-theme="dark"] .sec .fhint, html[data-theme="dark"] .asrc, html[data-theme="dark"] .sec .asrc, html[data-theme="dark"] .ameta { color: #71717A; }
+  html[data-theme="dark"] .ferr, html[data-theme="dark"] .sec .ferr { color: #F87171; }
+  html[data-theme="dark"] .in { background-color: #202024; border-color: #2E2E33; color: #F4F4F5; }
+  html[data-theme="dark"] .in::placeholder { color: #71717A; }
+  html[data-theme="dark"] .in:hover { border-color: #3F3F46; }
+  html[data-theme="dark"] .in:focus { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(142, 123, 247, 0.25); }
+  html[data-theme="dark"] .in[aria-invalid="true"] { border-color: #F87171; }
+  html[data-theme="dark"] select.in { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A1A1AA' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  html[data-theme="dark"] .in option { background: #202024; color: #F4F4F5; }
+  html[data-theme="dark"] .aquick .seg { color: #A1A1AA; }
+  html[data-theme="dark"] .aquick .seg span { color: #71717A; }
+  html[data-theme="dark"] .aquick .seg[aria-pressed="true"] { background: #2A2A2E; color: #F4F4F5; box-shadow: 0 0 0 1px #3A3A40; }
+  html[data-theme="dark"] .aquick .seg[aria-pressed="true"] span { color: #A1A1AA; }
+  html[data-theme="dark"] .aquick .seg.has-bad, html[data-theme="dark"] .aquick .seg.has-bad span { color: #F87171; }
+  html[data-theme="dark"] .aquick .seg.has-bad[aria-pressed="true"] { box-shadow: 0 0 0 1px #7F1D1D; }
+  html[data-theme="dark"] .abulk { background: #231F3F; }
+  html[data-theme="dark"] .atbl tbody tr.arow:hover td { background: #1F1F23; }
+  html[data-theme="dark"] .atbl tr.is-new td, html[data-theme="dark"] .atbl tr.is-mod td { background: #1D1B2E; }
+  html[data-theme="dark"] .atbl tr.is-editing td { background: #221E3B; }
+  html[data-theme="dark"] .atbl .arow-ed > td { background: #221E3B; border-bottom-color: #2F2A52; }
+  html[data-theme="dark"] .aed { background: #18181B; border-color: #2F2A52; }
+  html[data-theme="dark"] .radio { color: #E4E4E7; }
+  html[data-theme="dark"] .ico-btn { background: #202024; border-color: #2E2E33; color: #A1A1AA; }
+  html[data-theme="dark"] .ico-btn:hover { color: #F87171; border-color: #7F1D1D; }
+  html[data-theme="dark"] .arow-bad { background: #3B1D1D; color: #FCA5A5; }
+  html[data-theme="dark"] .arow-badge { background: #2A2350; color: #C4B8FB; }
+  html[data-theme="dark"] .apager { color: #A1A1AA; }
+  html[data-theme="dark"] .ro { background: #27272A; color: #A1A1AA; }
+  html[data-theme="dark"] .ro b { color: #E4E4E7; }
+  html[data-theme="dark"] .eform-warn { background: #2E2710; border-color: #4D3F12; color: #FCD34D; }
+  html[data-theme="dark"] .foot-n { color: #A1A1AA; }
+  html[data-theme="dark"] .btn-text-danger, html[data-theme="dark"] .btn-text-danger:hover { color: #F87171; }
+  html[data-theme="dark"] .deltip { background: #222226; border-color: #2E2E33; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+  html[data-theme="dark"] .deltip::before { background: #222226; border-color: #2E2E33; }
+  html[data-theme="dark"] dialog.dlg { background: #1F1F23; color: #F4F4F5; box-shadow: 0 0 0 1px #2E2E33, 0 20px 50px rgba(0, 0, 0, 0.6); }
+  html[data-theme="dark"] dialog.dlg::backdrop { background: rgba(0, 0, 0, 0.6); }
+  html[data-theme="dark"] .dlg p { color: #A1A1AA; }
 
   /* ───────── Layout toggle: top header vs side header ───────── */
   .sidebar { display: none; }
