@@ -20077,13 +20077,39 @@
 (function () {
   var btn = document.getElementById('download-html');
   if (!btn) return;
+  function inlineLocalAssets(html) {
+    var re = /(?:src|href)="(\.\/[^"#?]+\.(?:png|jpe?g|gif|webp|svg))"/gi;
+    var urls = [], m;
+    while ((m = re.exec(html))) urls.push(m[1]);
+    urls = Array.from(new Set(urls));
+    if (!urls.length) return Promise.resolve(html);
+    return Promise.all(urls.map(function (u) {
+      return fetch(new URL(u, location.href).href).then(function (r) {
+        if (!r.ok) throw new Error('asset');
+        return r.blob();
+      }).then(function (b) {
+        return new Promise(function (res) {
+          var fr = new FileReader();
+          fr.onload = function () { res({ u: u, d: fr.result }); };
+          fr.onerror = function () { res(null); };
+          fr.readAsDataURL(b);
+        });
+      }).catch(function () { return null; });
+    })).then(function (list) {
+      list.forEach(function (x) {
+        if (!x) return;
+        html = html.split('"' + x.u + '"').join('"' + x.d + '"');
+      });
+      return html;
+    });
+  }
   function getSource() {
     return fetch(location.href, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
     }).catch(function () {
       return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    });
+    }).then(inlineLocalAssets);
   }
   btn.addEventListener('click', function () {
     if (btn.disabled) return;
