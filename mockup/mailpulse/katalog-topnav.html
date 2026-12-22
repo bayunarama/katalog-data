@@ -5569,6 +5569,7 @@
   .dlg h3 { margin: 0 0 6px; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
   .dlg p { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: #4B5563; }
   .dlg-acts { display: flex; justify-content: flex-end; gap: 8px; }
+  a.btn { text-decoration: none; }
   .btn-text-danger, .btn-text-danger:hover { color: #DC2626; }
   .btn-danger { padding: 0 11px; background: #DC2626; color: #FFFFFF; font-weight: 600; border: 0; box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25); }
   .btn-danger:hover { background: #B91C1C; }
@@ -18992,6 +18993,8 @@
      section hasilnya dikelompokkan ke tab berdasarkan judul <h4>-nya. */
   const TAB_DEFS = [['ringkasan', 'Ringkasan'], ['alias', 'Alias'], ['profil', 'Profil & riwayat'], ['relasi', 'Relasi & kontak'], ['kualitas', 'Kualitas & sumber'], ['lapisan', 'Riwayat lapisan']];
   const TAB_OF = {};
+  /* Accordion hanya memuat bagian penting; detail lengkap (profil, relasi, kualitas, riwayat, dst.) ada di entity-detail.html. */
+  const ACC_TABS = ['ringkasan', 'alias'];
   [['ringkasan', ['Tervalidasi', 'Tentang', 'Deskripsi', 'Identitas', 'Identitas Bronze', 'Identitas wilayah', 'Identitas organisasi', 'Profil', 'Pemimpin saat ini', 'Bronze DB (Preview · Limit 100)']],
    ['alias', ['Alias']],
    ['relasi', ['Relasi', 'Kontak', 'Lokasi', 'Media sosial']],
@@ -19016,7 +19019,7 @@
       (groups[key] = groups[key] || []).push(el.outerHTML);
       if (key === 'alias') { const m = raw.match(/\((\d+)\)\s*$/); if (m) counts.alias = m[1]; }
     }
-    const defs = TAB_DEFS.filter(([k]) => groups[k]);
+    const defs = TAB_DEFS.filter(([k]) => groups[k] && ACC_TABS.includes(k));   // sisanya ada di halaman detail lengkap
     if (defs.length < 2) return { bar: '', body: `<div class="acc-body">${defs.length ? groups[defs[0][0]].join('') : ''}</div>` };
     const id = esc(it.id);
     return { bar: `<div class="acc-tabs" role="tablist" aria-label="Bagian detail">${defs.map(([k, l], i) =>
@@ -19044,7 +19047,7 @@
     else tierBtns = `<button class="btn btn-outline" type="button" data-mv="silver">Cabut validasi</button>`;
     const tb = tabsHTML(it);
     return `<div class="acc-pad"><div class="acc-bar${tb.bar ? '' : ' acc-bar--plain'}">${top}
-      <div class="acc-acts"><button class="btn btn-outline" type="button" data-act="edit">Edit</button>${tierBtns}</div></div>${tb.bar}</div></div>
+      <div class="acc-acts"><a class="btn btn-outline" href="./entity-detail.html?id=${encodeURIComponent(it.id)}" data-full="${esc(it.id)}" title="Buka halaman detail lengkap"><i class="ph-fill ph-arrow-square-out"></i>Detail lengkap</a><button class="btn btn-outline" type="button" data-act="edit">Edit</button>${tierBtns}</div></div>${tb.bar}</div></div>
       <div class="acc-content">${tb.body}</div>`;
   }
 
@@ -19470,16 +19473,15 @@
           ch.classList.remove('no-anim');
         }
         ch.classList.add('is-stuck'); ch.style.left = '0px'; ch.style.right = '0px';
-      } else if (!stuck && on) {
-        ch.classList.remove('is-stuck'); ch.style.left = l; ch.style.right = rt;
-        clearTimeout(ch._t);
-        ch._t = setTimeout(() => { if (!ch.classList.contains('is-stuck')) unfixBar(bar, ch); }, reduceMotion() ? 0 : 320);
-      } else if (!stuck && fixed) { ch.style.left = l; ch.style.right = rt; }
+      } else if (!stuck && (on || fixed)) {
+        // kembali ke tempat semula langsung (tanpa transisi), supaya tidak meleset saat scroll cepat ke atas
+        clearTimeout(ch._t); unfixBar(bar, ch);
+      }
       if (ch.classList.contains('is-fixed')) ch.style.top = r.top + 'px';
     });
   }
   const scheduleStuck = () => { if (!stuckRaf) stuckRaf = requestAnimationFrame(syncStuck); };
-  window.addEventListener('scroll', scheduleStuck, { passive: true });
+  window.addEventListener('scroll', syncStuck, { passive: true });   // sinkron di event scroll, bukan menunggu frame berikutnya
   window.addEventListener('resize', scheduleStuck);
   scheduleStuck();
 
@@ -19833,6 +19835,24 @@
     } else return;
     syncForm(row);
   });
+  /* "Detail lengkap": halaman detail membaca entitas dari localStorage (data katalog hanya ada di memori halaman ini).
+     Disimpan saat pointer turun / klik / klik tengah supaya buka di tab baru pun tetap dapat data terbaru. */
+  function stashEntity(id) {
+    const it = findItem(id);
+    if (!it) return;
+    try {
+      localStorage.setItem('katalog-entity:' + id, JSON.stringify(it));
+      const idx = JSON.parse(localStorage.getItem('katalog-entity-index') || '[]').filter(x => x !== id);
+      idx.push(id);
+      while (idx.length > 20) localStorage.removeItem('katalog-entity:' + idx.shift());
+      localStorage.setItem('katalog-entity-index', JSON.stringify(idx));
+    } catch (e) {}
+  }
+  ['pointerdown', 'click', 'auxclick'].forEach(type => document.addEventListener(type, ev => {
+    const a = ev.target.closest && ev.target.closest('a[data-full]');
+    if (a) stashEntity(a.dataset.full);
+  }, true));
+
   /* Batal alias baru: jangan ambil fokus dari input, supaya pesan error blur tidak menggeser tombol sebelum klik selesai. */
   document.addEventListener('mousedown', ev => { if (ev.target.closest && ev.target.closest('[data-act="acancel"]')) ev.preventDefault(); });
   document.addEventListener('focusout', ev => {
@@ -20022,6 +20042,19 @@
   });
 
   initData();
+  /* Perpindahan tier yang sudah dikonfirmasi di halaman detail diterapkan di sini (data katalog hanya hidup di halaman ini). */
+  (function () {
+    try {
+      const ops = JSON.parse(localStorage.getItem('katalog-pending') || '[]');
+      localStorage.removeItem('katalog-pending');
+      ops.forEach(o => {
+        if (!o || !findItem(o.id)) return;
+        if (o.item && String(o.item.id) === String(o.id)) {   // hasil edit di halaman detail: ganti data entitas di tempatnya
+          [S.items, S.bronze].forEach(list => { const i = list.findIndex(x => x.id === o.id); if (i >= 0) list[i] = o.item; });
+        } else if (TIERS[o.to]) move(o.id, o.to);
+      });
+    } catch (e) {}
+  })();
   (function () {
     const P = new URLSearchParams(location.search);
     const t = P.get('tier'); if (t && TIERS[t]) { S.tier = t; S.kind = 'all'; }
@@ -20029,7 +20062,7 @@
     const op = P.get('open'), it = op && findItem(op);
     if (it) { S.tier = it.tier; S.kind = 'all'; S.q = ''; if ($('q')) $('q').value = ''; S.page = Math.floor(Math.max(0, currentList().findIndex(x => x.id === op)) / S.rows) + 1; }
     render();
-    if (it) { const row = rowEl(op); if (row) { openRow(row); row.scrollIntoView({ block: 'center' }); } }
+    if (it) { const row = rowEl(op); if (row) { openRow(row); row.scrollIntoView({ block: 'center' }); if (P.get('action') === 'edit') startEdit(row); } }
     const act = P.get('action'); if (act === 'export') doExport(); else if (act === 'import') doImport();
   })();
 })();

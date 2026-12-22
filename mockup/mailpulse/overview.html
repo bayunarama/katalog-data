@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>try{var _l=localStorage.getItem('katalog-layout');if(_l==='top'||_l==='side')document.documentElement.dataset.layout=_l;}catch(e){}</script>
 <title>MailPulse — Overview</title>
 <style>
 /* Phosphor Fill — inline */
@@ -5837,6 +5838,74 @@
   a.side-item { text-decoration: none; width: 100%; text-align: left; }
   .head-actions .btn { text-decoration: none; }
 
+  /* ───────── Layout: top header (default) vs side header ───────── */
+  .app { display: block; }
+  .sidebar { display: none; }
+  .topbar { display: none; }
+  .topnav-wrap { position: sticky; top: 0; z-index: 25; height: 64px; }
+  .topnav { position: relative; z-index: 1; height: 64px; width: 100%; padding: 0 100px; background: #FFFFFF; border-bottom: 1px solid #EAEAEA; display: flex; align-items: center; gap: 28px; }
+  .topnav-brand { display: flex; align-items: center; gap: 8px; flex: none; }
+  .topnav-brand .topnav-logo { width: 28px; height: 28px; border-radius: 8px; background: #FFFFFF; border: 1px solid #ECECEC; color: var(--violet); display: inline-flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+  .topnav-brand .topnav-logo svg { width: 18px; height: 18px; display: block; }
+  .topnav-brand .brand-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 20px; color: #0A0A0A; }
+  .topnav-menu { display: flex; align-items: center; gap: 22px; flex: none; }
+  .topnav-item { height: 34px; padding: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: #6B7280; white-space: nowrap; text-decoration: none; transition: color 0.15s; }
+  .topnav-item i.ph-fill { font-size: 15px; }
+  .topnav-item:hover { color: #18181B; }
+  .topnav-item.is-active { color: var(--violet); font-weight: 600; }
+  .topnav-item.is-active i.ph-fill { color: var(--violet); }
+  .topnav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+  .topnav .search { height: 34px; width: 200px; border-radius: 10px; padding: 0 12px; gap: 8px; }
+  .topnav .search i.ph-fill { font-size: 15px; color: #6B7280; }
+  .topnav .search input { font-size: 12.5px; }
+  .topnav .icon-square { width: 34px; height: 34px; border-radius: 10px; }
+  .topnav .icon-square i.ph-fill { font-size: 16px; }
+  .topnav .avatar { width: 34px; height: 34px; border-radius: 10px; }
+  .workspace { padding: 20px 100px 40px; }
+  .panel { min-height: calc(100vh - 124px); }
+  .layout-switch { display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 3px; border-radius: 10px; background: #F4F4F4; flex: none; }
+  .layout-btn { height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; letter-spacing: -0.005em; color: #6B7280; white-space: nowrap; transition: color 0.15s, background 0.15s; }
+  .layout-btn i.ph-fill { font-size: 13px; }
+  .layout-btn:hover { color: #18181B; }
+  .layout-btn.is-active { background: #FFFFFF; color: var(--violet); font-weight: 600; border-color: #E7E7E7; padding: 0 8px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06); }
+  .layout-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .topbar .top-actions { gap: 8px; }
+  #graph-sec { scroll-margin-top: 80px; }
+  html[data-layout="side"] .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  html[data-layout="side"] .sidebar { display: block; }
+  html[data-layout="side"] .topnav-wrap { display: none; }
+  html[data-layout="side"] .topbar { display: flex; }
+  html[data-layout="side"] .workspace { padding: 24px 32px 40px 0; min-width: 0; }
+  html[data-layout="side"] .panel { min-height: calc(100vh - 111px); }
+  html[data-layout="side"] #graph-sec { scroll-margin-top: 16px; }
+  @media (max-width: 1100px) {
+    .topnav { gap: 18px; padding: 0 32px; }
+    .topnav .search { width: 150px; }
+    .workspace { padding: 20px 32px 40px; }
+    html[data-layout="side"] .app { grid-template-columns: 200px minmax(0, 1fr); }
+    html[data-layout="side"] .sidebar { width: 200px; padding-left: 24px; padding-right: 12px; }
+    html[data-layout="side"] .workspace { padding: 20px 20px 40px 0; }
+  }
+  @media (max-width: 860px) {
+    .topnav-wrap { height: 58px; }
+    .topnav { height: 58px; padding: 0 12px; gap: 12px; }
+    .topnav-brand .brand-name { display: none; }
+    .topnav-menu { gap: 16px; }
+    .topnav-item { height: 32px; font-size: 12.5px; }
+    .topnav .search { display: none; }
+    .topnav .icon-square, .topnav .avatar { width: 32px; height: 32px; }
+    .workspace { padding: 16px 12px 32px; }
+    .panel { min-height: 0; }
+    .layout-btn span { display: none; }
+    .layout-btn { padding: 0 7px; }
+    .layout-btn.is-active { padding: 0 6px; }
+    html[data-layout="side"] .app { display: block; }
+    html[data-layout="side"] .sidebar { display: none; }
+    html[data-layout="side"] .topnav-wrap { display: block; }
+    html[data-layout="side"] .topbar { display: none; }
+    html[data-layout="side"] .workspace { padding: 16px 12px 32px; }
+  }
+
   /* ───────── Download standalone HTML FAB ───────── */
   .download-fab { position: fixed; right: 24px; bottom: 24px; z-index: 70; width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E7E7E7; background: #FFFFFF; color: var(--violet); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12), 0 1px 2px rgba(16, 24, 40, 0.06); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; cursor: pointer; }
   .download-fab i.ph-fill { font-size: 20px; }
@@ -5893,6 +5962,40 @@
     </nav>
   </aside>
 
+  <!-- Top header -->
+  <div class="topnav-wrap" id="topnav-wrap">
+    <header class="topnav">
+      <div class="topnav-brand">
+        <span class="topnav-logo" aria-hidden="true">
+          <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 18c2-9 9-13 18-12"/>
+            <path d="M8 20c2-6 6-9 12-9"/>
+            <circle cx="6" cy="20" r="1.7" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-name">Katalog Entitas</span>
+      </div>
+      <nav class="topnav-menu" aria-label="Main menu">
+        <a class="topnav-item is-active" href="./overview.html" aria-current="page"><i class="ph-fill ph-squares-four"></i>Overview</a>
+        <a class="topnav-item" href="./katalog-topnav.html"><i class="ph-fill ph-file-text"></i>Katalog</a>
+      </nav>
+      <div class="topnav-actions">
+        <div class="layout-switch" role="group" aria-label="Gaya layout">
+        <button class="layout-btn is-active" type="button" data-layout="top" aria-pressed="true" title="Header atas"><i class="ph-fill ph-rows"></i><span>Atas</span></button>
+        <button class="layout-btn" type="button" data-layout="side" aria-pressed="false" title="Header samping"><i class="ph-fill ph-sidebar-simple"></i><span>Samping</span></button>
+        </div>
+        <label class="search" role="search">
+          <i class="ph-fill ph-magnifying-glass"></i>
+          <input id="q-top" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
+        </label>
+        <button class="icon-square" type="button" aria-label="Notifications">
+          <i class="ph-fill ph-bell"></i>
+        </button>
+        <div class="avatar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAArCAIAAABuP+aXAAAM80lEQVR4nK1YW2wcR3atqq5+T0/PmxySQ4oPcSXrQVGPmIg2lmBE3t3YjmI7WW+A+JVNgHwmQIDEP/bHJh8LBAjgj2AB5yuAECwQYeFY8D4sL+3YouQo9ooSs6ZFWqIpDjkPzkxPv7urqysYtkwTtCIvhD0fM42u7rqn7711656ClmURQsAW4Ba2rzHG4LcBSiljDADAdgAAIAgCAOCuDYQQtwW8hW0ev11EUUQIibaQkOiZDsMQISQIgqIosizzPL/zHc/zkkcTP22/xhiLoggA4DhOckEICYJg+6OTizAMt6dijGGMZVlWVVWSJI7jgi2gxDzGGCG0i3Icx7IsJy/zPB/HMWPM933DMJIYRVGkqurGxoZhGAAAURQBAL7vU0p93wcAbHPaCYQQxlgQBIRQL+qmaSqKwnHcTrJJFAghPM+HYchxHKU0CZvv+xBC3/fr9bqiKENDQ6dOndI07cKFC41Go1QqhWGYPOl5nizL27NtX2z7KfEfxhjvNL8Tyf0kP+I4tm3b87xisbiysrK8vLyxsXH58mVBEObn5z3PO3v27BtvvGEYBsdxCQNJkhLGiSO/OjnGmFLaY7BzYCdThBBjzN1CX1/f7Ozs4uLis88+G29hbW3t/PnzPM+Pjo42m03Lss6dOzc3N/fMM8888sgjURRJkmTbdiqVSmaDEO5yA8Y4CIIeg+382gVKKcdxS0tLr7/++ssvv3zlypX5+flOp5PJZF555RVN04aGhlZXV1utVrVabTabV69epZTeunXr8OHDhUIhiqKv5tZOW8miw9ukdhHcXrUcxyGErl+/Pjs7y/P8xYsX2+22LMu6rifryvM8XddLpZLneZIkzc7Ovvbaa6+++mqysB3HURQlmXlXQtw1x+6FOI6TMhKGIWOMUnr+/HkAwOnTp8+cOVOpVHiehxCOj4+Xy2UAQCqV2rNnT7FY3Lt378zMTDab/eijjxhjtm0nryfr6KswDOPeVS8pjj7wGI34iF9cWHr7l5eBIHRqq8Ayj1YK0uAoDn3XNlqYZAcLHU5rQdGKLLPd7tjG+J7BuffeGR8Z1vMFL2SysDsWO4HvM0Yo0SQFeFG1ufbjf/+3Sik7OdRflobPHhvIKlIKRGbb+Hy98WnDmF/v3GpuLCOh2zVNDh15/MlPP7vdaHf0fEEWvqa84vuMaZwSEYoFMd+f7XQa/enssfGB5x7/jttYcZp12zQlhkZyxTDEph3zMW/U6r0qFLOp6aPPv/SXqixEUQgB5bD8gAxAjEgYcipAmBV0/O1vzjz12OmsgHy9mOYlpKXjbsdrdRBCqpzKM+GYhBduV5fbZGJyH5YFCoCAEQB3K/T/B3S/QYZkVaEgbnYaHKWD+cLkocOyro4df2h0sqJK1LFqKDZHhvS9I5l8KpY5bmJ4mAdgbW0NAuAFhESE3qsw/8Y+gD3+pmdrUiotqqV8v+v4DcN68z/ftuobBUynxkdlWb62uPzO9ZXlamNPqW9geE/+Tu3aR5eff/EFjACPRcDxD87AchxRU7EgiogfH5k4fOjEletLP77wHwuf29C1D4+WxQJXW6r+5BdXPmtbpbFvfPjra/1WoGip77/wnGe21FQaAOQ6REndzwq+z1hKUy0aCJxASWw0u29e+EU76uJC6UgAYydOe63awodOEIxmsaRkKPb7Dx7dqFcbnU3X6eppJfADTuAVtbdhPmAe+CBWOBHF8fBo/9N/8ijnVE9VhobaYXezqvDln61Zm13oR+o1l69kxmS/zUxrat9DPCdo2QIDmJfkMOjt0Q/OQPRjDgABslI299KTT4zsHfzf9c9O/v6px3/3+KMPTx3c018pa8U0DtrrDw33HxjqQ9DjqKfx6J//8R9++bOfdjabgsSDr+u28H3ZYQpA2K75c5cFf/P4zCF4a3Vm5nfqqO1E6b//qxfVzvr/fPxxWeU69c/H+lJ7vn3w/UuX+9Piwtwl9sffzcgKhMyNfAVLD+gDAIEDQjmfRkZ74/r85L7xJ//gTNhs/OrS3OZm4+DBA/mcZnVb4+VBwMNSJteu3R7Kp6YnxjQATx47wSG42W5xuNcrPCgDDDrUowDp00dJFLdur6gk6iwuAl7JVCrd5bXqev3Tpduh6Zsxt7B0R4ARxyiHICFkZeVzIEj5XP5rW158X3qxCGUXMK2vnJ+a9lxirKyG3ebYQwdurlf9eiejcpX+ih0Gl379yVSfPiqnIEMbm20f4RDzAHKBH0IeA+5BdyZAoxwWPABAsb/85B8Cs9q6eiWA3k/fee/9O7VnJ09UylgIKXC95ZoxnldiwjWa7e//9d/tmToxevAIQKjXqN27+/kNGZBIAIIPQAfjjKrDoOXTQOpLTx09/MjzLz4MMq3Va51aM8O500fGZAHSkHUMa2zf/tHpoxHkIwYQYZiDgLuvo8FWV37vQV5xgQ+IkY0AjFIm1TcJGNNSM48+Ol3SwQiuhtaa01LL6ACKJcS3iItL5Q2PUcgHQSRAACFLMi0RDsnvtkT7kgHa0c3tVFUAAgFjVZYBYwCCdLF/YGTMtJxed4UxiNBmABykAC0LJaXruKqqMkbTqRQCALEYxIyDd9VO0g8ncigx1+12v2Rwzzay1115Qe8fABL6W7sUlx8c7vikvrFh2IEVC5uxtLjpza9sNP1AzWZb7U3PdQWeiwgReRgTL6a9jZHn+URX7YSu67vzgG2Z39mscrIYga0pFJlC4Maxli1ohb63Ll2qNjpOLKx33KYfB4S5poFbrQOj/fWVz370o38Z2X/g6T86WxkZjvww+cTkuyGEcRwnojFp53s32Q4puFuwUhBwIQRMYGIQg5ZjDCDDfu8tmwQX35979+rC0lrTpzCf0dOyqAh8t1Or7J+efPj3aq2uIgspRUJY+rMX/kLT08nMdAuJnknQ7Xbv+uCrkqFHKAaUizHgwoA6PhNlObabnuMXi6nvPfXEt7515uMbN69cvVavbcaURr5n+eHwxKSS0njHxwIOwxDGnBeEadirUUk4OI5jjBFCEim2OwrwCx9QSgkhEpYQEHutEkQQxrKA11Zu15eXMD+QzWaLIposCHZZTROnY/gNw3ziqe/uPTi10jKNrlWcGFUkQc+WGu3O22//XJblSqUyPT2dHBMkzf7uPNhGwrHHgJcczwOMSoHg2L5h21fe/a+N9949dPj5wGoT31Uiu08CrgiwLHJZPVMsQp6HmI/intbwvGCgkr6zVpUkaXx8HADwwQcfuK578uTJTCaTCLIv10K0pbAYABFlMYSEoTsbDdcPs6JC/chCdN1sDBb78uXRi7fqbm3JaizyWXUD5VyY60+l7cD63g9+ePLpPw+wpgg8FwSRH2ZyRYgEyMDU1FQ2V+g6/sT+Q1jWFhaXQtIz77qurut3GWz7pCdutpSaLMuWYwdB4DgO5tHExETvzCGMAEIXP1wjcaZTbaiRJxCbgPC5v/lbM13udruyLPf19Y1OTKiqOrl3XzqdFgTB9/1ms0kIyWQynucRQubm5prNpizLjUYDJZLqC0XXY0Bpj4Gmaevr6wghTZVJEPqut3qnenxm5gc//KdL8/WFT2qR4Zt3VmToRdSrmVZmZAIBpmkaAyiTzUeUJYstl8sNDAyEYTgyMmJZVrlcJoTcuHHjzTffhBBSSlFSK5KQUNqTi1EUxXEsSRLisWkaVtfstlqhHzQaTU5UQsb5EVn85GbHcOv1rusRhUfXZt8yF/5bUZRSqeSHkZ7ND4+NA8SlUqlv7J1YW1ujlObzecMwcrlccQvNZrNer4ui2GOwsyRspyFCqFAsmqZpmYbd6fqO6/qh6QdXfnVDkroIk+XV9UjOtdxoqFj4ZiWz+pN/bbWbgiCEEZUU9cj0CVlJ5XI5UeSXlpYKhQJjLJvNtlotjLGmaZlM5ty5c738o1tR2GYAIYyiKAiCpHRQShRRCAOvaxiI4weHxw6dmIECk1SJRDHDspzNF/oKI3n9yGCBRz2dzwtCEDFVS8tqKp1Ot1qdkZGRcrnM83xPXalqu92mlAZBUK1We6dJcRxvb1YJgziOwzDsVU1V6R0Hua5jdWWBz+VyEIt9Q8P7jj3mh0Je1ZDX7StoSBNv2c7od56ZmpryfT+dzmh6JiBRrqBLEg58d2BgIJnWcZxSqaQoSjqdFkXx+PHjvViDLw7fEomfFPDEMSLPSZJEQ2K0O1vHehBy3KHpo6cef4lEMkdilbk8dImA8PDetpDnJenmzZthGOq6brt+T7h5xLZtAEA6nUII6brebDZzuZzruoqiHDhwwHXd3sEawJzluX5EIIaO79i2EYau51kgiBU5E0LJ8olldlIiBBE1u/7+06eO/+lLP79+w+tspkNYq6KJ6cdyY+N3ag0oigwxRcb5jNxjEHqtrqHpaRIRAQMWeSJmzXo1m9OPnTg+NjYmCML/AbheZtJ71mxwAAAAAElFTkSuQmCC" alt="User avatar" /></div>
+      </div>
+    </header>
+  </div>
+
   <!-- Workspace -->
   <div class="workspace">
     <header class="topbar">
@@ -5903,6 +6006,10 @@
         <span class="current">Overview</span>
       </div>
       <div class="top-actions">
+        <div class="layout-switch" role="group" aria-label="Gaya layout">
+          <button class="layout-btn is-active" type="button" data-layout="top" aria-pressed="true" title="Header atas"><i class="ph-fill ph-rows"></i><span>Atas</span></button>
+          <button class="layout-btn" type="button" data-layout="side" aria-pressed="false" title="Header samping"><i class="ph-fill ph-sidebar-simple"></i><span>Samping</span></button>
+        </div>
         <label class="search search--wide" role="search">
           <i class="ph-fill ph-magnifying-glass"></i>
           <input id="q" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
@@ -6437,7 +6544,7 @@ document.addEventListener('change', ev => {
   const g = ev.target.closest('[data-gs]'); if (g) { if (g.checked) S.hide.delete(g.dataset.gs); else S.hide.add(g.dataset.gs); renderEgo(); return; }
   if (ev.target.id === 'g-lbl') { S.lblCat = ev.target.checked; renderEgo(); }
 });
-$('q').addEventListener('keydown', e => { if (e.key === 'Enter') location.href = './katalog-topnav.html?q=' + encodeURIComponent(e.target.value); });
+['q', 'q-top'].forEach(id => { const el = $(id); if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = './katalog-topnav.html?q=' + encodeURIComponent(e.target.value); }); });
 kpis();
 renderEgo();
 if (location.hash === '#graph') $('graph-sec').scrollIntoView();
@@ -6484,6 +6591,23 @@ if (location.hash === '#graph') $('graph-sec').scrollIntoView();
       if (icon) icon.className = 'ph-fill ph-download-simple';
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.layout-btn[data-layout]');
+  function applyLayout(l) {
+    l = l === 'side' ? 'side' : 'top';
+    document.documentElement.dataset.layout = l;
+    btns.forEach(function (b) {
+      var on = b.dataset.layout === l;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    try { localStorage.setItem('katalog-layout', l); } catch (e) {}
+  }
+  applyLayout(document.documentElement.dataset.layout || 'top');
+  btns.forEach(function (b) { b.addEventListener('click', function () { applyLayout(b.dataset.layout); }); });
 })();
 </script>
 </body>
