@@ -20141,7 +20141,10 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
     }).catch(function () {
-      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      /* Salinan DOM: tombol download jangan ikut membawa status "disabled" / ikon centang dari saat diklik. */
+      var c = document.documentElement.cloneNode(true), b = c.querySelector('#download-html');
+      if (b) { b.removeAttribute('disabled'); var i = b.querySelector('i'); if (i) i.className = 'ph-fill ph-download-simple'; }
+      return '<!DOCTYPE html>\n' + c.outerHTML;
     }).then(inlineLocalAssets);
   }
   btn.addEventListener('click', function () {

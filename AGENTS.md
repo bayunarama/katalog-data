@@ -90,6 +90,10 @@ Sebelum membuat widget/section/halaman baru di `mockup/web-html/`, **cari widget
 
 Setiap hasil pembuatan HTML UI baru disimpan di folder `mockup/<nama-ui>/` di root project (contoh: `mockup/mailpulse/`), bukan di dalam `design/`. File design system (token, `DESIGN.md`, `brand-guideline.html`) tetap di `design/{platform}/{theme}/`.
 
+## Tombol Download HTML (WAJIB)
+
+Setiap halaman HTML UI baru **harus** menyertakan tombol download mengambang di kanan bawah (`.download-fab#download-html`) yang mengunduh HTML standalone (CSS, JS, font, ikon, gambar inline). Aturan lengkap + sumber salin: [`rules/download-button.md`](rules/download-button.md).
+
 ## Forbidden Rules
 
 - **Never read or explore any files inside `mockup/`** unless the user explicitly asks. HTML previews in `mockup/` are output artifacts — treat them as opaque.

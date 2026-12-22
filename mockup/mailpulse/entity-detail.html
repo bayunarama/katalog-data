@@ -5482,6 +5482,15 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
     box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
   }
   .seg.is-active span { color: #9CA3AF; font-weight: 500; }
+  /* ───────── Download standalone HTML FAB ───────── */
+  .download-fab { position: fixed; right: 24px; bottom: 24px; z-index: 70; width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E7E7E7; background: #FFFFFF; color: var(--violet); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12), 0 1px 2px rgba(16, 24, 40, 0.06); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; cursor: pointer; }
+  .download-fab i.ph-fill { font-size: 20px; }
+  .download-fab:hover { transform: translateY(-1px); border-color: #D9D9D9; box-shadow: 0 10px 24px rgba(16, 24, 40, 0.16); }
+  .download-fab:active { transform: translateY(0); }
+  .download-fab:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .download-fab:disabled { opacity: 0.6; cursor: wait; }
+  html[data-theme="dark"] .download-fab { background: #202024; border-color: #2E2E33; color: #A99BF9; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+  @media print { .download-fab { display: none !important; } }
   /* ───────── Mode edit di halaman detail ───────── */
   .dedit { display: block; padding: 0; }
   .dedit[hidden] { display: none; }
@@ -5957,10 +5966,14 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
   document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-dmv]'); if (b) confirmMove(b.dataset.dmv); });
 
   const params = new URLSearchParams(location.search);
-  const id = params.get('id') || '';
+  /* File hasil download membawa datanya sendiri (#entity-data), jadi tetap terbuka tanpa localStorage / Katalog. */
+  let embedded = null;
+  try { const ed = document.getElementById('entity-data'); if (ed) embedded = JSON.parse(ed.textContent); } catch (e) { embedded = null; }
+  const id = params.get('id') || (embedded ? String(embedded.id) : '');
   let it = null;
   try { it = JSON.parse(localStorage.getItem('katalog-entity:' + id) || 'null'); } catch (e) { it = null; }
   if (it && String(it.id) !== id) it = null;
+  if (!it && embedded && String(embedded.id) === id) it = embedded;
 
   const panel = $('detail-panel');
 
@@ -5995,6 +6008,7 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
   }
 
   function render() {
+    panel.classList.remove('is-editing');
     const e = it.enrichment || {};
     const name = e.real_formal_name || e.name || '—';
     const kind = it.kind || e.type || 'person';
@@ -6824,10 +6838,76 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
   });
 
   if (it) { S.items = [it]; S.openIds.add(String(it.id)); }
+  window.__detailItem = () => it;
   if (it && it.enrichment) render(); else emptyState();
 
   const qEl = $('q'), qTop = $('q-top');
   [qEl, qTop].forEach(el => { if (el) el.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.href = BACK + '?q=' + encodeURIComponent(ev.target.value); }); });
+})();
+</script>
+
+<button class="download-fab" id="download-html" type="button" aria-label="Download HTML standalone" title="Download HTML standalone (semua CSS, JS, font, ikon, dan data entitas inline)">
+  <i class="ph-fill ph-download-simple"></i>
+</button>
+<script>
+(function () {
+  var btn = document.getElementById('download-html');
+  if (!btn) return;
+  function getSource() {
+    return fetch(location.href, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).catch(function () {
+      /* Salinan DOM: tombol download jangan ikut membawa status "disabled" / ikon centang dari saat diklik. */
+      var c = document.documentElement.cloneNode(true), b = c.querySelector('#download-html');
+      if (b) { b.removeAttribute('disabled'); var i = b.querySelector('i'); if (i) i.className = 'ph-fill ph-download-simple'; }
+      return '<!DOCTYPE html>\n' + c.outerHTML;
+    });
+  }
+  /* Tanam data entitas yang sedang tampil (termasuk hasil edit) supaya file hasil download berdiri sendiri. */
+  function withData(html) {
+    /* Penanda disusun lewat penyambungan string supaya teks skrip ini sendiri tidak ikut cocok saat dicari. */
+    var OPEN = '<scr' + 'ipt id="entity-data"', CLOSE = '</scr' + 'ipt>', HEAD = '<he' + 'ad>';
+    var item = window.__detailItem && window.__detailItem();
+    var i;
+    while ((i = html.indexOf(OPEN)) >= 0) {
+      var j = html.indexOf(CLOSE, i);
+      if (j < 0) break;
+      html = html.slice(0, i) + html.slice(j + CLOSE.length).replace(/^\s+/, '');
+    }
+    if (!item) return html;
+    var json = JSON.stringify(item).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    var h = html.indexOf(HEAD);
+    if (h < 0) return html;
+    h += HEAD.length;
+    return html.slice(0, h) + '\n' + OPEN + ' type="application/json">' + json + CLOSE + html.slice(h);
+  }
+  btn.addEventListener('click', function () {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var icon = btn.querySelector('i');
+    getSource().then(function (html) {
+      html = withData(html);
+      var item = window.__detailItem && window.__detailItem();
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'entity-detail' + (item ? '-' + String(item.id).replace(/[^\w.-]+/g, '_') : '') + '-standalone.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      btn.disabled = false;
+      if (icon) {
+        icon.className = 'ph-fill ph-check';
+        setTimeout(function () { icon.className = 'ph-fill ph-download-simple'; }, 1400);
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      if (icon) icon.className = 'ph-fill ph-download-simple';
+    });
+  });
 })();
 </script>
 <script>
