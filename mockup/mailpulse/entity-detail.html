@@ -4844,6 +4844,7 @@
     font-weight: 400;
   }
   .search i.ph-fill { width: 14px; height: 14px; flex: none; }
+  .search .gs-ico { display: block; width: 14px; height: 14px; flex: none; }
   .icon-square {
     width: 28px;
     height: 28px;
@@ -4958,6 +4959,7 @@
   .topnav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
   .topnav .search { height: 34px; width: 200px; border-radius: 10px; padding: 0 12px; gap: 8px; }
   .topnav .search i.ph-fill { font-size: 15px; color: #6B7280; }
+  .topnav .search .gs-ico { width: 15px; height: 15px; color: #6B7280; }
   .topnav .search input { font-size: 12.5px; }
   .topnav .icon-square { width: 34px; height: 34px; border-radius: 10px; }
   .topnav .icon-square i.ph-fill { font-size: 16px; }
@@ -5575,7 +5577,7 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
         <button class="layout-btn" type="button" data-layout="side" aria-pressed="false" title="Header samping"><i class="ph-fill ph-sidebar-simple"></i><span>Samping</span></button>
         </div>
         <label class="search" role="search">
-          <i class="ph-fill ph-magnifying-glass"></i>
+          <svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q-top" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
         </label>
         <button class="icon-square" type="button" data-theme-toggle aria-label="Ubah tema terang/gelap" title="Ubah tema" aria-pressed="false">
@@ -5605,7 +5607,7 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
         </div>
 
         <label class="search search--wide" role="search">
-          <i class="ph-fill ph-magnifying-glass"></i>
+          <svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
         </label>
         <button class="icon-square" type="button" data-theme-toggle aria-label="Ubah tema terang/gelap" title="Ubah tema" aria-pressed="false">
@@ -5914,8 +5916,8 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
      langsung ditampilkan, lalu diantrekan ke Katalog (diterapkan saat Katalog dimuat). */
   function actionsHTML(it) {
     let t;
-    if (it.tier === 'bronze') t = '<button class="btn btn-dark" type="button" data-dmv="silver">Naikkan ke Silver</button>';
-    else if (it.tier === 'silver') t = '<button class="btn btn-outline" type="button" data-dmv="bronze">Turunkan ke Bronze</button><button class="btn btn-dark" type="button" data-dmv="gold">Validasi ke Gold</button>';
+    if (it.tier === 'bronze') t = it.inS ? `<a class="btn btn-dark" href="${BACK}?open=${encodeURIComponent(it.inS)}">Lihat di Silver</a>` : '<button class="btn btn-dark" type="button" data-dpromote>Naikkan ke Silver</button>';
+    else if (it.tier === 'silver') t = '<button class="btn btn-dark" type="button" data-dmv="gold">Validasi ke Gold</button>';
     else t = '<button class="btn btn-outline" type="button" data-dmv="silver">Cabut validasi</button>';
     return `<button class="btn btn-outline" type="button" data-detedit>Edit</button>${t}`;
   }
@@ -5963,7 +5965,11 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
     const b = document.querySelector('.dhero-acts [data-dmv]') || document.querySelector('.dhero-acts .btn'); if (b) b.focus({ preventScroll: true });
     toast(`${(n.enrichment || {}).name || 'Entitas'} dipindah ke ${TIERS[to].l}`);
   }
-  document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-dmv]'); if (b) confirmMove(b.dataset.dmv); });
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-dmv]'); if (b) confirmMove(b.dataset.dmv);
+    /* Bronze ke Silver = salin. Katalog menampilkan tinjauan (nama sudah ada di Silver? Add to existing / Create new / Later) sebelum menyalin. */
+    if (ev.target.closest && ev.target.closest('[data-dpromote]')) location.href = BACK + '?promote=' + encodeURIComponent(id);
+  });
 
   const params = new URLSearchParams(location.search);
   /* File hasil download membawa datanya sendiri (#entity-data), jadi tetap terbuka tanpa localStorage / Katalog. */
@@ -6018,15 +6024,15 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
     document.title = name + ' — Detail entitas';
     $('crumb-name').textContent = name;
     const g = groupsOf(it);
-    const sub = [e.known_as ? 'dikenal sebagai ' + e.known_as : '', kind, it.id].filter(Boolean).join(' · ');
-    panel.innerHTML = `<a class="btn btn-outline dback" href="${BACK}?open=${encodeURIComponent(it.id)}"><i class="ph-fill ph-caret-left"></i>Kembali ke Katalog</a>
+    const sub = [e.known_as ? 'dikenal sebagai ' + e.known_as : '', kind, it.from || it.id].filter(Boolean).join(' · ');
+    panel.innerHTML = `<a class="btn btn-outline dback" href="${BACK}?tier=${encodeURIComponent(it.tier)}&focus=${encodeURIComponent(it.id)}"><i class="ph-fill ph-caret-left"></i>Kembali ke Katalog</a>
       <section class="dhero">
         <span class="row-icon tile-${tile}"><i class="ph-fill ph-${icon}"></i></span>
         <div class="dhero-text"><div class="dhero-title"><h1>${esc(name)}</h1><span class="status status--${tier}"><i></i>${esc(tierLbl)}</span></div><p>${esc(sub)}</p></div>
         <div class="dhero-right">${it.updated_at ? `<div class="dhero-meta"><span class="dhero-upd">diubah ${esc(it.updated_at)}</span></div>` : ''}
           <div class="dhero-acts">${actionsHTML(it)}</div></div>
       </section>
-      <div id="dread"><div class="didbar" id="didbar"><div class="didbar-l"><a class="btn btn-outline dtabs-back" href="${BACK}?open=${encodeURIComponent(it.id)}" aria-label="Kembali ke Katalog" title="Kembali ke Katalog"><i class="ph-fill ph-arrow-left"></i></a><div class="dtabs-id" aria-hidden="true"><span class="row-icon tile-${tile}"><i class="ph-fill ph-${icon}"></i></span><span class="dtabs-name">${esc(name)}</span><span class="status status--${tier}"><i></i>${esc(tierLbl)}</span></div></div><div class="dtabs-acts">${actionsHTML(it)}</div></div><div class="dtabs-wrap"><div class="dtabs"><nav class="acc-tabs dtabs-nav" aria-label="Bagian detail">${g.defs.map(([k, l], i) =>
+      <div id="dread"><div class="didbar" id="didbar"><div class="didbar-l"><a class="btn btn-outline dtabs-back" href="${BACK}?tier=${encodeURIComponent(it.tier)}&focus=${encodeURIComponent(it.id)}" aria-label="Kembali ke Katalog" title="Kembali ke Katalog"><i class="ph-fill ph-arrow-left"></i></a><div class="dtabs-id" aria-hidden="true"><span class="row-icon tile-${tile}"><i class="ph-fill ph-${icon}"></i></span><span class="dtabs-name">${esc(name)}</span><span class="status status--${tier}"><i></i>${esc(tierLbl)}</span></div></div><div class="dtabs-acts">${actionsHTML(it)}</div></div><div class="dtabs-wrap"><div class="dtabs"><nav class="acc-tabs dtabs-nav" aria-label="Bagian detail">${g.defs.map(([k, l], i) =>
         `<a class="acc-tab" href="#g-${k}" data-g="${k}" aria-current="${i === 0}">${esc(l)}${g.counts[k] ? `<span class="acc-tab-n">${esc(g.counts[k])}</span>` : ''}</a>`).join('')}</nav></div></div>
       <div class="dbody">${g.defs.map(([k, l]) =>
         `<section class="grp" id="g-${k}" aria-labelledby="gh-${k}"><h2 class="grp-h" id="gh-${k}">${esc(l)}${g.counts[k] ? `<span class="grp-n">${esc(g.counts[k])}</span>` : ''}</h2><div class="grp-body">${g.groups[k].join('')}</div></section>`).join('')}</div></div>
@@ -6840,6 +6846,7 @@ html[data-theme="dark"] .dlg p { color: #A1A1AA; }
   if (it) { S.items = [it]; S.openIds.add(String(it.id)); }
   window.__detailItem = () => it;
   if (it && it.enrichment) render(); else emptyState();
+  if (it && it.enrichment && params.get('action') === 'edit') { const eb = document.querySelector('[data-detedit]'); if (eb) eb.click(); }   // tautan lama "edit" dari Katalog
 
   const qEl = $('q'), qTop = $('q-top');
   [qEl, qTop].forEach(el => { if (el) el.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.href = BACK + '?q=' + encodeURIComponent(ev.target.value); }); });

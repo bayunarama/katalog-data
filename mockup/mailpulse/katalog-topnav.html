@@ -5049,11 +5049,11 @@
 
   /* List header */
   .list-head {
-    height: 68px;
-    padding: 15px 16px 0;
+    padding: 15px 16px 2px;
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
   .list-title {
     margin: 0;
@@ -5071,12 +5071,13 @@
     letter-spacing: -0.005em;
     color: #6B7280;
   }
+  .list-actions { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .list-controls {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 9px;
-    flex: none;
-    margin-top: 5px;
+    width: 100%;
   }
   .segmented {
     height: 29px;
@@ -5378,8 +5379,11 @@
     .trigger-col, .steps-col, .metrics, .status-col { flex: none; }
     .template-row { height: auto; padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
     .template-right { margin-left: 0; flex-wrap: wrap; }
-    .list-head { height: auto; flex-direction: column; gap: 12px; padding-bottom: 12px; }
-    .list-controls { margin-top: 0; flex-wrap: wrap; }
+    .list-controls { flex-wrap: wrap; justify-content: flex-start; }
+    .list-actions { flex-wrap: wrap; width: 100%; }
+    .list-controls .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .list-controls .segmented::-webkit-scrollbar { display: none; }
+    .list-controls .seg { flex: none; }
   }
 
   /* Phosphor Fill icon sizing + colors */
@@ -5711,6 +5715,7 @@
   .panel { min-height: calc(100vh - 124px); }
   .list-search { width: 200px; height: 29px; padding: 0 10px; border-radius: 10px; gap: 6px; flex: none; }
   .list-search i.ph-fill { font-size: 14px; color: #6B7280; flex: none; }
+  .list-search .gs-ico { width: 15px; height: 15px; flex: none; color: #6B7280; }
   .list-search input { font-size: 12px; }
   .kpi[data-tier] { cursor: pointer; text-align: left; transition: background 0.15s, box-shadow 0.15s; }
   .kpi[data-tier]:hover { background: #FAFAFA; }
@@ -5837,6 +5842,7 @@
   html[data-theme="dark"] .hb .t { background: #27272A; }
   html[data-theme="dark"] .hb .n { color: #F4F4F5; }
   html[data-theme="dark"] .list-search i.ph-fill { color: #A1A1AA; }
+  html[data-theme="dark"] .list-search .gs-ico { color: #A1A1AA; }
   html[data-theme="dark"] .search input { color: #F4F4F5; }
   html[data-theme="dark"] .search input::placeholder { color: #71717A; }
   html[data-theme="dark"] .icon-square { color: #A1A1AA; }
@@ -5912,6 +5918,521 @@
   html[data-layout="side"] .topbar { display: flex; }
   html[data-layout="side"] .workspace { padding: 24px 32px 40px 0; min-width: 0; }
   html[data-layout="side"] .panel { min-height: calc(100vh - 111px); }
+
+  /* ───────── Topbar sticky (layout samping): header tetap di posisinya saat scroll ───────── */
+  html[data-layout="side"] { --ws-pr: 32px; --tb-h: 60px; }
+  html[data-layout="side"] .panel { min-height: calc(100vh - 100px); }
+  @media (min-width: 861px) { html[data-layout="side"] .workspace { padding-top: 0 !important; } }   /* menang atas padding workspace di media query berikutnya */
+  html[data-layout="side"] .topbar {
+    position: sticky; top: 0; z-index: 24;
+    height: var(--tb-h); margin: 0 calc(-1 * var(--ws-pr)) 0 0; padding: 0 var(--ws-pr) 0 19px;
+    background: var(--canvas); background: color-mix(in srgb, var(--canvas) 97%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  /* Panel meluncur di bawah header: tepi atasnya tetap tampil membulat (sudut 12px + garis tepi), bukan terpotong lurus.
+     Muncul begitu panel mulai masuk di bawah header (scroll >= 1px; topbar tanpa margin bawah). */
+  html[data-layout="side"] .topbar::after {
+    content: ''; display: none; position: absolute; left: 0; right: var(--ws-pr); top: 100%; height: 12px; pointer-events: none;
+    background:
+      radial-gradient(circle at 12px 12px, transparent 11px, var(--line) 11px, var(--line) 12px, var(--canvas) 12.5px) left top / 12px 12px no-repeat,
+      radial-gradient(circle at 0 12px, transparent 11px, var(--line) 11px, var(--line) 12px, var(--canvas) 12.5px) right top / 12px 12px no-repeat,
+      linear-gradient(var(--line), var(--line)) 12px 0 / calc(100% - 24px) 1px no-repeat;
+  }
+  html[data-layout="side"] .topbar.is-scrolled::after { display: block; }
+
+  /* ───────── Pencarian umum (modal): semua tier ───────── */
+  .gs-trigger {
+    height: 29px; width: 200px; padding: 0 7px 0 12px; flex: none;
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    border: 1px solid #ECECEC; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    color: #6B7280; font-size: 12px; font-weight: 400; letter-spacing: -0.005em; text-align: left;
+  }
+  .gs-trigger:hover { border-color: #DADADA; color: #18181B; }
+  .gs-trigger:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .gs-ico { display: block; flex: none; }
+  .gs-trigger .gs-ico { width: 15px; height: 15px; }
+  .gs-trigger .gs-ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gs-kbd { font-family: inherit; font-size: 10.5px; font-weight: 500; line-height: 1; padding: 3px 5px; border: 1px solid #E7E7E7; border-radius: 5px; background: #FAFAFA; color: #9CA3AF; flex: none; }
+  @media (max-width: 1100px) { .gs-trigger { width: 150px; } .gs-trigger .gs-kbd { display: none; } }
+  @media (max-width: 560px) { .topnav .layout-switch { display: none; } }   /* di layar sempit layout samping tidak dipakai; beri ruang untuk ikon cari */
+  @media (max-width: 860px) { .gs-trigger { width: 32px; height: 32px; padding: 0; justify-content: center; } .gs-trigger .gs-ph { display: none; } }
+  html[data-theme="dark"] .gs-trigger { background: #1F1F23; border-color: #2E2E33; color: #A1A1AA; box-shadow: none; }
+  html[data-theme="dark"] .gs-trigger:hover { border-color: #3A3A40; color: #F4F4F5; }
+  html[data-theme="dark"] .gs-kbd { background: #27272A; border-color: #3A3A40; color: #A1A1AA; }
+
+  dialog.gs { border: 0; padding: 0; width: min(720px, calc(100% - 24px)); max-height: min(640px, 78vh); margin: 11vh auto auto; border-radius: 16px; overflow: hidden; color: var(--ink); background: #FFFFFF; box-shadow: 0 24px 60px rgba(24, 24, 27, 0.28), 0 0 0 1px rgba(24, 24, 27, 0.06); }
+  dialog.gs[open] { display: flex; flex-direction: column; animation: gs-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  dialog.gs::backdrop { background: rgba(24, 24, 27, 0.38); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  @keyframes gs-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog.gs[open] { animation: none; } }
+  .gs-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--row-line); flex: none; }
+  .gs-head > .gs-ico { width: 19px; height: 19px; color: var(--muted-2); }
+  .gs-q { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); padding: 4px 0; }
+  .gs-q::placeholder { color: var(--muted-2); }
+  .gs-q::-webkit-search-cancel-button { display: none; }
+  .gs-x { flex: none; cursor: pointer; }
+  .gs-chip { height: 26px; padding: 0 9px; border: 1px solid var(--row-line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .gs-chip b { font-weight: 500; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+  .gs-chip:hover { color: var(--ink); border-color: #DADADA; }
+  .gs-chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .gs-chip.is-on b { color: inherit; opacity: 0.7; }
+  .gs-chip:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+  .gs-body { flex: 1; min-height: 120px; overflow-y: auto; padding: 6px 8px 8px; overscroll-behavior: contain; }
+  .gs-grp { display: flex; align-items: center; gap: 8px; padding: 10px 8px 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted-2); }
+  .gs-grp em { font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .gs-item { display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 10px; cursor: pointer; }
+  .gs-item.is-active { background: var(--well); }
+  .gs-ic { width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 17px; }
+  .gs-ic--person { background: var(--violet-soft); color: var(--violet); }
+  .gs-ic--organization { background: var(--blue-soft); color: var(--blue); }
+  .gs-ic--location { background: var(--orange-soft); color: var(--orange); }
+  .gs-main { flex: 1; min-width: 0; }
+  .gs-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-sub { margin-top: 2px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .gs-sub > span { overflow: hidden; text-overflow: ellipsis; }
+  .gs-sub .gs-al { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; background: var(--violet-soft); color: var(--violet); font-weight: 500; flex: none; max-width: 60%; }
+  .gs-sub .gs-al i { font-size: 10px; }
+  .gs-name mark, .gs-sub mark { background: rgba(111, 74, 249, 0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .gs-tier { flex: none; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .gs-tier::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .gs-tier--gold { background: #FFF5D6; color: #B7791F; }
+  .gs-tier--silver { background: #EEF0F3; color: #6B7280; }
+  .gs-tier--bronze { background: #FDEBDD; color: #C2610C; }
+  .gs-det { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; color: var(--muted-2); cursor: pointer; background: none; }
+  .gs-item:hover .gs-det, .gs-item.is-active .gs-det { border-color: var(--row-line); background: var(--panel); color: var(--ink-soft); }
+  .gs-det:hover { color: var(--violet) !important; }
+  .gs-more { width: 100%; text-align: left; padding: 7px 8px 7px 51px; border-radius: 10px; font-size: 12px; font-weight: 500; color: var(--violet); cursor: pointer; display: block; }
+  .gs-more:hover, .gs-more.is-active { background: var(--well); }
+  .gs-empty { padding: 34px 16px 30px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .gs-empty i { display: block; font-size: 26px; color: var(--muted-2); margin-bottom: 8px; }
+  .gs-empty .gs-ico { width: 28px; height: 28px; color: var(--muted-2); margin: 0 auto 8px; }
+  .gs-empty strong { color: var(--ink); font-weight: 600; }
+  .gs-recent { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 8px 8px; }
+  .gs-recent .gs-chip { height: 28px; }
+  .gs-note { padding: 8px 10px 4px; font-size: 11.5px; color: var(--muted-2); line-height: 1.45; }
+  @media (max-width: 560px) { dialog.gs { margin-top: 8px; max-height: calc(100vh - 16px); } }
+  html[data-theme="dark"] dialog.gs { background: #1F1F23; box-shadow: 0 0 0 1px #2E2E33, 0 24px 60px rgba(0, 0, 0, 0.6); }
+  html[data-theme="dark"] dialog.gs::backdrop { background: rgba(0, 0, 0, 0.6); }
+  html[data-theme="dark"] .gs-head { border-color: #2E2E33; }
+  html[data-theme="dark"] .gs-chip { border-color: #2E2E33; }
+  html[data-theme="dark"] .gs-chip.is-on { background: #F4F4F5; border-color: #F4F4F5; color: #18181B; }
+  html[data-theme="dark"] .gs-item.is-active, html[data-theme="dark"] .gs-more:hover, html[data-theme="dark"] .gs-more.is-active { background: #27272A; }
+  html[data-theme="dark"] .gs-ic--person { background: #2A2350; color: #A99BF9; }
+  html[data-theme="dark"] .gs-ic--organization { background: #1C2A3E; color: #7DB3FB; }
+  html[data-theme="dark"] .gs-ic--location { background: #3A2A1C; color: #FBA84A; }
+  html[data-theme="dark"] .gs-tier--gold { background: #3A3015; color: #F2C14E; }
+  html[data-theme="dark"] .gs-tier--silver { background: #2A2B30; color: #A1A1AA; }
+  html[data-theme="dark"] .gs-tier--bronze { background: #3A2A1C; color: #FBA84A; }
+  html[data-theme="dark"] .gs-name mark, html[data-theme="dark"] .gs-sub mark { background: rgba(142, 123, 247, 0.3); }
+  html[data-theme="dark"] .gs-sub .gs-al { background: #2A2350; color: #A99BF9; }
+  html[data-theme="dark"] .gs-item.is-active .gs-det { background: #1F1F23; border-color: #2E2E33; }
+
+  /* ───────── Katalog: daftar kartu 3 kolom (klik kartu = buka halaman detail) ───────── */
+  .rows-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .rows-inner > .empty { grid-column: 1 / -1; }
+  .rows-inner { margin-top: 10px; }
+  .ecard { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 15px 13px; border: 1px solid var(--row-line); border-radius: 12px; background: var(--panel); color: inherit; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .ecard:hover { border-color: #CBC0FB; box-shadow: 0 4px 14px rgba(24, 24, 27, 0.06); }
+  .ecard:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ecard-top { display: flex; align-items: flex-start; gap: 10px; }
+  .ecard-top .row-icon { margin-right: 0; }
+  .ecard-id { flex: 1; min-width: 0; }
+  .ecard-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 19px; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ecard-sub { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ecard-top .status { flex: none; }
+  .ecard-tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; min-height: 24px; }
+  .ecard-tags .alias-tag { max-width: 100%; padding: 0 9px; }
+  .ecard-none { font-size: 12px; color: var(--muted-2); line-height: 24px; }
+  .ecard-foot { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--row-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ecard-alias { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .ecard-metrics { display: grid; grid-template-columns: repeat(3, auto); column-gap: 14px; flex: none; }
+  .ecard-metrics .metric-value { max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[data-theme="dark"] .ecard:hover { border-color: #4A4378; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+  @media (max-width: 1180px) { .rows-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .rows-inner { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .ecard { transition: none; } }
+  .ecard { position: relative; }
+  .ecard-link { color: inherit; text-decoration: none; }
+  .ecard-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }   /* seluruh kartu bisa diklik */
+  .ecard-link:focus-visible { outline: none; }
+  .ecard:has(.ecard-link:focus-visible) { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ecard-sel { position: absolute; left: 15px; top: 14px; width: 35px; height: 35px; z-index: 2; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--panel); border: 1px solid var(--row-line); opacity: 0; cursor: pointer; transition: opacity 0.15s ease; }
+  .ecard-sel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ecard-box { width: 18px; height: 18px; border: 1.5px solid #B4B4BC; border-radius: 5px; background: var(--panel); display: inline-flex; align-items: center; justify-content: center; color: transparent; font-size: 11px; pointer-events: none; }
+  .ecard-sel input:checked + .ecard-box { background: var(--violet); border-color: var(--violet); color: #FFFFFF; }
+  .ecard-sel input:focus-visible + .ecard-box { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ecard:hover .ecard-sel, .ecard:focus-within .ecard-sel, .ecard.is-selected .ecard-sel, .rows-inner.is-selecting .ecard-sel { opacity: 1; }
+  @media (hover: none) { .ecard-sel { opacity: 1; } }   /* layar sentuh tidak punya hover: kotak pilih selalu terlihat */
+  .ecard.is-selected { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); background: #FBFAFF; }
+  .rows-inner.is-selecting .ecard { cursor: pointer; }
+  .sort-btn.is-on { border-color: var(--violet); color: var(--violet); }
+  html[data-theme="dark"] .ecard-box { border-color: #52525B; }
+  html[data-theme="dark"] .ecard.is-selected { background: #1D1A2E; }
+  html[data-theme="dark"] .sort-btn.is-on { border-color: var(--violet); color: var(--violet); }
+
+  .selbar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 55; max-width: calc(100% - 110px); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 8px 8px 16px; border-radius: 16px; background: #18181B; color: #FFFFFF; font-size: 13px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); animation: selbar-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .selbar[hidden] { display: none; }
+  @keyframes selbar-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .selbar-count { margin-right: 4px; white-space: nowrap; }
+  .selbar-count b { font-weight: 700; }
+  .selbar-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); margin: 0 2px; }
+  .selbar-btn { height: 32px; padding: 0 11px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #FFFFFF; background: rgba(255, 255, 255, 0.1); cursor: pointer; white-space: nowrap; }
+  .selbar-btn:hover { background: rgba(255, 255, 255, 0.18); }
+  .selbar-btn:focus-visible { outline: 2px solid #C4B8FD; outline-offset: 1px; }
+  .selbar-btn i { font-size: 13px; }
+  .selbar-btn--link { background: transparent; color: #C4B8FD; font-weight: 500; }
+  .selbar-btn--danger { background: #DC2626; }
+  .selbar-btn--danger:hover { background: #B91C1C; }
+  .selbar-x { width: 32px; padding: 0; justify-content: center; background: transparent; }
+  html[data-theme="dark"] .selbar { background: #2A2A2E; box-shadow: 0 0 0 1px #3A3A40, 0 10px 30px rgba(0, 0, 0, 0.5); }
+  .undo-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 56; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; border-radius: 999px; background: #18181B; color: #FFFFFF; font-size: 12.5px; font-weight: 500; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); max-width: calc(100% - 110px); animation: selbar-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .undo-toast[hidden] { display: none; }
+  /* ───────── Gabung & cek duplikat Bronze, menu ⋮, lonceng ───────── */
+  dialog.dlg-hub { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 40px); padding: 0; overflow: hidden; }
+  dialog.dlg-hub[open] { display: flex; flex-direction: column; }
+  .hb-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 8px; }
+  .hb-h h3 { margin: 0; }
+  .hb-left { font-size: 12.5px; color: #71717A; white-space: nowrap; padding-top: 3px; }
+  .hb-b { padding: 6px 20px 16px; overflow: auto; flex: 1 1 auto; min-height: 0; }
+  #hb-body { display: contents; }
+  .hb-h:has(+ .hb-b > .hb-hint:first-child) { padding-bottom: 0; }
+  .hb-h + .hb-b > .hb-hint:first-child { margin-top: 0; }
+  .hb-hint { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #52525B; }
+  .hb-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid #EDEDED; }
+  .hb-spacer { margin-right: auto; }
+  .hb-lft { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; } .hb-lft:empty { display: none; }
+  /* paginasi daftar katalog */
+  .list-head { scroll-margin-top: 72px; }
+  .pager { margin-top: 12px; padding: 10px 14px 10px 16px; border: 1px solid var(--row-line, #E7E7E7); border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pager[hidden] { display: none; }
+  .pager-l { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-width: 0; }
+  .pager-size { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6B7280; }
+  .pager-size select { height: 29px; padding: 0 26px 0 10px; border: 1px solid #E7E7E7; border-radius: 10px; background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' stroke='%2371717A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center; -webkit-appearance: none; appearance: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .pager-info { font-size: 12.5px; color: #6B7280; }
+  .pager-r { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pg-btn { min-width: 29px; height: 29px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #E7E7E7; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .pg-btn:hover:not(:disabled):not(.is-active) { background: #F4F4F5; }
+  .pg-btn.is-active { background: #18181B; border-color: #18181B; color: #FFFFFF; cursor: default; }
+  .pg-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .pg-btn i { font-size: 12px; }
+  .pg-gap { min-width: 18px; text-align: center; color: #A1A1AA; font-size: 13px; }
+  html[data-theme="dark"] .pager-size select, html[data-theme="dark"] .pg-btn { background-color: #27272A; border-color: #3A3A40; color: #F4F4F5; }
+  html[data-theme="dark"] .pg-btn:hover:not(:disabled):not(.is-active) { background-color: #323237; }
+  html[data-theme="dark"] .pg-btn.is-active { background: #F4F4F5; border-color: #F4F4F5; color: #18181B; }
+  html[data-theme="dark"] .pager { background: var(--panel, #1F1F23); border-color: #3A3A40; }
+  @media (max-width: 560px) { .pager { justify-content: center; } .pager-r { justify-content: center; } }
+  /* daftar kesiapan di baris yang dibuka */
+  .rv-pass { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .rv-pass span { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 8px; border-radius: 999px; background: #F0FDF4; color: #166534; font-size: 12px; font-weight: 500; }
+  .rv-pass span.info { background: #F4F4F5; color: #52525B; }
+  .rv-pass i { font-size: 13px; }
+  ul.rv-todo { list-style: none; margin: 0; padding: 0; width: 100%; border: 1px solid #E5E5E5; border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+  ul.rv-todo > li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; min-height: 48px; padding: 8px 14px; font-size: 12.5px; line-height: 1.4; color: #27272A; }
+  ul.rv-todo > li + li { border-top: 1px solid #F0F0F0; }
+  ul.rv-todo > li > i { font-size: 16px; }
+  ul.rv-todo > li.bad > i { color: #DC2626; } ul.rv-todo > li.warn > i { color: #D97706; } ul.rv-todo > li.ok > i { color: #16A34A; }
+  ul.rv-todo > li > .rv-fx--btn { grid-column: 3; grid-row: 1; padding: 0; justify-self: end; }
+  ul.rv-todo > li > .rv-added { grid-column: 2 / -1; margin: 0 0 4px; padding-top: 2px; }
+  ul.rv-todo .rv-fix { width: 164px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
+  ul.rv-todo .rv-src { max-width: none; width: calc(164px + 6px + 240px); }
+  html[data-theme="dark"] .rv-pass span { background: #14291D; color: #86EFAC; } html[data-theme="dark"] .rv-pass span.info { background: #2A2A2E; color: #D4D4D8; }
+  html[data-theme="dark"] ul.rv-todo { background: #1F1F23; border-color: #3A3A40; } html[data-theme="dark"] ul.rv-todo > li { color: #E4E4E7; } html[data-theme="dark"] ul.rv-todo > li + li { border-color: #2A2A2E; }
+  @media (max-width: 560px) { ul.rv-todo > li { grid-template-columns: 18px minmax(0, 1fr); row-gap: 8px; } ul.rv-todo > li > .rv-fx--btn { grid-column: 2; grid-row: 2; justify-self: start; } ul.rv-todo .rv-src { width: 100%; } }
+  /* modal Data duplikasi */
+  dialog.dlg-hub:has(.dp-scroll) { width: min(860px, calc(100% - 32px)); height: min(720px, calc(100vh - 40px)); }
+  dialog.dlg-hub .dp-sub { margin: 3px 0 0; font-size: 12.5px; color: #71717A; }
+  .dp-close { width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #71717A; font-size: 16px; cursor: pointer; }
+  .dp-close:hover { background: #F4F4F5; color: var(--ink); }
+  .dp-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 20px 14px; flex-wrap: wrap; }
+  .dp-tools .hb-search { margin: 0; flex: 0 1 280px; min-width: 180px; height: 32px; }
+  .dp-tools .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .dp-tools .seg { flex: none; }
+  .dp-scroll { padding-top: 0; padding-bottom: 8px; border-top: 1px solid #EDEDED; }
+  .dp-list { list-style: none; margin: 0; padding: 0; }
+  .dp-row { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 84px 72px; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid #EDEDED; }
+  .dp-row { cursor: pointer; transition: background .12s ease; }
+  .dp-row:hover, .dp-row:focus-visible { background: #FAFAFA; outline: none; }
+  html[data-theme="dark"] .dp-row:hover, html[data-theme="dark"] .dp-row:focus-visible { background: #26262B; }
+  .dp-e { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .hb-av--sm { width: 32px; height: 32px; font-size: 16px; flex: none; }
+  .dp-t { display: grid; min-width: 0; text-align: left; }
+  .dp-t b { font-size: 13px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dp-t small { font-size: 11.5px; color: #71717A; }
+  .dp-sw { color: #A1A1AA; font-size: 15px; display: inline-flex; justify-content: center; }
+  .dp-sc { justify-self: center; text-align: center; padding: 3px 9px; border-radius: 999px; background: #F4F4F5; color: #52525B; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .dp-sc--hi { background: #FEE9E7; color: #B42318; }
+  .dp-sc--al { background: #EEE9FF; color: #5B3FD6; }
+  .dp-ac { display: inline-flex; gap: 6px; justify-content: flex-end; }
+  .dp-b { height: 30px; padding: 0 12px; font-size: 12.5px; }
+  .dp-more { display: flex; margin: 12px auto 8px; }
+  .dp-empty { display: grid; justify-items: center; gap: 6px; padding: 56px 16px; text-align: center; color: #71717A; font-size: 13px; }
+  .dp-empty i { font-size: 30px; color: #A1A1AA; } .dp-empty b { color: var(--ink); font-size: 14px; }
+  .dp-info { font-size: 12.5px; color: #71717A; margin-right: auto; }
+  .hb-spacer + .dp-info { margin-right: 0; } .hb-spacer[hidden] { display: none; }
+  .dp-back { display: inline-flex; align-items: center; gap: 5px; height: 24px; margin: 0 0 4px -6px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #6D4AFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .dp-back:hover { background: #F4F0FF; }
+  html[data-theme="dark"] .dp-scroll { border-color: #2A2A2E; }
+  html[data-theme="dark"] .dp-row { border-color: #2A2A2E; }
+  html[data-theme="dark"] .dp-sc { background: #2A2A2E; color: #D4D4D8; } html[data-theme="dark"] .dp-sc--hi { background: #4A1C18; color: #FCA5A5; } html[data-theme="dark"] .dp-sc--al { background: #2A2350; color: #C4B8FD; }
+  html[data-theme="dark"] .dp-close:hover { background: #2E2E33; } html[data-theme="dark"] .dp-back:hover { background: #2A2350; }
+  @media (max-width: 720px) {
+    .dp-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; padding: 14px 0; }
+    .dp-ac { width: auto; }
+    .dp-sw { display: none; }
+    .dp-e:nth-of-type(1), .dp-e:nth-of-type(2) { grid-column: 1 / -1; }
+    .dp-sc { grid-column: 1; grid-row: 3; justify-self: start; }
+    .dp-ac { grid-column: 2; grid-row: 3; }
+    .dp-tools, .hb-h { padding-left: 14px; padding-right: 14px; } .dp-tools .hb-search { flex-basis: 100%; }
+  }
+  .hb-pill { position: relative; z-index: 2; flex: none; align-self: center; box-sizing: border-box; height: 28px; max-width: calc(100% - 24px); margin: -14px 0; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 9px; border: 1px solid #E5E5E5; border-radius: 999px; background: #FFFFFF; color: #52525B; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb-pill em { display: inline-flex; font-style: normal; font-size: 14px; color: inherit; }
+  .hb-pill.is-hi { color: #B42318; } .hb-pill.is-al { color: #5B3FD6; } .hb-pill.is-llm { color: #1D4ED8; }
+  html[data-theme="dark"] .hb-pill { border-color: #3A3A40; background: var(--panel, #1F1F23); color: #D4D4D8; }
+  html[data-theme="dark"] .hb-pill.is-hi { color: #FCA5A5; } html[data-theme="dark"] .hb-pill.is-al { color: #C4B8FD; } html[data-theme="dark"] .hb-pill.is-llm { color: #93C5FD; }
+  .hb-pair { position: relative; display: flex; flex-direction: column; border: 1px solid #E5E5E5; border-radius: 12px; background: #fff; }
+  .hb-card { min-width: 0; display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; text-align: left; }
+  .hb-card .hb-av { flex: none; }
+  .hb-card:first-child { padding-bottom: 24px; border-bottom: 1px solid #E5E5E5; } .hb-card:last-child { padding-top: 24px; }   /* ruang untuk pill skor yang menimpa celah */
+  .hb-cbody { min-width: 0; flex: 1; display: grid; gap: 8px; }
+  .hb-card b { font-size: 14px; overflow-wrap: anywhere; line-height: 20px; padding-top: 0; }
+  .hb-card .rv-chips { justify-content: flex-start; }
+  html[data-theme="dark"] .hb-pair { background: transparent; border-color: #3A3A40; } html[data-theme="dark"] .hb-card:first-child { border-color: #3A3A40; }
+  .hb-av { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #E3FFF7; color: #009A6B; font-size: 20px; }
+  .hb-av--person { background: #EEE9FF; color: #6D4AFF; } .hb-av--organization { background: #E4EEFF; color: #2563EB; }
+  .hb-lab { margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: #71717A; }
+  .hb-rad { display: grid; gap: 6px; }
+  .hb-rad label { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #E5E5E5; border-radius: 10px; font-size: 13px; cursor: pointer; }
+  .hb-oth input[type=text] { flex: 1; min-width: 0; height: 28px; border: 0; background: transparent; font: inherit; font-size: 13px; color: inherit; outline: none; }
+  .hb-err { margin-top: 6px; font-size: 12.5px; color: #B91C1C; }
+  .hb-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; margin-bottom: 10px; border: 1px solid #E5E5E5; border-radius: 10px; color: #71717A; }
+  .hb-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--ink); }
+  .hb-pick { display: grid; gap: 6px; }
+  .hb-pick button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 9px 12px; border: 1px solid #E5E5E5; border-radius: 10px; background: #FFFFFF; text-align: left; font: inherit; cursor: pointer; color: inherit; }
+  .hb-pick button:hover { background: #FAFAFA; border-color: #D4D4D8; }
+  .hb-pick b { font-size: 13px; } .hb-pick span { grid-column: 1; font-size: 12px; color: #71717A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hb-pick em { grid-column: 2; grid-row: 1 / span 2; font-style: normal; }
+  .hb-log { list-style: none; margin: 0; padding: 0; }
+  .hb-log li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0F0F0; font-size: 13px; line-height: 1.45; }
+  .hb-log li i { margin-top: 2px; color: #71717A; } .hb-log small { display: block; color: #71717A; font-size: 12px; }
+  .rv-c.is-new { background: #DCFCE7; border-color: #86EFAC; color: #166534; font-weight: 600; }
+  .ecard-ico { position: relative; flex: none; display: inline-flex; }
+  .ecard-bdg { position: absolute; z-index: 3; right: 0; top: 0; transform: translate(38%, -38%); display: flex; flex-direction: row-reverse; }
+  .bdg { --ol: #FFFFFF; width: auto; height: auto; margin-left: -4px; padding: 0; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; color: #71717A; font-size: 17px; line-height: 1; position: relative; z-index: 5;
+    filter: drop-shadow(1px 0 0 var(--ol)) drop-shadow(-1px 0 0 var(--ol)) drop-shadow(0 1px 0 var(--ol)) drop-shadow(0 -1px 0 var(--ol)) drop-shadow(0 0 1px var(--ol)); }   /* ikon langsung dengan garis tepi putih */
+  .bdg:first-child { margin-left: 0; }
+  .bdg i { font-size: inherit; line-height: 1; }
+  .bdg--ver { color: #16A34A; } .bdg--llm { color: #2563EB; } .bdg--ins { color: #16A34A; }
+  .bdg--mrg { color: #7C5CFC; } .bdg--warn { color: #F59E0B; }
+  button.bdg { font-family: inherit; cursor: pointer; } button.bdg:hover { color: #D97706; }
+  html[data-theme="dark"] .bdg { --ol: var(--panel); }
+  .ecard-st-r { display: flex; align-items: center; gap: 2px; }
+  .ecard-more { position: relative; z-index: 2; width: 26px; height: 26px; margin-right: -6px; border: 0; border-radius: 8px; background: transparent; color: #71717A; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .ecard-more:hover, .ecard-more[aria-expanded=true] { background: #EFEFF1; color: #18181B; }
+  button.ecard-warn { border: 0; font-family: inherit; cursor: pointer; position: relative; z-index: 2; }
+  button.ecard-warn:hover { background: #FDE68A; }
+  .ecard-mrg { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: #EEE9FF; color: #5B3FD6; font-size: 11.5px; font-weight: 600; }
+  .cmenu { position: fixed; z-index: 60; min-width: 214px; padding: 6px; background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 12px; box-shadow: 0 10px 28px rgba(24, 24, 27, 0.16); }
+  .cmenu[hidden], #bell-btn[hidden] { display: none; }
+  .cmenu button { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; text-align: left; }
+  .cmenu button:hover, .cmenu button:focus-visible { background: #F4F4F5; outline: none; }
+  .cmenu button i { font-size: 15px; color: #71717A; }
+  .list-trow { display: flex; align-items: center; gap: 8px; height: 20px; }
+  #bell-btn { gap: 6px; padding: 0 8px 0 9px; }
+  #bell-btn > i { font-size: 14px; }
+  .bell-n { margin-left: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: #DC2626; color: #FFFFFF; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-style: normal; }
+  .bell-n[hidden] { display: none; }
+  .selbar-btn:disabled { opacity: .4; cursor: not-allowed; }
+  html[data-theme="dark"] .hb-f { border-color: #2E2E33; }
+  html[data-theme="dark"] .hb-hint { color: #C4C4CA; }
+  html[data-theme="dark"] .hb-card, html[data-theme="dark"] .hb-rad label, html[data-theme="dark"] .hb-search, html[data-theme="dark"] .hb-pick button { border-color: #3A3A40; }
+  html[data-theme="dark"] .hb-pick button { background: #27272A; } html[data-theme="dark"] .hb-pick button:hover { background: #323237; }
+  html[data-theme="dark"] .hb-av--person { background: #2A2350; color: #B7A6FF; } html[data-theme="dark"] .hb-av--organization { background: #172B4D; color: #93C5FD; }
+  html[data-theme="dark"] .hb-log li { border-color: #2A2A2E; }
+  html[data-theme="dark"] .rv-c.is-new { background: #14391F; border-color: #166534; color: #86EFAC; }
+  html[data-theme="dark"] .ecard-more:hover, html[data-theme="dark"] .ecard-more[aria-expanded=true] { background: #2E2E33; color: #F4F4F5; }
+  html[data-theme="dark"] .ecard-mrg { background: #2A2350; color: #C4B8FD; }
+  html[data-theme="dark"] button.ecard-warn:hover { background: #4A3608; }
+  html[data-theme="dark"] .cmenu { background: #1F1F23; border-color: #3A3A40; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
+  html[data-theme="dark"] .cmenu button:hover, html[data-theme="dark"] .cmenu button:focus-visible { background: #2E2E33; }
+  @media (max-width: 560px) { .hb-f { padding: 12px 14px; } .hb-h, .hb-b { padding-left: 14px; padding-right: 14px; } }
+  .ecard-st { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+  .ecard-ins, .ecard-ver { display: inline-flex; align-items: center; gap: 3px; height: 20px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .ecard-ins { padding: 0 7px 0 5px; border-radius: 999px; background: #DCFCE7; color: #166534; }
+  .ecard-warn { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 11.5px; font-weight: 600; white-space: nowrap; } .ecard-warn i { font-size: 13px; }
+  html[data-theme="dark"] .ecard-warn { background: #3F2E0A; color: #FCD34D; }
+  .ecard-ver { color: #15803D; } .ecard-ver--llm { color: #2563EB; }
+  .ecard-ins i, .ecard-ver i { font-size: 13px; }
+  html[data-theme="dark"] .ecard-ins { background: #14391F; color: #86EFAC; }
+  html[data-theme="dark"] .ecard-ver { color: #4ADE80; } html[data-theme="dark"] .ecard-ver--llm { color: #60A5FA; }
+  .rv-res { margin-top: 6px; width: 100%; max-width: 100%; height: 28px; padding: 0 8px; border: 1px solid #E5E5E5; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12.5px; color: #18181B; cursor: pointer; }
+  .rv-cl li { flex-wrap: wrap; }
+  .rv-cl li > span { flex: 1 1 auto; min-width: 0; }
+  ul.rv-cl > li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; }
+  ul.rv-cl > li > i { align-self: center; margin-top: 0; }
+  ul.rv-cl > li > .rv-fx { grid-column: 2 / -1; padding: 8px 0 0; }
+  ul.rv-cl > li > .rv-fx--btn { grid-column: 3; grid-row: 1; padding: 0; justify-self: end; }
+  .rv-row:not(.is-open):hover { background: #FAFAFA; } .rv-row.is-open:hover { background: #FFFFFF; }
+  .rv-cl:has(.rv-fx) { grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 640px; }
+  .rv-cl li.bad, .rv-cl li.warn { padding: 10px 12px; border-radius: 10px; }
+  .rv-cl li.bad { background: #FEF2F2; } .rv-cl li.warn { background: #FFFBEB; }
+  html[data-theme="dark"] .rv-cl li.bad { background: #2A1517; } html[data-theme="dark"] .rv-cl li.warn { background: #2A2212; }
+  .rv-fix { height: 28px; padding: 0 11px; border: 1px solid #E5E5E5; border-radius: 8px; background: #FFFFFF; color: #3F3F46; font: inherit; font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+  .rv-fix:hover { background: #F4F4F5; border-color: #D4D4D8; }
+  .rv-fix:focus-visible { outline: 2px solid #6D4AFF; outline-offset: 1px; }
+  .rv-fix--undo { border-color: #E5E5E5; background: transparent; color: #71717A; font-weight: 500; }
+  .rv-fix--row { margin-left: 6px; height: 24px; padding: 0 9px; font-size: 11.5px; }
+  .rv-okfix { color: #15803D !important; }
+  .rv-src { display: flex; gap: 6px; max-width: 460px; }
+  .rv-src input { flex: 1; min-width: 0; height: 26px; padding: 0 9px; border: 1px solid #D4D4D8; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12.5px; color: #18181B; }
+  .rv-src input:focus { outline: 2px solid #A5B4FC; outline-offset: 0; border-color: #6366F1; }
+  .rv-fx .rv-chips { margin-top: 6px; }
+  .rv-x { margin-left: 4px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; line-height: 1; cursor: pointer; opacity: .7; }
+  .rv-x:hover { opacity: 1; }
+  .rv-link--b { font-weight: 600; }
+  html[data-theme="dark"] .rv-fix { background: #27272A; border-color: #3A3A40; color: #E4E4E7; }
+  html[data-theme="dark"] .rv-fix:hover { background: #323237; }
+  html[data-theme="dark"] .rv-fix--undo { background: transparent; border-color: #3A3A40; color: #A1A1AA; }
+  html[data-theme="dark"] .rv-src input { background: #27272A; border-color: #3A3A40; color: #F4F4F5; }
+  html[data-theme="dark"] .rv-okfix { color: #4ADE80 !important; }
+  .rv-b--done { background: #DCFCE7; color: #166534; }
+  .rv-chip[data-rv-f="done"] .rv-dot { color: #22C55E; }
+  .rv-row.is-done { background: #FAFAFA; }
+  .rv-row.is-done .rv-ent, .rv-row.is-done .rv-ready { opacity: .65; }
+  .rv-sum small.rv-sub2 { color: #71717A; }
+  html[data-theme="dark"] .rv-res { background: #27272A; border-color: #3A3A40; color: #F4F4F5; }
+  html[data-theme="dark"] .rv-b--done { background: #14391F; color: #86EFAC; }
+  html[data-theme="dark"] .rv-row.is-done { background: #1B1B1F; }
+  html[data-theme="dark"] .rv-sum small.rv-sub2 { color: #A1A1AA; }
+  /* ───────── Tinjau sebelum naik (modal perbandingan untuk aksi massal naik tier) ───────── */
+  dialog.dlg-rev { width: min(980px, calc(100% - 32px)); max-height: calc(100vh - 40px); padding: 0; overflow: hidden; }
+  dialog.dlg-rev[open] { display: flex; flex-direction: column; }
+  .rv-top { padding: 20px 22px 12px; }
+  .rv-top h3 { margin: 0; }
+  .rv-top p { margin: 4px 0 0; }
+  .rv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 22px 12px; }
+  .rv-chip { height: 28px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E5E5E5; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: #3F3F46; cursor: pointer; }
+  .rv-chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rv-chip:hover:not(:disabled) { background: #F4F4F5; }
+  .rv-chip:disabled { opacity: .45; cursor: default; }
+  .rv-chip.is-on { background: #18181B; border-color: #18181B; color: #FFFFFF; }
+  .rv-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .rv-chip[data-rv-f="ready"] .rv-dot { color: #16A34A; } .rv-chip[data-rv-f="warn"] .rv-dot { color: #D97706; }
+  .rv-chip[data-rv-f="conflict"] .rv-dot { color: #DC2626; } .rv-chip[data-rv-f="blocked"] .rv-dot { color: #71717A; }
+  .rv-quick { flex: 0 0 100%; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rv-sel-l { margin-right: 2px; font-size: 12px; font-weight: 600; color: #71717A; }
+  .rv-sbtn { height: 28px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E5E5E5; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: #3F3F46; cursor: pointer; white-space: nowrap; }
+  .rv-sbtn:hover { background: #F4F4F5; border-color: #D4D4D8; }
+  .rv-sbtn:focus-visible { outline: 2px solid #6D4AFF; outline-offset: 1px; }
+  .rv-auto i { font-size: 14px; }
+  html[data-theme="dark"] .rv-sbtn { background: #27272A; border-color: #3A3A40; color: #E4E4E7; } html[data-theme="dark"] .rv-sbtn:hover { background: #323237; }
+
+  .rv-link { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 500; color: #4F46E5; cursor: pointer; }
+  .rv-link:hover { text-decoration: underline; }
+  .rv-body { flex: 1 1 auto; min-height: 0; overflow: auto; border-top: 1px solid #EDEDED; border-bottom: 1px solid #EDEDED; background: #FCFCFC; }
+  .rv-cols, .rv-row { display: grid; grid-template-columns: 30px minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.4fr) 118px 30px; gap: 0 12px; align-items: center; padding: 0 22px; }
+  .rv-cols { position: sticky; top: 0; z-index: 2; height: 34px; background: #F4F4F5; border-bottom: 1px solid #EDEDED; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #71717A; }
+  .rv-row { position: relative; min-height: 58px; padding-top: 9px; padding-bottom: 9px; background: #FFFFFF; border-bottom: 1px solid #F0F0F0; cursor: pointer; }
+  .rv-inc { display: flex; align-items: center; justify-content: center; }
+  .rv-inc input { width: 16px; height: 16px; margin: 0; accent-color: #18181B; cursor: pointer; }
+  .rv-inc input:disabled { cursor: not-allowed; }
+  .rv-ent { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rv-ent b { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-ent span, .rv-ready, .rv-conf { font-size: 12.5px; line-height: 1.4; color: #52525B; }
+  .rv-ent span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #71717A; }
+  .rv-ready { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .rv-rt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-tn { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border: 1px solid #E5E5E5; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #B45309; font-variant-numeric: tabular-nums; }
+  .rv-tn i { font-size: 13px; }
+  .rv-tn--ok { color: #15803D; }
+  .rv-conf { color: #B91C1C; } .rv-conf.is-none { color: #A1A1AA; }
+  .rv-conf small { display: block; color: #71717A; font-size: 12px; }
+  .rv-badge { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; justify-self: start; }
+  .rv-b--ready { background: #DCFCE7; color: #166534; } .rv-b--warn { background: #FEF3C7; color: #92400E; }
+  .rv-b--conflict { background: #FEE2E2; color: #991B1B; } .rv-b--blocked { background: #F4F4F5; color: #52525B; }
+  .rv-exp { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: #71717A; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .rv-exp:hover { background: #EFEFF1; }
+  .rv-exp i { transition: transform .15s ease; }
+  .rv-row.is-open .rv-exp i { transform: rotate(180deg); }
+  .rv-detail { grid-column: 1 / -1; padding: 12px 0 6px 42px; cursor: default; }
+  .rv-detail[hidden] { display: none; }
+  .rv-cl { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 18px; }
+  .rv-cl li { display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; color: #3F3F46; }
+  .rv-cl i { margin-top: 1px; font-size: 14px; flex: none; }
+  .rv-cl .ok i { color: #16A34A; } .rv-cl .warn i { color: #D97706; } .rv-cl .bad i { color: #DC2626; } .rv-cl .info i { color: #A1A1AA; }
+  .rv-cmp { margin: 0 0 12px; border: 1px solid #E5E5E5; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+  .rv-cmp-r { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid #F0F0F0; font-size: 12.5px; }
+  .rv-cmp-r:first-child { border-top: 0; }
+  .rv-cmp-r > * { padding: 8px 12px; min-width: 0; overflow-wrap: anywhere; }
+  .rv-cmp-r > span:first-child { color: #71717A; background: #FAFAFA; }
+  .rv-cmp-r > span + span { border-left: 1px solid #F0F0F0; }
+  .rv-cmp-h { background: #F4F4F5; font-weight: 600; font-size: 12px; }
+  .rv-cmp-h > span:first-child { background: transparent; }
+  .rv-cmp-h a { margin-left: 8px; font-weight: 500; color: #4F46E5; text-decoration: none; }
+  .rv-cmp-h a:hover { text-decoration: underline; }
+  .rv-tier { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .rv-tier--bronze { background: #FDEBD3; color: #9A4A0B; } .rv-tier--silver { background: #E8E8EC; color: #3F3F46; } .rv-tier--gold { background: #FEF3C7; color: #92400E; }
+  .rv-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rv-c { display: inline-block; padding: 1px 8px; border: 1px solid #E5E5E5; border-radius: 999px; background: #FAFAFA; font-size: 12px; }
+  .rv-c.is-shared { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; font-weight: 600; }
+  .rv-c.is-more { border-style: dashed; color: #71717A; }
+  .rv-note { display: flex; gap: 8px; margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: #FEF3C7; color: #78350F; font-size: 12.5px; line-height: 1.45; }
+  .rv-note i { margin-top: 1px; flex: none; }
+  .rv-more { display: block; margin: 12px auto; }
+  .rv-empty { padding: 36px 22px; text-align: center; font-size: 13px; color: #71717A; }
+  .rv-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 22px; }
+  .rv-sum { font-size: 13px; color: #3F3F46; line-height: 1.4; }
+  .rv-sum b { font-variant-numeric: tabular-nums; }
+  .rv-sum small { display: block; font-size: 12px; color: #B45309; }
+  .rv-foot .dlg-acts { flex: none; }
+  .rv-foot .btn:disabled { opacity: .45; cursor: not-allowed; }
+  html[data-theme="dark"] .rv-chip { background: #27272A; border-color: #3A3A40; color: #E4E4E7; }
+  html[data-theme="dark"] .rv-chip:hover:not(:disabled) { background: #323237; }
+  html[data-theme="dark"] .rv-chip.is-on { background: #F4F4F5; border-color: #F4F4F5; color: #18181B; }
+  html[data-theme="dark"] .rv-link, html[data-theme="dark"] .rv-cmp-h a { color: #A5B4FC; }
+  html[data-theme="dark"] .rv-body { background: #18181B; border-color: #2E2E33; }
+  html[data-theme="dark"] .rv-cols { background: #27272A; border-color: #2E2E33; color: #A1A1AA; }
+  html[data-theme="dark"] .rv-row { background: #1F1F23; border-color: #2A2A2E; }
+  html[data-theme="dark"] .rv-row:hover, html[data-theme="dark"] .rv-row.is-open:hover { background: #26262B; }
+  html[data-theme="dark"] .rv-ent span, html[data-theme="dark"] .rv-ready, html[data-theme="dark"] .rv-cl li, html[data-theme="dark"] .rv-sum { color: #C4C4CA; }
+  html[data-theme="dark"] .rv-ent span { color: #8E8E96; }
+  html[data-theme="dark"] .rv-tn { background: #27272A; border-color: #3A3A40; color: #FBBF24; } html[data-theme="dark"] .rv-tn--ok { color: #4ADE80; } html[data-theme="dark"] .rv-conf { color: #FCA5A5; } html[data-theme="dark"] .rv-conf.is-none { color: #71717A; }
+  html[data-theme="dark"] .rv-b--ready { background: #14391F; color: #86EFAC; } html[data-theme="dark"] .rv-b--warn { background: #3F2E0A; color: #FCD34D; }
+  html[data-theme="dark"] .rv-b--conflict { background: #451A1A; color: #FCA5A5; } html[data-theme="dark"] .rv-b--blocked { background: #2E2E33; color: #C4C4CA; }
+  html[data-theme="dark"] .rv-exp:hover { background: #2E2E33; }
+  html[data-theme="dark"] .rv-cmp { background: #1F1F23; border-color: #2E2E33; }
+  html[data-theme="dark"] .rv-cmp-r { border-color: #2A2A2E; }
+  html[data-theme="dark"] .rv-cmp-r > span:first-child { background: #232327; color: #8E8E96; }
+  html[data-theme="dark"] .rv-cmp-r > span + span { border-color: #2A2A2E; }
+  html[data-theme="dark"] .rv-cmp-h { background: #27272A; }
+  html[data-theme="dark"] .rv-c { background: #27272A; border-color: #3A3A40; }
+  html[data-theme="dark"] .rv-c.is-shared { background: #451A1A; border-color: #7F1D1D; color: #FCA5A5; }
+  html[data-theme="dark"] .rv-note { background: #3F2E0A; color: #FDE68A; }
+  html[data-theme="dark"] .rv-tier--bronze { background: #3A2410; color: #FDBA74; } html[data-theme="dark"] .rv-tier--silver { background: #323237; color: #D4D4D8; } html[data-theme="dark"] .rv-tier--gold { background: #3F2E0A; color: #FCD34D; }
+  html[data-theme="dark"] .rv-sum small { color: #FBBF24; }
+  @media (max-width: 860px) {
+    .rv-cols { display: none; }
+    .rv-row { grid-template-columns: 30px minmax(0, 1fr) auto 30px; row-gap: 4px; }
+    .rv-ent { grid-column: 2; } .rv-badge { grid-column: 3; grid-row: 1; } .rv-exp { grid-column: 4; grid-row: 1; }
+    .rv-ready, .rv-confw { grid-column: 2 / -1; }
+    .rv-detail { padding-left: 0; }
+    .rv-cmp-r { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .rv-top, .rv-bar, .rv-foot, .rv-cols, .rv-row { padding-left: 14px; padding-right: 14px; }
+    .rv-quick { margin-left: 0; width: 100%; }
+    .rv-sel-l { display: none; }
+    .rv-foot { flex-direction: column; align-items: stretch; }
+    .rv-foot .dlg-acts { justify-content: stretch; } .rv-foot .dlg-acts .btn { flex: 1; }
+    .rv-cmp-r { grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr); font-size: 12px; }
+    .rv-cmp-r > * { padding: 7px 8px; }
+  }
+  .undo-toast button { height: 28px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .undo-toast button:hover { background: rgba(255, 255, 255, 0.22); }
+  html[data-theme="dark"] .undo-toast { background: #2A2A2E; box-shadow: 0 0 0 1px #3A3A40, 0 6px 18px rgba(0, 0, 0, 0.5); }
+  @media (max-width: 700px) { .selbar { bottom: 12px; max-width: calc(100% - 24px); } .selbar-btn--link { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .selbar, .undo-toast, .ecard-sel { animation: none; transition: none; } }
+  @media (max-width: 1100px) { html[data-layout="side"] { --ws-pr: 20px; } }
   .sidebar .brand { height: auto; gap: 8px; }
   .sidebar .brand-name { color: #0A0A0A; }
   .sidebar .topnav-logo { width: 28px; height: 28px; border-radius: 8px; background: #FFFFFF; border: 1px solid #ECECEC; color: var(--violet); display: inline-flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
@@ -6026,6 +6547,7 @@
         <button class="layout-btn is-active" type="button" data-layout="top" aria-pressed="true" title="Header atas"><i class="ph-fill ph-rows"></i><span>Atas</span></button>
         <button class="layout-btn" type="button" data-layout="side" aria-pressed="false" title="Header samping"><i class="ph-fill ph-sidebar-simple"></i><span>Samping</span></button>
       </div>
+      <button class="gs-trigger" type="button" data-gs-open aria-haspopup="dialog" aria-label="Cari di semua tier" title="Cari di semua tier"><svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="gs-ph">Cari semua entitas…</span><kbd class="gs-kbd" data-gs-kbd>Ctrl K</kbd></button>
       <button class="icon-square" type="button" aria-label="Bahasa" title="Bahasa">
         <i class="ph-fill ph-translate"></i>
       </button>
@@ -6047,10 +6569,11 @@
         <span class="current">Katalog</span>
       </div>
       <div class="top-actions">
-        <div class="layout-switch" role="group" aria-label="Gaya layout">
+      <div class="layout-switch" role="group" aria-label="Gaya layout">
         <button class="layout-btn is-active" type="button" data-layout="top" aria-pressed="true" title="Header atas"><i class="ph-fill ph-rows"></i><span>Atas</span></button>
         <button class="layout-btn" type="button" data-layout="side" aria-pressed="false" title="Header samping"><i class="ph-fill ph-sidebar-simple"></i><span>Samping</span></button>
       </div>
+      <button class="gs-trigger" type="button" data-gs-open aria-haspopup="dialog" aria-label="Cari di semua tier" title="Cari di semua tier"><svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="gs-ph">Cari semua entitas…</span><kbd class="gs-kbd" data-gs-kbd>Ctrl K</kbd></button>
       <button class="icon-square" type="button" aria-label="Bahasa" title="Bahasa">
         <i class="ph-fill ph-translate"></i>
       </button>
@@ -6151,14 +6674,16 @@
       <div id="catalog-view">
         <section class="list-head">
           <div>
-            <h2 class="list-title" id="list-title">Entitas Silver</h2>
+            <div class="list-trow"><h2 class="list-title" id="list-title">Entitas Silver</h2></div>
             <p class="list-sub" id="list-sub">Sudah dirapikan dan diperkaya (alias, jabatan, sumber), tapi masih ada catatan kualitas data yang belum dicek ke sumber.</p>
           </div>
           <div class="list-controls">
             <label class="search list-search" role="search">
-              <i class="ph-fill ph-magnifying-glass"></i>
+              <svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
               <input id="q" type="search" placeholder="Cari nama atau alias…" aria-label="Cari entitas" autocomplete="off" />
             </label>
+            <div class="list-actions">
+            <button class="sort-btn" id="bell-btn" type="button" aria-haspopup="dialog" title="Lihat kemungkinan duplikat di Bronze" hidden><i class="ph-fill ph-copy"></i><span>Data duplikasi</span><b class="bell-n" hidden></b></button>
             <div class="segmented" id="kind-filter" role="tablist" aria-label="Filter jenis entitas">
               <button class="seg is-active" type="button" role="tab" aria-selected="true" data-k="all">Semua <span>30</span></button>
               <button class="seg" type="button" role="tab" aria-selected="false" data-k="person">person <span>10</span></button>
@@ -6167,26 +6692,23 @@
             </div>
             <button class="sort-btn" id="sort-btn" type="button">
               <i class="ph-fill ph-arrows-down-up"></i>
-              <span id="sort-label">Urut: Nama A–Z</span>
+              <span id="sort-label">A–Z</span>
             </button>
+            </div>
           </div>
         </section>
 
         <section class="rows" aria-label="Daftar entitas">
           <div class="rows-inner" id="rows-list"></div>
-          <article class="template-row" id="pager-row">
-            <span class="template-icon"><i class="ph-fill ph-sparkle"></i></span>
-            <div class="template-text">
-              <h3 class="template-title" id="pager-title">Snapshot 18 Des 2026</h3>
-              <p class="template-sub" id="pager-sub">—</p>
+          <nav class="pager" id="pager-row" aria-label="Paginasi daftar entitas">
+            <div class="pager-l">
+              <label class="pager-size">Tampilkan
+                <select id="page-size" aria-label="Jumlah data per halaman"><option value="12">12</option><option value="24">24</option><option value="48">48</option><option value="96">96</option></select>
+                data</label>
+              <span class="pager-info" id="pager-sub" aria-live="polite">—</span>
             </div>
-            <div class="template-right">
-              <span class="legend-chip"><i style="background:#8E7BF7"></i>Tampil</span>
-              <span class="legend-chip"><i style="background:#FFB059"></i>Butuh konteks</span>
-              <button class="chip" id="prev" type="button">Sebelumnya</button>
-              <button class="browse" id="next" type="button">Berikutnya <i class="ph-fill ph-caret-right"></i></button>
-            </div>
-          </article>
+            <div class="pager-r" id="pager-nums"></div>
+          </nav>
         </section>
       </div>
 
@@ -18416,7 +18938,7 @@
   const ACCORDION_SINGLE_OPEN = true;
 
   const S = {
-    view: 'catalog', tier: 'silver', kind: 'all', q: '', page: 1, rows: 10, sort: 'asc',
+    view: 'catalog', tier: 'silver', kind: 'all', q: '', page: 1, rows: (() => { try { const n = +localStorage.getItem('katalog-rows'); return [12, 24, 48, 96].includes(n) ? n : 12; } catch (e) { return 12; } })(), sort: 'asc',
     openIds: new Set(), edits: new Map(), tabs: new Map(),
     items: [], bronze: [], bronzeEmb: null, bronzeCounts: null
   };
@@ -18539,7 +19061,7 @@
         };
       }
       return {
-        tile: kind === 'organization' ? 'blue' : 'mint', icon: kind === 'organization' ? 'i-building' : 'i-pin',
+        tile: kind === 'organization' ? 'blue' : 'mint', icon: kind === 'organization' ? 'buildings' : 'map-pin',
         sub: `${kindLabel(it)} · ${e.source_system || 'bronze'}`,
         pillLabel: 'Sumber:', pillValue: e.source_system || '—', pillIcon: 'stack',
         metrics: [
@@ -18640,13 +19162,38 @@
       <span class="detail-btn" aria-hidden="true"><i class="ph-fill ph-caret-right"></i></span>`;
   }
 
-  /* Baris tertutup di-render ringan; isi panel baru dibuat saat pertama kali dibuka (lazy). */
+  /* Kartu entitas: seluruh kartu adalah tautan ke halaman detail (tanpa accordion). Tag alias dibatasi MAX_TAGS, sisanya jadi "+N". */
+  const MAX_TAGS = 3;
+  /* Tanda ⚠ di Bronze: nama/alias sama dengan entitas sejenis di Silver (belum naik atau ditunda lewat "Later"). */
+  let twinSig = '', twinIdx = null;
+  function silverTwin(it) {
+    const sig = S.items.length + ':' + S.items.reduce((n, x) => n + ((x.enrichment || {}).alias || []).length, 0);
+    if (sig !== twinSig) { twinSig = sig; twinIdx = { all: rvIndex(S.items.filter(i => i.tier === 'silver'), rvNames), main: rvIndex(S.items.filter(i => i.tier === 'silver'), rvMains) }; }
+    const c = rvConflicts(it, twinIdx.all, twinIdx.main, 'tier').sort((a, b) => rvRank(a) - rvRank(b))[0];
+    return c ? c.other : null;
+  }
   function rowHTML(it) {
-    const id = esc(it.id);
-    const title = esc((it.enrichment || {}).real_formal_name || (it.enrichment || {}).name || '—');
-    return `<article class="row row--entity" data-o="${id}">
-      <div class="row-head" id="head-${id}" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-${id}" aria-labelledby="title-${id}">${rowHeadHTML(it)}</div>
-      <div class="acc" id="panel-${id}" role="region" aria-labelledby="title-${id}"><div class="acc-inner"></div></div>
+    const e = it.enrichment || {}, info = rowInfo(it), id = esc(it.id);
+    const name = e.real_formal_name || e.name || '—';
+    const st = aliasStats(it);
+    const ad = e.alias_detail || [];
+    const vis = ad.length ? ad.filter(visibleAlias) : (e.alias || []).map(a => ({ alias: a, display_policy: 'show' }));
+    const rest = Math.max(0, vis.length - MAX_TAGS) + Math.max(0, ad.length - vis.length);
+    const tags = vis.slice(0, MAX_TAGS).map(a => `<span class="alias-tag" title="${esc(POL[a.display_policy] || '')}"><strong>${esc(a.alias)}</strong></span>`).join('')
+      + (rest > 0 ? `<span class="alias-tag alias-tag--more" title="${rest} alias lainnya"><b>+${rest}</b></span>` : '');
+    const caption = `${st.total} alias${st.ctx ? ' · ' + st.ctx + ' konteks' : ''}`;
+    return `<article class="ecard" data-id="${id}">
+      <label class="ecard-sel" title="Pilih"><input type="checkbox" data-sel="${id}" aria-label="Pilih ${esc(name)}"><span class="ecard-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+      <div class="ecard-top">
+        <span class="ecard-ico"><span class="row-icon tile-${info.tile}"><i class="ph-fill ph-${info.icon}"></i></span>${badgesHTML(it)}</span>
+        <div class="ecard-id"><h3 class="ecard-title" title="${esc(name)}"><a class="ecard-link" href="./entity-detail.html?id=${encodeURIComponent(it.id)}" data-full="${id}">${esc(name)}</a></h3><p class="ecard-sub" title="${esc(info.sub)}">${esc(info.sub)}</p></div>
+        ${stHTML(it)}
+      </div>
+      <div class="ecard-tags">${tags || '<span class="ecard-none">Belum ada alias</span>'}</div>
+      <div class="ecard-foot">
+        <div class="ecard-alias"><div class="dots">${aliasDots(st)}</div><div class="steps-caption">${esc(caption)}</div></div>
+        <div class="ecard-metrics">${info.metrics.map(m => `<div class="metric"><span class="metric-label">${esc(m.label)}</span><span class="metric-value" title="${esc(m.title || m.value)}">${esc(m.value)}</span></div>`).join('')}</div>
+      </div>
     </article>`;
   }
 
@@ -18661,6 +19208,10 @@
       const bn = (b.enrichment.real_formal_name || b.enrichment.name || '').toLowerCase();
       return an.localeCompare(bn, 'id') * (S.sort === 'asc' ? 1 : -1);
     });
+    if (S.tier === 'bronze' && !q) {   // seperti Hub: entitas ber-⚠ selalu di atas, urut skor tertinggi
+      const by = bronzePairs().byId, fl = list.filter(i => by.has(i.id)).sort((x, y) => by.get(y.id).s - by.get(x.id).s);
+      if (fl.length) return [...fl, ...list.filter(i => !by.has(i.id))];
+    }
     return list;
   }
 
@@ -18720,6 +19271,19 @@
 
   /* Filter jenis + teks pager. Dipisah dari daftar baris supaya bisa disegarkan
      (mis. setelah Turunkan/Validasi) tanpa menutup accordion yang sedang terbuka. */
+  /* Nomor halaman: 1 … 4 5 [6] 7 8 … 137 */
+  function pagerNums(page, pages) {
+    const set = new Set([1, pages, page - 1, page, page + 1]);
+    if (page <= 3) { set.add(2); set.add(3); set.add(4); }
+    if (page >= pages - 2) { set.add(pages - 1); set.add(pages - 2); set.add(pages - 3); }
+    const L = [...set].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+    let out = `<button class="pg-btn pg-ar" id="prev" type="button" aria-label="Halaman sebelumnya"${page <= 1 ? ' disabled' : ''}><i class="ph-fill ph-caret-left"></i></button>`;
+    L.forEach((n, i) => {
+      if (i && n - L[i - 1] > 1) out += '<span class="pg-gap" aria-hidden="true">…</span>';
+      out += `<button class="pg-btn${n === page ? ' is-active' : ''}" type="button" data-pg="${n}"${n === page ? ' aria-current="page"' : ''} aria-label="Halaman ${n}">${num(n)}</button>`;
+    });
+    return out + `<button class="pg-btn pg-ar" id="next" type="button" aria-label="Halaman berikutnya"${page >= pages ? ' disabled' : ''}><i class="ph-fill ph-caret-right"></i></button>`;
+  }
   function syncCatalogMeta() {
     const pool = S.tier === 'bronze' ? S.bronze : S.items.filter(i => i.tier === S.tier);
     const bc = S.bronzeCounts;
@@ -18730,7 +19294,7 @@
     $('kind-filter').innerHTML = KINDS.map(([k, l]) =>
       `<button class="seg${S.kind === k ? ' is-active' : ''}" type="button" role="tab" aria-selected="${S.kind === k}" data-k="${k}">${l} <span>${num(kindCounts[k] || 0)}</span></button>`
     ).join('');
-    $('sort-label').textContent = S.sort === 'asc' ? 'Urut: Nama A–Z' : 'Urut: Nama Z–A';
+    $('sort-label').textContent = S.sort === 'asc' ? 'A–Z' : 'Z–A'; $('sort-btn').title = 'Urutkan nama ' + (S.sort === 'asc' ? 'A–Z (klik untuk Z–A)' : 'Z–A (klik untuk A–Z)');
     $('list-title').textContent = `Entitas ${TIERS[S.tier].l}`;
     let subTxt = TIERS[S.tier].d;
     if (S.tier === 'bronze' && S.bronzeEmb) {
@@ -18743,12 +19307,10 @@
     const page = Math.min(S.page, pages);
     const st = (page - 1) * S.rows;
     const shown = Math.max(0, Math.min(S.rows, total - st));
-    $('pager-title').textContent = S.tier === 'bronze' && S.bronzeEmb ? `Snapshot ${S.bronzeEmb.snapshot}` : 'Snapshot 18 Des 2026';
-    $('pager-sub').textContent = total
-      ? `Menampilkan ${num(st + 1)}–${num(st + shown)} dari ${num(total)} entitas ${TIERS[S.tier].l} · halaman ${num(page)} dari ${num(pages)}`
-      : 'Tidak ada entitas untuk ditampilkan';
-    $('prev').disabled = S.page <= 1;
-    $('next').disabled = S.page >= pages;
+    $('pager-sub').textContent = total ? `${num(st + 1)}–${num(st + shown)} dari ${num(total)} entitas` : 'Tidak ada entitas untuk ditampilkan';
+    $('page-size').value = String(S.rows);
+    $('pager-row').hidden = !total;
+    $('pager-nums').innerHTML = pagerNums(page, pages);
     return { total, pages, st };
   }
 
@@ -18762,6 +19324,7 @@
       ? slice.map(rowHTML).join('')
       : `<div class="empty">${S.q.trim() ? 'Tidak ada yang cocok dengan pencarian ini.' : S.tier === 'gold' ? 'Belum ada entitas Gold. Buka entitas di Silver, lalu tekan “Validasi ke Gold”.' : 'Lapisan ini kosong.'}</div>`;
     syncCatalogMeta();
+    selSync();
   }
 
   /* ---------- detail helpers ---------- */
@@ -19123,28 +19686,96 @@
 
   function refreshChrome() { renderSidebar(); renderKPIs(); if (S.view === 'catalog') syncCatalogMeta(); }
 
-  function move(id, to) {
+  /* Hitungan Bronze di DB ikut berubah saat entitas Bronze keluar / kembali. */
+  function bronzeCount(it, d) {
+    const c = S.bronzeCounts;
+    if (!c || it.tier !== 'bronze') return;
+    c.all = (c.all || 0) + d;
+    if (c[it.kind] != null) c[it.kind] += d;
+  }
+
+  /* Hanya data (tanpa UI): dipakai pindah satu entitas, aksi massal, dan pemutaran ulang riwayat saat halaman dimuat. */
+  function applyMove(id, to, ver) {
     const it = findItem(id);
-    if (!it) return;
+    if (!it || !TIERS[to] || it.tier === to) return null;
     let n;
     if (it.tier === 'bronze') {
-      const idx = S.bronze.findIndex(x => x.id === it.id);
-      if (idx >= 0) S.bronze.splice(idx, 1);
+      /* Bronze adalah database: naik tier = SALIN. Data mentah tetap di Bronze (diberi tanda inS), jumlah Bronze tidak berubah. */
+      const sid = 's-' + it.id;
+      if (it.inS || S.items.some(x => x.id === sid)) return null;   // sudah punya versi Silver
       n = clone(it);
-      n.tier = to; n.source = 'manual'; n.validation = null;
-      n.history = [...(n.history || []), { at: nowStamp(), act: `Bronze → ${TIERS[to].l}` }];
+      delete n.inS;
+      n.id = sid; n.from = it.id; n.tier = to; n.source = 'manual'; n.validation = null; n.ver = ver === 'llm' ? 'llm' : 'human';
+      n.history = [...(n.history || []), { at: nowStamp(), act: `Bronze → ${TIERS[to].l} · Verified by ${n.ver === 'llm' ? 'LLM' : 'human'}, data mentah tetap di Bronze` }];
       S.items.push(n);
+      it.inS = sid;
     } else {
       const idx = S.items.findIndex(x => x.id === it.id);
-      if (idx < 0) return;
+      if (idx < 0) return null;
       n = clone(it);
       n.tier = to;
       if (to !== 'gold') n.validation = null;
       n.history = [...(n.history || []), { at: nowStamp(), act: `${TIERS[it.tier].l} → ${TIERS[to].l}${it.tier === 'gold' ? ' (validasi dicabut)' : ''}` }];
       S.items[idx] = n;
     }
-    refreshChrome();
-    refreshEntity(n.id, '[data-act="edit"]');
+    return n;
+  }
+
+  /* "Add to existing": alias entitas Bronze masuk ke entitas Silver yang sudah ada. Nama dan jumlah entitas Silver tetap. */
+  function applyInto(id, tid) {
+    const b = findItem(id), z = S.items.find(x => x.id === tid);
+    if (!b || !z || b.inS || b.tier !== 'bronze') return null;
+    const k = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+    const prev = clone(z), ez = z.enrichment || (z.enrichment = {}), eb = b.enrichment || {};
+    ez.alias = ez.alias || [];
+    const have = new Set([ez.name, ez.real_formal_name, ez.known_as, ...ez.alias].map(k)), added = [];
+    [eb.name, eb.real_formal_name, eb.known_as, ...(eb.alias || [])].forEach(a => { if (a && !have.has(k(a))) { have.add(k(a)); added.push(a); } });
+    added.forEach(a => {
+      ez.alias.push(a);
+      if (ez.alias_detail) ez.alias_detail.push({ alias: a, type: 'alias', status: 'accepted', display_policy: 'show', time_scope: null, reason: 'Digabung dari Bronze', source: [] });
+    });
+    z.ver = 'human';
+    z.history = [...(z.history || []), { at: nowStamp(), act: `Bronze → Silver · ${eb.name || 'entitas'} ditambahkan ke yang sudah ada${added.length ? ` (+${added.length} alias)` : ''}` }];
+    b.inS = z.id;
+    return { prev, added };
+  }
+
+  /* Gabung entitas Bronze (data saja). Nama lama tetap jadi alias; entri asli tidak disimpan terpisah. */
+  function ndKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+  function markNd(a, b, on) { const st = S.nd || (S.nd = new Set()), k = ndKey(a, b); if (on === false) st.delete(k); else st.add(k); }   // pasangan yang dijawab "Berbeda"
+  function applyMerge(tid, srcIds, name, by) {
+    const t = S.bronze.find(x => x.id === tid);
+    const src = srcIds.map(i => S.bronze.find(x => x.id === i)).filter(x => x && x !== t);
+    if (!t || !src.length) return null;
+    const k = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+    const prev = clone(t), et = t.enrichment || (t.enrichment = {});
+    et.alias = et.alias || [];
+    const have = new Set(et.alias.map(k)), oldNames = [et.name, ...src.map(x => (x.enrichment || {}).name)].filter(Boolean);
+    const addA = a => {
+      if (!a || have.has(k(a))) return; have.add(k(a)); et.alias.push(a);
+      if (et.alias_detail) et.alias_detail.push({ alias: a, type: 'alias', status: 'accepted', display_policy: 'show', time_scope: null, reason: 'Digabung', source: [] });
+    };
+    [et.name, et.real_formal_name].forEach(addA);
+    src.forEach(x => { const ex = x.enrichment || {}; [ex.name, ex.real_formal_name, ex.known_as, ...(ex.alias || [])].forEach(addA); });
+    const final = name || et.real_formal_name || et.name;
+    if (name) { addA(name); et.name = name; if (et.real_formal_name) et.real_formal_name = name; }
+    t.merged = { by: by || 'human', with: oldNames.filter(n => k(n) !== k(final)).join(', ') };
+    if (!t.inS) { const z = src.find(x => x.inS); if (z) t.inS = z.inS; }
+    t.history = [...(t.history || []), ...src.flatMap(x => x.history || []), { at: nowStamp(), act: `Digabung: ${src.map(x => (x.enrichment || {}).name).join(', ')} → ${final}` }];
+    const removed = src.map(x => ({ it: x, idx: S.bronze.indexOf(x) })).sort((a, b) => b.idx - a.idx);
+    removed.forEach(r => { S.bronze.splice(r.idx, 1); bronzeCount(r.it, -1); });
+    return { prev, removed: removed.reverse() };
+  }
+  function undoMerge(rec) {
+    rec.removed.forEach(r => { S.bronze.splice(r.idx, 0, r.it); bronzeCount(r.it, 1); });
+    const i = S.bronze.findIndex(x => x.id === rec.prev.id); if (i >= 0) S.bronze[i] = rec.prev;
+  }
+
+  function move(id, to) {
+    const n = applyMove(id, to);
+    if (!n) return;
+    logOps([{ id, to }]);
+    refreshChrome(); renderCatalog();
     toast(`${n.enrichment.name} dipindah ke ${TIERS[to].l}`);
   }
 
@@ -19454,13 +20085,15 @@
   function syncStuck() {
     stuckRaf = 0;
     const nav = document.getElementById('topnav-wrap');
-    const st = nav ? nav.offsetHeight : 0;
+    const navH = nav ? nav.offsetHeight : 0;
+    const tbEl = document.querySelector('.topbar');
+    const st = navH || (tbEl ? tbEl.offsetHeight : 0);   // layout samping: bar edit menempel di bawah topbar sticky (tanpa morph lebar)
     if (st !== lastStick) { document.documentElement.style.setProperty('--stick-top', st + 'px'); lastStick = st; }
     const vw = document.documentElement.clientWidth;
     document.querySelectorAll('.acc-bar--edit').forEach(bar => {
       const ch = bar.querySelector('.acc-top'); if (!ch) return;
       const r = bar.getBoundingClientRect();
-      const stuck = st > 0 && r.top <= st + 0.5;
+      const stuck = navH > 0 && r.top <= st + 0.5;
       const fixed = ch.classList.contains('is-fixed'), on = ch.classList.contains('is-stuck');
       const l = r.left + 'px', rt = (vw - r.right) + 'px';
       if (stuck && !on) {
@@ -19732,6 +20365,13 @@
     for (const [id, ed] of S.edits) { const r = rowEl(id); if (r && S.openIds.has(id) && isDirty(ed)) return r; }
     return null;
   }
+  const pagerTop = () => { const h = document.querySelector('.list-head'); if (h) h.scrollIntoView({ block: 'start' }); };
+  document.addEventListener('change', ev => {
+    if (ev.target.id !== 'page-size') return;
+    const n = +ev.target.value; if (![12, 24, 48, 96].includes(n)) return;
+    guard(() => { const first = (S.page - 1) * S.rows; S.rows = n; S.page = Math.floor(first / n) + 1; try { localStorage.setItem('katalog-rows', n); } catch (e) {} render(); });
+    ev.target.value = String(S.rows);
+  });
   function guard(proceed) {
     const r = dirtyRow();
     if (r) askDiscard(r, proceed); else proceed();
@@ -19969,9 +20609,10 @@
     }
     if (t.dataset.action === 'export') { doExport(); return; }
     if (t.dataset.action === 'import') { doImport(); return; }
+    const pgb = t.closest && t.closest('[data-pg]'); if (pgb) { const n = +pgb.dataset.pg; if (n !== S.page) guard(() => { S.page = n; render(); pagerTop(); }); return; }
     switch (t.id) {
-      case 'prev': if (S.page > 1) guard(() => { S.page--; render(); }); break;
-      case 'next': guard(() => { S.page++; render(); }); break;
+      case 'prev': if (S.page > 1) guard(() => { S.page--; render(); pagerTop(); }); break;
+      case 'next': guard(() => { S.page++; render(); pagerTop(); }); break;
       case 'sort-btn': guard(() => { S.sort = S.sort === 'asc' ? 'desc' : 'asc'; render(); }); break;
       case 'btn-export': doExport(); break;
       case 'btn-import': doImport(); break;
@@ -20041,30 +20682,917 @@
     });
   });
 
+  /* ---------- Riwayat perubahan ----------
+     Data katalog hidup di memori halaman, jadi perubahan (pindah tier, edit dari halaman detail, hapus) dicatat di localStorage
+     dan diputar ulang saat halaman dimuat. Buka katalog-topnav.html?reset=1 untuk kembali ke data awal. */
+  const OPS_KEY = 'katalog-ops';
+  const readOps = () => { try { return JSON.parse(localStorage.getItem(OPS_KEY) || '[]'); } catch (e) { return []; } };
+  const writeOps = a => { try { localStorage.setItem(OPS_KEY, JSON.stringify(a)); } catch (e) {} };
+  function logOps(list) {
+    const a = readOps();
+    list.forEach(o => {
+      if (o.item) for (let i = a.length - 1; i >= 0; i--) if (a[i].item && a[i].id === o.id) a.splice(i, 1);   // cukup hasil edit terakhir
+      a.push(o);
+    });
+    writeOps(a);
+  }
+  function unlogDeletes(ids) { const set = new Set(ids); writeOps(readOps().filter(o => !(o.del && set.has(o.id)))); }
+
+  /* Hapus entitas dari daftar (data saja). Mengembalikan catatan untuk diurungkan. */
+  function applyDel(id) {
+    let list = 'items', idx = S.items.findIndex(x => x.id === id);
+    if (idx < 0) { list = 'bronze'; idx = S.bronze.findIndex(x => x.id === id); }
+    if (idx < 0) return null;
+    const it = (list === 'items' ? S.items : S.bronze).splice(idx, 1)[0];
+    bronzeCount(it, -1);
+    if (it.from) { const bb = S.bronze.find(x => x.id === it.from); if (bb) delete bb.inS; }
+    return { it, list, idx };
+  }
+  function restoreDeleted(recs) {
+    for (let i = recs.length - 1; i >= 0; i--) { const r = recs[i]; (r.list === 'items' ? S.items : S.bronze).splice(r.idx, 0, r.it); bronzeCount(r.it, 1); if (r.it.from) { const bb = S.bronze.find(x => x.id === r.it.from); if (bb) bb.inS = r.it.id; } }
+    unlogDeletes(recs.map(r => r.it.id));
+  }
+
   initData();
-  /* Perpindahan tier yang sudah dikonfirmasi di halaman detail diterapkan di sini (data katalog hanya hidup di halaman ini). */
   (function () {
     try {
-      const ops = JSON.parse(localStorage.getItem('katalog-pending') || '[]');
+      if (new URLSearchParams(location.search).get('reset') === '1') { writeOps([]); localStorage.removeItem('katalog-pending'); history.replaceState(null, '', location.pathname); }
+      const pend = JSON.parse(localStorage.getItem('katalog-pending') || '[]');   // antrean dari halaman detail
       localStorage.removeItem('katalog-pending');
-      ops.forEach(o => {
+      const fresh = pend.filter(o => o && o.id);
+      if (fresh.length) logOps(fresh);
+      readOps().forEach(o => {
         if (!o || !findItem(o.id)) return;
-        if (o.item && String(o.item.id) === String(o.id)) {   // hasil edit di halaman detail: ganti data entitas di tempatnya
+        if (o.del) applyDel(o.id);
+        else if (o.item && String(o.item.id) === String(o.id)) {   // hasil edit di halaman detail: ganti data entitas di tempatnya
           [S.items, S.bronze].forEach(list => { const i = list.findIndex(x => x.id === o.id); if (i >= 0) list[i] = o.item; });
-        } else if (TIERS[o.to]) move(o.id, o.to);
+        } else if (o.merge) applyMerge(o.id, o.merge.src, o.merge.name, o.merge.by);
+        else if (o.nd) markNd(o.id, o.nd);
+        else if (o.into) applyInto(o.id, o.into);
+        else if (TIERS[o.to]) applyMove(o.id, o.to, o.ver);
       });
     } catch (e) {}
   })();
+
+  /* ---------- Pilih banyak: pindah tier / hapus ---------- */
+  S.sel = new Set(); S.selMode = false; S.selAnchor = null; S.selTier = null;
+  const BULK = {
+    bronze: [{ to: 'silver', l: 'Naikkan ke Silver', ic: 'arrow-up' }],
+    silver: [{ to: 'gold', l: 'Validasi ke Gold', ic: 'seal-check' }],
+    gold: [{ to: 'silver', l: 'Cabut validasi', ic: 'arrow-down' }]
+  };
+  const tierPool = () => S.tier === 'bronze' ? S.bronze : S.items.filter(i => i.tier === S.tier);
+
+  function selBar() {
+    let b = $('selbar');
+    if (b) return b;
+    b = document.createElement('div');
+    b.id = 'selbar'; b.className = 'selbar'; b.hidden = true;
+    b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aksi untuk entitas terpilih');
+    document.body.appendChild(b);
+    b.addEventListener('click', ev => {
+      const t = ev.target.closest('button'); if (!t) return;
+      if (t.hasAttribute('data-selclear')) selClear();
+      else if (t.hasAttribute('data-selall')) { currentList().forEach(i => S.sel.add(i.id)); selSync(); }
+      else if (t.dataset.bulkTo) askBulkMove(t.dataset.bulkTo);
+      else if (t.hasAttribute('data-bulk-del')) askBulkDelete();
+      else if (t.hasAttribute('data-bulk-merge')) openMerge([...S.sel]);
+      else if (t.hasAttribute('data-bulk-into')) openInto([...S.sel]);
+    });
+    return b;
+  }
+  function bronzeBulk() {   // Gabungkan / Tambahkan ke yang ada: hanya entitas sejenis (seperti Hub)
+    const L = [...S.sel].map(findItem).filter(Boolean), same = new Set(L.map(i => i.kind)).size < 2, tip = same ? '' : ' title="Hanya entitas sejenis"';
+    return `<button class="selbar-btn" type="button" data-bulk-merge ${L.length >= 2 && same ? '' : 'disabled'}${tip}><i class="ph-fill ph-git-merge"></i>Gabungkan</button><button class="selbar-btn" type="button" data-bulk-into ${L.length && same ? '' : 'disabled'}${tip}><i class="ph-fill ph-plus"></i>Tambahkan ke yang ada</button>`;
+  }
+  function renderSelBar() {
+    const bar = selBar(), n = S.sel.size;
+    if (!n) { bar.hidden = true; return; }
+    const total = currentList().length;
+    bar.innerHTML = `<span class="selbar-count"><b>${num(n)}</b> dipilih</span>`
+      + (n < total ? `<button class="selbar-btn selbar-btn--link" type="button" data-selall>Pilih semua ${num(total)} hasil</button>` : '')
+      + '<span class="selbar-sep" aria-hidden="true"></span>'
+      + (BULK[S.tier] || []).map(a => `<button class="selbar-btn" type="button" data-bulk-to="${a.to}"><i class="ph-fill ph-${a.ic}"></i>${a.l}</button>`).join('')
+      + (S.tier === 'bronze' ? bronzeBulk() : '<button class="selbar-btn selbar-btn--danger" type="button" data-bulk-del><i class="ph-fill ph-trash"></i>Hapus</button>')   // Bronze = database, tidak dihapus dari sini
+      + '<button class="selbar-btn selbar-x" type="button" data-selclear aria-label="Batal pilih" title="Batal pilih (Esc)"><i class="ph-fill ph-x"></i></button>';
+    bar.hidden = false;
+  }
+  /* Samakan DOM dengan S.sel; dipanggil setiap daftar digambar ulang. Pilihan dikosongkan saat tier berganti. */
+  function selSync() {
+    if (S.selTier !== S.tier) { S.sel.clear(); S.selMode = false; S.selAnchor = null; S.selTier = S.tier; }
+    const alive = new Set(tierPool().map(i => i.id));
+    [...S.sel].forEach(id => { if (!alive.has(id)) S.sel.delete(id); });
+    const on = S.selMode || S.sel.size > 0;
+    const list = $('rows-list');
+    if (list) list.classList.toggle('is-selecting', on);
+    document.querySelectorAll('.ecard').forEach(c => {
+      const sel = S.sel.has(c.dataset.id), cb = c.querySelector('input[data-sel]');
+      c.classList.toggle('is-selected', sel);
+      if (cb) cb.checked = sel;
+    });
+    const btn = $('sel-btn');
+    if (btn) { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); $('sel-label').textContent = on ? 'Selesai' : 'Pilih'; }
+    renderSelBar();
+    bellSync();
+  }
+  function selClear() { S.sel.clear(); S.selMode = false; S.selAnchor = null; selSync(); }
+  function selSet(id, on, range) {
+    const ids = [...document.querySelectorAll('.ecard')].map(c => c.dataset.id);
+    if (range && S.selAnchor && ids.includes(S.selAnchor) && ids.includes(id)) {
+      const a = ids.indexOf(S.selAnchor), b = ids.indexOf(id);
+      ids.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => on ? S.sel.add(x) : S.sel.delete(x));
+    } else if (on) S.sel.add(id); else S.sel.delete(id);
+    S.selAnchor = id;
+    selSync();
+  }
+
+  function bulkDialog() {
+    let d = $('bulk-dlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'bulk-dlg'; d.className = 'dlg';
+    d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-labelledby', 'bulk-t'); d.setAttribute('aria-describedby', 'bulk-d');
+    d.innerHTML = `<h3 id="bulk-t"></h3><p id="bulk-d"></p>
+      <div class="dlg-acts"><button class="btn btn-outline" type="button" data-dlg="batal">Batal</button><button class="btn btn-dark" type="button" data-dlg="ya" autofocus></button></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-dlg]');
+      if (b) { const go = b.dataset.dlg === 'ya', fn = d._yes; d._yes = null; d.close(); if (go && fn) fn(); }
+      else if (ev.target === d) { d._yes = null; d.close(); }
+    });
+    d.addEventListener('close', () => { d._yes = null; });
+    return d;
+  }
+  function bulkConfirm(title, text, yes, danger, onYes) {
+    const d = bulkDialog();
+    $('bulk-t').textContent = title; $('bulk-d').textContent = text;
+    const y = d.querySelector('[data-dlg="ya"]');
+    y.textContent = yes; y.className = 'btn ' + (danger ? 'btn-danger' : 'btn-dark');
+    d._yes = onYes;
+    if (!d.open) d.showModal();
+  }
+
+  /* ---------- Tinjau sebelum naik (sesuai Flow Katalog Bronze ke Silver) ----------
+     Bronze ke Silver = SALIN: Silver mendapat versi bersih (Verified by human), data mentah tetap di Bronze dengan tag "↑ Silver".
+     Yang dicek hanya nama + alias (itu satu-satunya data Bronze). Jika nama sudah ada di Silver, orang memilih:
+     Add to existing (alias masuk ke entitas Silver yang ada), Create new (entitas baru), atau Later (belum masuk, tetap ⚠).
+     Silver ke Gold tetap memakai pemeriksaan kesiapan (sumber, alias beres, catatan kualitas). */
+  const RV_NEEDS = ['needs_review', 'ambiguous', 'alleged_disputed'];
+  const rvKey = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+  const rvMain = it => { const e = it.enrichment || {}; return rvKey(e.real_formal_name || e.name); };
+  const rvMains = it => { const e = it.enrichment || {}, o = new Set(); [e.name, e.real_formal_name].forEach(v => { const k = rvKey(v); if (k.length > 2) o.add(k); }); return o; };
+  const rvAll = it => { const e = it.enrichment || {}; return [e.name, e.real_formal_name, e.known_as, ...(e.alias || [])].filter(Boolean); };
+  function rvNames(it) { const out = new Set(); rvAll(it).forEach(v => { const k = rvKey(v); if (k.length > 2) out.add(k); }); return out; }
+  function rvIndex(list, fn) { const m = new Map(); list.forEach(it => fn(it).forEach(k => { if (!m.has(k)) m.set(k, []); m.get(k).push(it); })); return m; }
+  /* Silver/Gold: nama sama dengan nama atau alias entitas sejenis (dua arah). Antar-pilihan: hanya nama resmi yang sama. */
+  function rvConflicts(it, idxAll, idxMain, scope) {
+    const found = new Map(), add = (o, k) => { if (o.id === it.id || o.kind !== it.kind) return; if (!found.has(o)) found.set(o, new Set()); found.get(o).add(k); };
+    if (scope === 'tier') { rvMains(it).forEach(k => (idxAll.get(k) || []).forEach(o => add(o, k))); rvNames(it).forEach(k => (idxMain.get(k) || []).forEach(o => add(o, k))); }
+    else rvMains(it).forEach(k => (idxMain.get(k) || []).forEach(o => add(o, k)));
+    return [...found].map(([o, sh]) => ({ other: o, scope, shared: [...sh], kind: rvMain(o) && rvMain(o) === rvMain(it) ? 'dup' : 'alias' }));
+  }
+  const rvRank = c => (c.scope === 'tier' ? 0 : 2) + (c.kind === 'dup' ? 0 : 1);   // duplikat di tier tujuan paling penting
+  /* Tiap pemeriksaan: [level, teks, aksi, batalkan]. "aksi" = perbaikan yang bisa dilakukan langsung dari tinjauan (draf, baru disimpan saat dilanjutkan). */
+  function rvInfo(it, to, fix) {
+    fix = fix || {};
+    const e = it.enrichment || {}, ad = e.alias_detail || [], gold = to === 'gold', c = [];
+    const addA = fix.aliases || [], al = [...(e.alias || []), ...addA], addS = fix.sources || [];
+    const needsRaw = ad.filter(a => RV_NEEDS.includes(a.status) || a.display_policy === 'manual_review').length;
+    const flagsRaw = (e.data_quality_flags || []).length, hom = !!(e.is_homonym && !e.homonym_confirmed);
+    c.push(e.real_formal_name || e.name ? ['ok', 'Nama resmi terisi'] : ['bad', 'Nama resmi belum ada']);
+    c.push(al.length ? ['ok', `${num(al.length)} alias terdaftar${addA.length ? ` (${num(addA.length)} baru)` : ''}`, addA.length ? 'alias' : ''] : ['bad', 'Belum punya alias', 'alias']);
+    let needs = 0, src = 0;
+    if (gold) {
+      needs = fix.approve ? 0 : needsRaw; src = (e.sources || []).length + addS.length;
+      const flags = fix.flags ? 0 : flagsRaw;
+      if (al.length) c.push(needs ? ['bad', `${num(needs)} alias masih perlu ditinjau, harus beres sebelum Gold`, 'approve'] : fix.approve && needsRaw ? ['ok', `${num(needsRaw)} alias disetujui`, '', 'approve'] : ['ok', 'Semua alias sudah jelas statusnya']);
+      c.push(src ? ['ok', `${num(src)} sumber${addS.length ? ` (${num(addS.length)} baru)` : ''}`, addS.length ? 'source' : ''] : ['bad', 'Belum ada sumber, wajib untuk Gold', 'source']);
+      c.push(flags ? ['warn', `${num(flags)} catatan kualitas data, selesaikan sebelum Gold`, 'flags'] : fix.flags && flagsRaw ? ['ok', `${num(flagsRaw)} catatan ditandai sudah dicek`, '', 'flags'] : ['ok', 'Tidak ada catatan kualitas data']);
+      if (e.is_homonym && !e.homonym_confirmed) c.push(fix.homonym ? ['ok', 'Identitas dikonfirmasi (nama kembar)', '', 'homonym'] : ['warn', 'Nama kembar (homonim): pastikan identitasnya benar', 'homonym']);
+    } else c.push(['info', 'Data Bronze hanya nama dan alias. Profil diisi lewat profiling setelah masuk Silver.']);
+    return { c, needs, src, n: al.length, bad: c.some(x => x[0] === 'bad'), warn: c.some(x => x[0] === 'warn'), todo: c.filter(x => x[2] && x[0] !== 'ok').length, raw: { needs: needsRaw, flags: flagsRaw, hom } };
+  }
+  const rvHasFix = f => !!(f && (f.approve || f.flags || f.homonym || (f.aliases && f.aliases.length) || (f.sources && f.sources.length)));
+  function rvRecalc(r) {
+    const was = r.status; r.info = rvInfo(r.it, RV.to, r.fix);
+    if (was === 'done') return;
+    r.status = r.info.bad ? 'blocked' : r.cf.length ? 'conflict' : r.info.warn ? 'warn' : 'ready';
+    if (r.status === 'blocked') r.inc = false; else if (was === 'blocked' && r.status !== 'conflict') r.inc = true;
+  }
+  function rvFix(act, r) {
+    if (!r || rvLocked({ status: r.status === 'done' ? 'done' : 'x' })) return;
+    const f = r.fix, m = act.match(/^(un|rm):(\w+)(?::(\d+))?$/);
+    if (act === 'open') { r.open = true; rvRender(true); return; }
+    if (m && m[1] === 'un') delete f[m[2]];
+    else if (m && m[1] === 'rm') { const L = f[m[2] === 'source' ? 'sources' : 'aliases'] || []; L.splice(+m[3], 1); }
+    else f[act] = true;
+    rvRecalc(r); rvRender(true);
+  }
+  /* Simpan perbaikan ke data entitas (dipanggil saat "Validasi" / "Tambahkan ke Silver" ditekan). */
+  function rvCommitFix(it, f) {
+    const e = it.enrichment || (it.enrichment = {}), did = [];
+    if (f.aliases && f.aliases.length) { e.alias = e.alias || []; f.aliases.forEach(a => { e.alias.push(a); if (e.alias_detail) e.alias_detail.push({ alias: a, type: 'alias', status: 'accepted', display_policy: 'show', time_scope: null, reason: 'Ditambahkan saat tinjauan', source: [] }); }); did.push(`${f.aliases.length} alias`); }
+    if (f.approve && e.alias_detail) { e.alias_detail.forEach(a => { if (RV_NEEDS.includes(a.status) || a.display_policy === 'manual_review') { a.status = 'accepted'; if (a.display_policy === 'manual_review') a.display_policy = 'show'; } }); did.push('alias disetujui'); }
+    if (f.sources && f.sources.length) { e.sources = [...(e.sources || []), ...f.sources]; did.push(`${f.sources.length} sumber`); }
+    if (f.flags) { e.data_quality_flags = []; did.push('catatan kualitas dicek'); }
+    if (f.homonym) { e.homonym_confirmed = true; did.push('identitas dikonfirmasi'); }
+    if (did.length) it.history = [...(it.history || []), { at: nowStamp(), act: `Dilengkapi sebelum naik tier: ${did.join(', ')}` }];
+  }
+  const rvFixHTML = (x, r) => {
+    const act = x[2], un = x[3], f = r.fix;
+    if (un) return `<div class="rv-fx rv-fx--btn"><button class="rv-fix rv-fix--undo" type="button" data-rv-fix="un:${un}">Batalkan</button></div>`;
+    if (!act) return '';
+    const chips = (L, k) => (L || []).length ? `<div class="rv-chips rv-added">${L.map((v, i) => `<span class="rv-c is-new">${esc(v)}<button type="button" class="rv-x" data-rv-fix="rm:${k}:${i}" aria-label="Hapus ${esc(v)}">×</button></span>`).join('')}</div>` : '';
+    if (act === 'source') return `<div class="rv-fx rv-fx--btn"><form class="rv-src" data-rv-form="source"><input type="url" placeholder="https://sumber…" aria-label="Alamat sumber" autocomplete="off"><button class="rv-fix" type="submit">Tambah sumber</button></form></div>${chips(f.sources, 'source')}`;
+    if (act === 'alias') return `<div class="rv-fx rv-fx--btn"><form class="rv-src" data-rv-form="alias"><input type="text" placeholder="Alias baru…" aria-label="Alias baru" autocomplete="off"><button class="rv-fix" type="submit">Tambah alias</button></form></div>${chips(f.aliases, 'alias')}`;
+    return `<div class="rv-fx rv-fx--btn"><button class="rv-fix" type="button" data-rv-fix="${act}">${{ approve: 'Setujui semua alias', flags: 'Tandai sudah dicek', homonym: 'Konfirmasi identitas' }[act]}</button></div>`;
+  };
+
+  const RV_ST = { ready: 'Siap', warn: 'Perlu perhatian', conflict: 'Bentrok', blocked: 'Belum bisa', done: 'Sudah di Silver' };
+  const RV_IC = { ok: 'check-circle', warn: 'warning', bad: 'x-circle', info: 'info' };
+  const RV_RES = { later: 'Later (nanti)', add: 'Add to existing', new: 'Create new' };
+  let RV = null;
+  const rvSilver = () => RV && RV.to === 'silver';
+  const rvLocked = r => r.status === 'blocked' || r.status === 'done';
+  const rvTierCf = r => r.cf.find(c => c.scope === 'tier');
+  function rvSetRes(r, res) { r.res = res; r.inc = res !== 'later'; }
+
+  function reviewDialog() {
+    let d = $('rev-dlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'rev-dlg'; d.className = 'dlg dlg-rev';
+    d.setAttribute('aria-labelledby', 'rv-t');
+    d.innerHTML = `<div class="rv-top"><h3 id="rv-t"></h3><p id="rv-sub"></p></div>
+      <div class="rv-bar" id="rv-bar"></div>
+      <div class="rv-body" id="rv-body"></div>
+      <div class="rv-foot"><div class="rv-sum" id="rv-sum" aria-live="polite"></div>
+        <div class="dlg-acts"><button class="btn btn-outline" type="button" data-rv-cancel>Batal</button><button class="btn btn-dark" type="button" data-rv-go id="rv-go"></button></div></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', ev => {
+      if (ev.target === d) { d.close(); return; }
+      const t = ev.target, q = s => t.closest(s);
+      if (q('[data-rv-cancel]')) { d.close(); return; }
+      if (q('[data-rv-go]')) { rvApply(); return; }
+      const f = q('[data-rv-f]');
+      if (f) { RV.f = RV.f === f.dataset.rvF ? 'all' : f.dataset.rvF; RV.lim = 40; rvRender(); return; }
+      const pick = q('[data-rv-pick]');
+      if (pick) {
+        const m = pick.dataset.rvPick;
+        RV.rows.forEach(r => {
+          if (rvLocked(r)) { r.inc = false; return; }
+          const on = m === 'all' || (m === 'ready' && r.status === 'ready');
+          if (r.status === 'conflict' && rvSilver()) rvSetRes(r, m === 'all' ? (rvTierCf(r) ? 'add' : 'new') : 'later'); else r.inc = on;
+        });
+        rvRender(); return;
+      }
+      const fx = q('[data-rv-fix]');
+      if (fx) { const rw = q('.rv-row'); rvFix(fx.dataset.rvFix, rw && RV.rows[+rw.dataset.rid]); return; }
+      if (q('[data-rv-autofix]')) {
+        RV.rows.forEach(r => { if (r.status === 'done') return; const w = r.info.raw; if (w.needs) r.fix.approve = true; if (w.flags) r.fix.flags = true; if (w.hom) r.fix.homonym = true; rvRecalc(r); });
+        rvRender(true); return;
+      }
+      if (q('[data-rv-more]')) { RV.lim += 40; rvRender(); return; }
+      if (q('a[data-rv-open]')) { stashEntity(q('a[data-rv-open]').dataset.rvOpen); return; }
+      if (q('.rv-inc') || q('select')) return;
+      const row = q('.rv-row');
+      if (row && !q('.rv-detail')) { const r = RV.rows[+row.dataset.rid]; if (r) { r.open = !r.open; rvRender(true); } }
+    });
+    d.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const fm = ev.target.closest('[data-rv-form]'), rw = ev.target.closest('.rv-row'); if (!fm || !rw) return;
+      const r = RV.rows[+rw.dataset.rid], k = fm.dataset.rvForm, inp = fm.querySelector('input'), v = inp.value.trim();
+      if (!v || !r) return;
+      if (k === 'source' && !/^https?:\/\//i.test(v)) { inp.setCustomValidity('Awali dengan http:// atau https://'); inp.reportValidity(); inp.setCustomValidity(''); return; }
+      const list = k === 'source' ? (r.fix.sources = r.fix.sources || []) : (r.fix.aliases = r.fix.aliases || []);
+      const have = new Set(k === 'source' ? [...((r.it.enrichment || {}).sources || []), ...list] : [...((r.it.enrichment || {}).alias || []), ...list].map(rvKey));
+      if (!have.has(k === 'source' ? v : rvKey(v))) list.push(v);
+      rvRecalc(r); rvRender(true);
+      const again = document.querySelector(`.rv-row[data-rid="${rw.dataset.rid}"] [data-rv-form="${k}"] input`); if (again) again.focus();
+    });
+    d.addEventListener('change', ev => {
+      const cb = ev.target.closest('input[data-rv-inc]'), sl = ev.target.closest('select[data-rv-res]');
+      const el = cb || sl; if (!el) return;
+      const r = RV.rows[+el.closest('.rv-row').dataset.rid]; if (!r || rvLocked(r)) return;
+      if (sl) rvSetRes(r, sl.value);
+      else if (r.status === 'conflict' && rvSilver()) rvSetRes(r, cb.checked ? (rvTierCf(r) ? 'add' : 'new') : 'later');
+      else r.inc = cb.checked;
+      rvRender(true);
+    });
+    d.addEventListener('close', () => { RV = null; });
+    return d;
+  }
+
+  function rvChipsHTML(it, shared) {
+    const al = (it.enrichment || {}).alias || [], sh = new Set(shared || []), MAX = 10;
+    const out = al.slice(0, MAX).map(a => `<span class="rv-c${sh.has(rvKey(a)) ? ' is-shared' : ''}">${esc(a)}</span>`);
+    al.slice(MAX).filter(a => sh.has(rvKey(a))).forEach(a => out.push(`<span class="rv-c is-shared">${esc(a)}</span>`));
+    const hidden = al.length - Math.min(al.length, MAX) - al.slice(MAX).filter(a => sh.has(rvKey(a))).length;
+    if (hidden > 0) out.push(`<span class="rv-c is-more">+${num(hidden)}</span>`);
+    return `<div class="rv-chips">${out.join('') || '<span style="color:#A1A1AA">Belum ada alias</span>'}</div>`;
+  }
+  function rvCompare(r, c) {
+    const a = r.it, b = c.other, ea = a.enrichment || {}, eb = b.enrichment || {};
+    const pill = it => `<span class="rv-tier rv-tier--${it.tier}">${TIERS[it.tier].l}</span>`;
+    const val = x => esc(x || '—');
+    const row = (l, x, y, raw) => `<div class="rv-cmp-r"><span>${l}</span><span>${raw ? x : val(x)}</span><span>${raw ? y : val(y)}</span></div>`;
+    const where = c.scope === 'tier' ? `yang sudah ada di ${TIERS[b.tier].l}` : 'yang ikut Anda pilih';
+    const why = c.kind === 'dup' ? `Nama resmi sama dengan entitas ${where}, jadi kemungkinan ini <b>duplikat</b>.` : `Nama atau alias cocok dengan entitas ${where}.`;
+    const help = rvSilver() && c.scope === 'tier' ? ' Pilih tindakannya di kolom Bentrok: <b>Add to existing</b> memasukkan alias ke entitas Silver ini (nama dan jumlah entitas Silver tetap), <b>Create new</b> membuatnya sebagai entitas baru, <b>Later</b> menundanya dan tetap bertanda ⚠ di Bronze.' : ' Tinjau dulu, atau lewati entitas ini.';
+    return `<div class="rv-cmp">
+      <div class="rv-cmp-r rv-cmp-h"><span></span><span>Dipilih ${pill(a)}</span><span>${c.scope === 'tier' ? 'Sudah ada' : 'Ikut dipilih'} ${pill(b)}<a href="entity-detail.html?id=${encodeURIComponent(b.id)}" target="_blank" rel="noopener" data-rv-open="${esc(b.id)}">Buka</a></span></div>
+      ${row('Nama resmi', ea.real_formal_name || ea.name, eb.real_formal_name || eb.name)}
+      ${row('Dikenal sebagai', ea.known_as, eb.known_as)}
+      ${row('Jenis', kindLabel(a), kindLabel(b))}
+      ${row('Jumlah alias', num((ea.alias || []).length), num((eb.alias || []).length))}
+      ${row('Alias', rvChipsHTML(a, c.shared), rvChipsHTML(b, c.shared), true)}
+    </div>
+    <p class="rv-note"><i class="ph-fill ph-warning"></i><span>${why}${help}</span></p>`;
+  }
+  function rvRowHTML(r, i) {
+    const e = r.it.enrichment || {}, f = e.real_formal_name && e.real_formal_name !== e.name ? e.real_formal_name : '', inf = r.info;
+    let ready = `${num(inf.n)} alias`;
+    if (RV.to === 'gold') ready += ` · ${num(inf.src)} sumber`;
+    if (r.status === 'done') ready += ' · sudah di Silver';
+    let tag = '';
+    if (inf.todo && r.status !== 'done') tag = `<span class="rv-tn" title="${inf.todo} hal perlu diselesaikan sebelum naik"><i class="ph-fill ph-warning"></i>${inf.todo}</span>`;
+    else if (rvHasFix(r.fix)) tag = '<span class="rv-tn rv-tn--ok" title="Sudah diperbaiki dari modal ini"><i class="ph-fill ph-check-circle"></i>Diperbaiki</span>';
+    ready = `<span class="rv-rt">${ready}</span>${tag}`;
+    let conf = '<span class="rv-conf is-none">Tidak ada</span>';
+    if (r.cf.length) {
+      const c = r.cf[0], on = (c.other.enrichment || {}).name || '';
+      conf = `<span class="rv-conf">${c.kind === 'dup' ? 'Diduga duplikat' : 'Cocok dengan'} “${esc(on)}”<small>${c.scope === 'tier' ? `di ${TIERS[c.other.tier].l}` : 'dalam pilihan'}${r.cf.length > 1 ? ` · +${r.cf.length - 1} lainnya` : ''}</small></span>`;
+      if (rvSilver()) {
+        const opts = ['later'].concat(rvTierCf(r) ? ['add'] : [], ['new']);
+        conf += `<select class="rv-res" data-rv-res aria-label="Tindakan untuk ${esc(e.name || '')}">${opts.map(o => `<option value="${o}"${r.res === o ? ' selected' : ''}>${RV_RES[o]}</option>`).join('')}</select>`;
+      }
+    }
+    const todoItems = inf.c.filter(x => x[0] === 'bad' || x[0] === 'warn' || x[3]), passItems = inf.c.filter(x => !(x[0] === 'bad' || x[0] === 'warn' || x[3]));
+    const cl = (passItems.length ? `<div class="rv-pass">${passItems.map(x => `<span class="${x[0]}"><i class="ph-fill ph-${RV_IC[x[0]]}"></i>${esc(x[1])}</span>`).join('')}</div>` : '')
+      + (todoItems.length ? `<ul class="rv-todo">${todoItems.map(x => `<li class="${x[0]}"><i class="ph-fill ph-${RV_IC[x[0]]}"></i><span>${esc(x[1])}</span>${rvFixHTML(x, r)}</li>`).join('')}</ul>` : '');
+    const detail = r.open ? `<div class="rv-detail">${r.cf.slice(0, 3).map(c => rvCompare(r, c)).join('')}${r.cf.length > 3 ? `<p class="rv-note"><i class="ph-fill ph-warning"></i><span>+${r.cf.length - 3} entitas lain juga cocok.</span></p>` : ''}${cl}</div>` : '';
+    return `<div class="rv-row is-${r.status}${r.open ? ' is-open' : ''}" data-rid="${i}">
+      <label class="rv-inc"><input type="checkbox" data-rv-inc ${r.inc ? 'checked' : ''} ${rvLocked(r) ? 'disabled' : ''} aria-label="Sertakan ${esc(e.name || '')}"></label>
+      <div class="rv-ent"><b title="${esc(e.name || '')}">${esc(e.name || '(tanpa nama)')}</b><span>${esc(kindLabel(r.it))}${f ? ' · ' + esc(f) : ''}</span></div>
+      <div class="rv-ready">${ready}</div>
+      <div class="rv-confw">${conf}</div>
+      <span class="rv-badge rv-b--${r.status}">${RV_ST[r.status]}</span>
+      <button class="rv-exp" type="button" aria-expanded="${r.open}" aria-label="Rincian ${esc(e.name || '')}" data-rv-exp><i class="ph-fill ph-caret-down"></i></button>
+      ${detail}</div>`;
+  }
+  function rvRender(keepScroll) {
+    if (!RV) return;
+    const body = $('rv-body'), st = body.scrollTop, gold = RV.to === 'gold', T = TIERS[RV.to].l;
+    const cnt = { ready: 0, warn: 0, conflict: 0, blocked: 0, done: 0 };
+    RV.rows.forEach(r => cnt[r.status]++);
+    const M = RV.rows.length, inc = RV.rows.filter(r => r.inc && !rvLocked(r));
+    $('rv-bar').innerHTML = [['all', 'Semua', M]].concat(['ready', 'warn', 'conflict', 'blocked', 'done'].filter(k => k !== 'done' || cnt.done).map(k => [k, RV_ST[k], cnt[k]]))
+      .map(([k, l, n]) => `<button class="rv-chip${RV.f === k ? ' is-on' : ''}" type="button" data-rv-f="${k}" ${k !== 'all' && !n ? 'disabled' : ''} aria-pressed="${RV.f === k}">${k !== 'all' ? '<span class="rv-dot"></span>' : ''}${l} <b>${num(n)}</b></button>`).join('')
+      + `<div class="rv-quick"><div class="rv-sel" role="group" aria-label="Pilih cepat"><span class="rv-sel-l">Pilih</span><button class="rv-sbtn" type="button" data-rv-pick="ready">Hanya yang siap</button><button class="rv-sbtn" type="button" data-rv-pick="all">Semua kecuali yang belum bisa</button><button class="rv-sbtn" type="button" data-rv-pick="none">Kosongkan</button></div>${gold ? '<button class="rv-sbtn rv-auto" type="button" data-rv-autofix title="Setujui semua alias, tandai catatan sudah dicek, dan konfirmasi identitas homonim"><i class="ph-fill ph-sparkle"></i>Perbaiki otomatis</button>' : ''}</div>`;
+    const vis = RV.rows.map((r, i) => [r, i]).filter(([r]) => RV.f === 'all' || r.status === RV.f);
+    body.innerHTML = `<div class="rv-cols" aria-hidden="true"><span></span><span>Entitas</span><span>Kesiapan</span><span>Bentrok</span><span>Status</span><span></span></div>`
+      + (vis.length ? vis.slice(0, RV.lim).map(([r, i]) => rvRowHTML(r, i)).join('') : '<div class="rv-empty">Tidak ada entitas pada filter ini.</div>')
+      + (vis.length > RV.lim ? `<button class="btn btn-outline rv-more" type="button" data-rv-more>Tampilkan ${num(Math.min(40, vis.length - RV.lim))} lainnya (${num(vis.length - RV.lim)} tersisa)</button>` : '');
+    if (keepScroll) body.scrollTop = st;
+    const nAdd = inc.filter(r => r.status === 'conflict' && rvSilver() && r.res === 'add').length;
+    const nNew = inc.length - nAdd, later = RV.rows.filter(r => r.status === 'conflict' && rvSilver() && r.res === 'later').length;
+    const skip = M - inc.length, nfix = inc.filter(r => rvHasFix(r.fix)).length;
+    $('rv-sum').innerHTML = `<b>${num(inc.length)}</b> dari ${num(M)} entitas akan ${gold ? 'divalidasi' : 'masuk ke Silver'}`
+      + (skip ? ` · ${num(skip)} dilewati` : '')
+      + (rvSilver() && inc.length ? `<small class="rv-sub2">${num(nNew)} entitas baru${nAdd ? ` · ${num(nAdd)} digabung ke yang sudah ada` : ''}${later ? ` · ${num(later)} ditunda (tetap ⚠ di Bronze)` : ''}</small>` : '')
+      + (nfix ? `<small class="rv-sub2">${num(nfix)} entitas diperbaiki dari sini (disimpan saat dilanjutkan)</small>` : '')
+      + (gold && inc.some(r => r.status === 'conflict') ? `<small>${num(inc.filter(r => r.status === 'conflict').length)} di antaranya bentrok dan tetap ikut divalidasi.</small>` : '');
+    const go = $('rv-go');
+    go.disabled = !inc.length;
+    go.textContent = inc.length ? (gold ? `Validasi ${num(inc.length)} entitas` : `Tambahkan ${num(inc.length)} ke Silver`) : 'Pilih entitas dulu';
+  }
+  function openReview(ids, to) {
+    const from = S.tier, its = ids.map(findItem).filter(Boolean);
+    if (!its.length) return;
+    const pool = S.items.filter(i => i.tier === to), idxAll = rvIndex(pool, rvNames), idxMain = rvIndex(pool, rvMains), idxSel = rvIndex(its, rvMains);
+    const ord = { conflict: 0, blocked: 1, warn: 2, ready: 3, done: 4 };
+    const rows = its.map(it => {
+      const info = rvInfo(it, to);
+      const cf = [...rvConflicts(it, idxAll, idxMain, 'tier'), ...rvConflicts(it, idxSel, idxSel, 'sel')].sort((a, b) => rvRank(a) - rvRank(b));
+      const status = to === 'silver' && it.inS ? 'done' : info.bad ? 'blocked' : cf.length ? 'conflict' : info.warn ? 'warn' : 'ready';
+      return { it, info, cf, status, res: 'later', inc: status === 'ready' || status === 'warn', open: false, fix: {} };
+    }).sort((a, b) => ord[a.status] - ord[b.status] || (a.cf.length ? rvRank(a.cf[0]) : 0) - (b.cf.length ? rvRank(b.cf[0]) : 0));
+    RV = { to, from, rows, f: 'all', lim: 40 };
+    const d = reviewDialog();
+    $('rv-t').textContent = to === 'gold' ? `Validasi ${num(rows.length)} entitas ke Gold` : `Naikkan ${num(rows.length)} entitas ke ${TIERS[to].l}`;
+    $('rv-sub').textContent = to === 'silver'
+      ? 'Dari Bronze · Silver mendapat salinan bersih (Verified by human), data mentah tetap di Bronze. Periksa nama yang sudah ada di Silver.'
+      : `Dari ${TIERS[from].l} · periksa kesiapan dan bentrokan dengan ${TIERS[to].l} sebelum melanjutkan`;
+    rvRender();
+    if (!d.open) d.showModal();
+    $('rv-body').scrollTop = 0;
+  }
+  /* Urungkan naik tier: kembalikan data dan buang catatan op-nya. */
+  function undoPromote(recs) {
+    for (let i = recs.length - 1; i >= 0; i--) {
+      const r = recs[i];
+      if (r.t === 'copy') { const k = S.items.findIndex(x => x.id === r.sid); if (k >= 0) S.items.splice(k, 1); const b = S.bronze.find(x => x.id === r.bid); if (b) delete b.inS; }
+      else if (r.t === 'into') { const k = S.items.findIndex(x => x.id === r.tid); if (k >= 0) S.items[k] = r.prev; const b = findItem(r.bid); if (b) delete b.inS; }
+      else { const k = S.items.findIndex(x => x.id === r.bid); if (k >= 0) S.items[k] = r.prev; }
+    }
+    const ops = readOps();
+    recs.forEach(r => { for (let i = ops.length - 1; i >= 0; i--) { const o = ops[i]; if (o.id === r.bid && (r.t === 'into' ? o.into === r.tid : (o.to === r.to && !o.into))) { ops.splice(i, 1); break; } } });
+    recs.forEach(r => {   // perbaikan yang ikut disimpan lewat tinjauan: kembalikan datanya juga
+      if (!r.pre) return;
+      [S.items, S.bronze].forEach(L => { if (r.t !== 'tier') { const k = L.findIndex(x => x.id === r.bid); if (k >= 0) L[k] = clone(r.pre); } });
+      for (let i = ops.length - 1; i >= 0; i--) if (ops[i].item && ops[i].id === r.bid) { ops.splice(i, 1); break; }
+      ops.push({ id: r.bid, item: clone(r.pre) });
+    });
+    writeOps(ops);
+  }
+  function rvApply() {
+    if (!RV) return;
+    const to = RV.to, inc = RV.rows.filter(r => r.inc && !rvLocked(r)), total = RV.rows.length;
+    if (!inc.length) return;
+    $('rev-dlg').close();
+    const recs = [], ops = [];
+    inc.forEach(r => {
+      const id = r.it.id, live = findItem(id);
+      let pre = null;
+      if (live && rvHasFix(r.fix)) { pre = clone(live); rvCommitFix(live, r.fix); ops.push({ id, item: clone(live) }); }
+      const n0 = recs.length;
+      if (to === 'silver' && r.status === 'conflict' && r.res === 'add') {
+        const t = rvTierCf(r), x = t && applyInto(id, t.other.id);
+        if (x) { recs.push({ t: 'into', bid: id, tid: t.other.id, prev: x.prev, added: x.added }); ops.push({ id, into: t.other.id }); }
+      } else if (to === 'silver') {
+        const n = applyMove(id, to);
+        if (n) { recs.push({ t: 'copy', bid: id, sid: n.id, to }); ops.push({ id, to }); }
+      } else {
+        const prev = pre || clone(findItem(id)), n = applyMove(id, to);
+        if (n) { recs.push({ t: 'tier', bid: id, prev, to }); ops.push({ id, to }); }
+      }
+      if (pre && recs.length > n0) recs[recs.length - 1].pre = pre;
+    });
+    logOps(ops);
+    S.sel.clear(); S.selMode = false; S.selAnchor = null;
+    refreshChrome(); renderCatalog();
+    const merged = recs.filter(r => r.t === 'into').length, fresh = recs.length - merged, later = total - recs.length;
+    const msg = to === 'silver'
+      ? `${num(recs.length)} entitas masuk ke Silver (Verified by human)${merged ? ` · ${num(merged)} digabung ke yang sudah ada` : ''}${later ? ` · ${num(later)} dilewati` : ''}. Data mentah tetap di Bronze`
+      : `${num(recs.length)} entitas divalidasi ke Gold${later ? ` · ${num(later)} dilewati` : ''}`;
+    void fresh;
+    showUndo(msg, () => { undoPromote(recs); refreshChrome(); renderCatalog(); toast(`${num(recs.length)} entitas dikembalikan`); });
+  }
+
+  /* ---------- Gabung & cek duplikat Bronze (mengikuti Profiling Hub) ----------
+     ⚠ di Bronze = kemungkinan duplikat antar entitas Bronze (nama mirip >= 70% atau nama cocok dengan alias lain, sejenis).
+     Orang menjawab Sama / Berbeda / Belum yakin. Sama -> pilih nama -> Gabung saja, atau Gabung & tambahkan ke Silver.
+     Setiap gabungan dicek ke Silver: jika namanya sudah ada, tinjauan Add to existing / Create new / Later muncul. */
+  const hbKind = { person: 'orang', organization: 'organisasi', location: 'lokasi' };
+  const hbIcon = { person: 'user', organization: 'buildings', location: 'map-pin' };
+  const hbName = it => { const e = it.enrichment || {}; return e.real_formal_name || e.name || '—'; };
+  function lev(a, b) {
+    const m = a.length, n = b.length; if (a === b) return 0; if (!m) return n; if (!n) return m;
+    let p = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+    return p[n];
+  }
+  const simPct = (a, b) => { const L = Math.max(a.length, b.length); return L ? Math.round((1 - lev(a, b) / L) * 100) : 0; };
+
+  let BP = { sig: '', list: [], byId: new Map() };
+  function bronzePairs() {
+    const E = S.bronze, nd = S.nd || new Set();
+    let ai = 0, ins = 0; E.forEach(x => { ai += ((x.enrichment || {}).alias || []).length; if (x.inS) ins++; });
+    const sig = [E.length, nd.size, ai, ins].join();
+    if (BP.sig === sig) return BP;
+    const nk = E.map(x => rvKey(hbName(x))), blocks = new Map(), nameMap = new Map(), seen = new Set(), list = [];
+    const put = (k, i) => { if (k.length < 3) return; if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(i); };
+    nk.forEach((n, i) => { put('a' + n.slice(0, 3), i); put('z' + n.slice(-3), i); if (n.length > 2) { if (!nameMap.has(n)) nameMap.set(n, []); nameMap.get(n).push(i); } });
+    const consider = (i, j, al) => {
+      if (i === j) return;
+      const a = E[i], b = E[j]; if (a.kind !== b.kind) return;
+      const pk = i < j ? i * 1e6 + j : j * 1e6 + i; if (seen.has(pk)) return; seen.add(pk);
+      if (a.inS && a.inS === b.inS) return;
+      if (nd.has(ndKey(a.id, b.id))) return;
+      const s = simPct(nk[i], nk[j]);
+      if (s >= 70 || al) list.push({ a: a.id, b: b.id, s, al: s < 70 });
+    };
+    E.forEach((x, i) => ((x.enrichment || {}).alias || []).forEach(a => { const k = rvKey(a); if (k.length > 2 && k !== nk[i]) (nameMap.get(k) || []).forEach(j => consider(i, j, true)); }));
+    blocks.forEach(ix => { if (ix.length > 300) return; for (let a = 0; a < ix.length; a++) for (let b = a + 1; b < ix.length; b++) consider(ix[a], ix[b], false); });
+    list.sort((x, y) => y.s - x.s || (x.al ? 1 : 0) - (y.al ? 1 : 0));
+    const byId = new Map(); list.forEach(p => { if (!byId.has(p.a)) byId.set(p.a, p); if (!byId.has(p.b)) byId.set(p.b, p); });
+    BP = { sig, list, byId };
+    return BP;
+  }
+  const pairOf = id => bronzePairs().byId.get(id) || null;
+  function unlogOp(pred) { const a = readOps(); for (let i = a.length - 1; i >= 0; i--) if (pred(a[i])) { a.splice(i, 1); break; } writeOps(a); }
+
+  /* Penanda status menempel di pojok ikon kartu (Verified, ↑ Silver, Merged, ⚠). Keterangan ada di tooltip. */
+  function badgesHTML(it) {
+    const id = esc(it.id), out = [];
+    if (it.tier === 'bronze') {
+      if (it.merged) out.push(`<span class="bdg bdg--mrg" title="Merged (${it.merged.by === 'llm' ? 'LLM' : 'human'}): ${esc(it.merged.with || '')}"><i class="ph-fill ph-git-merge"></i></span>`);
+      if (it.inS) out.push('<span class="bdg bdg--ins" title="Sudah ada di Silver. Data mentah tetap di Bronze"><i class="ph-fill ph-arrow-circle-up"></i></span>');
+      else {
+        const p = pairOf(it.id), tw = silverTwin(it);
+        if (p) out.push(`<button class="bdg bdg--warn" type="button" data-pair="${id}" title="Kemungkinan duplikat (${p.al ? 'nama cocok dengan alias lain' : p.s + '% mirip'}). Klik untuk membandingkan" aria-label="Kemungkinan duplikat"><i class="ph-fill ph-warning"></i></button>`);
+        if (tw) out.push(`<button class="bdg bdg--warn" type="button" data-twin="${id}" title="Nama atau alias sudah ada di Silver: ${esc(hbName(tw))}. Klik untuk meninjau" aria-label="Mirip entitas di Silver"><i class="ph-fill ph-warning"></i></button>`);
+      }
+    } else if (it.tier === 'silver') out.push(`<span class="bdg ${it.ver === 'llm' ? 'bdg--llm' : 'bdg--ver'}" title="Verified by ${it.ver === 'llm' ? 'LLM' : 'human'}"><i class="ph-fill ph-seal-check"></i></span>`);
+    return out.length ? `<span class="ecard-bdg">${out.join('')}</span>` : '';
+  }
+  function stHTML(it) {
+    const id = esc(it.id), name = hbName(it);
+    return `<div class="ecard-st"><div class="ecard-st-r"><span class="status status--${tierClass(it.tier)}"><i></i>${TIERS[it.tier].l}</span><button class="ecard-more" type="button" data-more="${id}" aria-haspopup="menu" aria-label="Aksi untuk ${esc(name)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="12" cy="19" r=".6"/></svg></button></div></div>`;
+  }
+
+  /* ---------- dialog ---------- */
+  let HB = null;
+  function hubDlg() {
+    let d = $('hub-dlg'); if (d) return d;
+    d = document.createElement('dialog'); d.id = 'hub-dlg'; d.className = 'dlg dlg-hub'; d.setAttribute('aria-labelledby', 'hb-t');
+    document.body.appendChild(d);
+    d.addEventListener('click', ev => {
+      if (ev.target === d) { d.close(); return; }
+      const b = ev.target.closest('[data-hb]'); if (!b || b.disabled) return;
+      HBH[b.dataset.hb](b);
+    });
+    d.addEventListener('input', ev => {
+      if (ev.target.id === 'hb-on') { const x = d.querySelector('[name=hbkeep][value=x]'); if (x) x.checked = true; const er = $('hb-err'); if (er) er.hidden = true; }
+      if (ev.target.id === 'dp-q') { DUP.q = ev.target.value; DUP.n = 30; drawDupBody(); return; }
+      if (ev.target.id === 'hb-q') { HB.q = ev.target.value; drawPick(); const q = $('hb-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+    });
+    d.addEventListener('change', ev => { if (ev.target.name === 'hbkeep') { const er = $('hb-err'); if (er) er.hidden = true; if (ev.target.value === 'x') $('hb-on').focus(); } });
+    d.addEventListener('keydown', ev => { const r = ev.target.closest && ev.target.closest('.dp-row'); if (r && ev.target === r && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); HBH.duprev(r); } });
+    d.addEventListener('close', () => { HB = null; });
+    return d;
+  }
+  function hbShow(html) { const d = hubDlg(); d.innerHTML = html; if (!d.open) d.showModal(); }
+  const hbChips = (it, max, newSet) => {
+    const al = (it.enrichment || {}).alias || [];
+    return `<div class="rv-chips">${al.slice(0, max).map(a => `<span class="rv-c${newSet && newSet.has(rvKey(a)) ? ' is-new' : ''}">${esc(a)}</span>`).join('') || '<span style="color:#A1A1AA">Belum ada alias</span>'}${al.length > max ? `<span class="rv-c is-more">+${num(al.length - max)}</span>` : ''}</div>`;
+  };
+  const hbRefresh = () => { refreshChrome(); renderCatalog(); };
+
+  /* --- tinjau pasangan: Sama / Berbeda / Belum yakin --- */
+  function openPair(id, list, back) {
+    const p = id && pairOf(id);
+    HB = { mode: 'pair', flow: 'pair', skip: new Set(), L: list || null, cur: p ? ndKey(p.a, p.b) : null, last: null, back: !!back };
+    drawPair();
+  }
+  function pairQueue() {
+    const nd = S.nd || new Set(), ok = p => findItem(p.a) && findItem(p.b) && !nd.has(ndKey(p.a, p.b)) && !HB.skip.has(ndKey(p.a, p.b));
+    return (HB.L || bronzePairs().list).filter(ok);
+  }
+  function drawPair() {
+    const Q = pairQueue(), p = Q.find(x => ndKey(x.a, x.b) === HB.cur) || Q[0];
+    if (!p && HB && HB.back) { openDup(); toast('Semua pasangan di daftar sudah ditinjau'); return; }
+    if (!p) { const d = hubDlg(); if (d.open) d.close(); toast(HB && HB.L ? 'Tidak ada pasangan lagi untuk ditinjau' : 'Semua kemungkinan duplikat sudah ditinjau'); return; }
+    HB.cur = ndKey(p.a, p.b); HB.p = p;
+    const A = findItem(p.a), B = findItem(p.b), card = it => `<div class="hb-card"><span class="hb-av hb-av--${it.kind}"><i class="ph-fill ph-${hbIcon[it.kind] || 'user'}"></i></span><div class="hb-cbody"><b>${esc(hbName(it))}</b>${hbChips(it, 8)}</div></div>`;
+    hbShow(`<div class="hb-h"><div><h3 id="hb-t">Sama atau berbeda ${hbKind[A.kind] || 'entitas'}?</h3><p class="dp-sub">${num(Q.length)} tersisa</p></div><button class="dp-close" type="button" data-hb="close" aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="hb-b"><div class="hb-pair">${card(A)}<span class="hb-pill ${p.llm ? 'is-llm' : p.al ? 'is-al' : p.s >= 90 ? 'is-hi' : ''}"><em title="${p.llm ? 'Skor dari LLM' : 'Skor dari rule'}"><i class="ph-fill ph-arrows-down-up"></i></em>${p.al && !p.llm ? 'nama cocok dengan alias lain' : num(p.s) + '% ' + (p.llm ? 'yakin sama' : 'mirip')}</span>${card(B)}</div></div>
+      <div class="hb-f"><span class="hb-lft">${HB.back ? '<button class="btn btn-outline" type="button" data-hb="tolist"><i class="ph-fill ph-arrow-left"></i>Daftar duplikasi</button>' : ''}${HB.last ? '<button class="btn btn-outline" type="button" data-hb="undo"><i class="ph-fill ph-arrow-counter-clockwise"></i>Urungkan terakhir</button>' : ''}</span>
+        <button class="btn btn-outline" type="button" data-hb="diff">Berbeda</button><button class="btn btn-outline" type="button" data-hb="unsure">Belum yakin</button><button class="btn btn-dark" type="button" data-hb="same" autofocus>Sama</button></div>`);
+  }
+
+  /* --- gabung: pilih nama + pratinjau alias --- */
+  function openMerge(ids) { if (ids.length < 2) return; HB = { mode: 'name', flow: 'bulk', ids: [...ids], by: 'human' }; drawName(); }
+  function combinedAliases(ids, withTarget) {
+    const out = [], seen = new Set(), add = a => { const k = rvKey(a); if (a && k && !seen.has(k)) { seen.add(k); out.push(a); } };
+    ids.map(findItem).filter(Boolean).forEach(it => { const e = it.enrichment || {}; [e.name, e.real_formal_name, e.known_as, ...(e.alias || [])].forEach(add); });
+    return out;
+  }
+  function drawName() {
+    const its = HB.ids.map(findItem).filter(Boolean), names = [...new Set(its.map(hbName))], al = combinedAliases(HB.ids);
+    const back = HB.flow === 'pair' ? '<button class="btn btn-outline hb-spacer" type="button" data-hb="back">Kembali</button>' : '<button class="btn btn-outline hb-spacer" type="button" data-hb="close">Batal</button>';
+    hbShow(`<div class="hb-h"><h3 id="hb-t">Gabungkan ${num(its.length)} entitas menjadi satu</h3></div>
+      <div class="hb-b"><p class="hb-hint">Nama lama tetap tersimpan sebagai alias. Data mentahnya ikut menjadi satu entri.</p>
+      <div class="hb-lab">Nama yang dipakai</div>
+      <div class="hb-rad">${names.map((n, i) => `<label><input type="radio" name="hbkeep" value="${i}" ${i ? '' : 'checked'}>${esc(n)}</label>`).join('')}<label class="hb-oth"><input type="radio" name="hbkeep" value="x" aria-label="Nama lain"><input id="hb-on" type="text" placeholder="Nama lain…" aria-label="Nama lain" autocomplete="off"></label></div>
+      <div class="hb-err" id="hb-err" role="alert" hidden>Ketik nama yang ingin dipakai.</div>
+      <div class="hb-lab">Gabungan alias (${num(al.length)})</div><div class="rv-chips">${al.slice(0, 40).map(a => `<span class="rv-c">${esc(a)}</span>`).join('')}${al.length > 40 ? `<span class="rv-c is-more">+${num(al.length - 40)}</span>` : ''}</div></div>
+      <div class="hb-f">${back}<button class="btn btn-outline" type="button" data-hb="merge">Gabung saja</button><button class="btn btn-dark" type="button" data-hb="mergesilver">Gabung &amp; tambahkan ke Silver</button></div>`);
+    HB.names = names;
+  }
+  function hbChosenName() {
+    const kv = (document.querySelector('[name=hbkeep]:checked') || {}).value;
+    if (kv === 'x') { const v = ($('hb-on').value || '').trim(); if (!v) { $('hb-err').hidden = false; $('hb-on').focus(); return null; } return v; }
+    return HB.names[+kv || 0];
+  }
+  /* Inti penggabungan: data + log + cek Silver. Mengembalikan fungsi urungkan. */
+  function mergeCore(ids, name, by, toSilver) {
+    const tid = ids[0], src = ids.slice(1), rec = applyMerge(tid, src, name, by);
+    if (!rec) return null;
+    logOps([{ id: tid, merge: { src, name, by } }]);
+    const it = findItem(tid), final = hbName(it), twin = silverTwin(it), ver = by === 'llm' ? 'llm' : 'human';
+    let copy = null;
+    if (!twin && toSilver) { const n = applyMove(tid, 'silver', ver); if (n) { copy = { t: 'copy', bid: tid, sid: n.id, to: 'silver' }; logOps([{ id: tid, to: 'silver', ver }]); } }
+    S.sel.clear(); S.selMode = false; S.selAnchor = null;
+    hbRefresh();
+    const undo = () => { if (copy) undoPromote([copy]); undoMerge(rec); unlogOp(o => o.merge && o.id === tid); hbRefresh(); };
+    return { tid, final, twin, copy, undo, n: ids.length };
+  }
+  const mergeMsg = r => `${num(r.n)} entitas digabung menjadi “${r.final}”${r.copy ? ' dan ditambahkan ke Silver (Verified by ' + (findItem(r.copy.sid) && findItem(r.copy.sid).ver === 'llm' ? 'LLM' : 'human') + ')' : ''}`;
+  function hbDoMerge(toSilver) {
+    const name = hbChosenName(); if (name === null) return;
+    const flow = HB.flow, r = mergeCore(HB.ids, name, HB.by || 'human', toSilver); if (!r) return;
+    if (r.twin) { hubDlg().close(); showUndo(mergeMsg(r), r.undo); openReview([r.tid], 'silver'); return; }
+    if (flow === 'pair') { HB.last = { undo: r.undo }; HB.mode = 'pair'; drawPair(); return; }
+    hubDlg().close(); showUndo(mergeMsg(r), () => { r.undo(); toast('Penggabungan dibatalkan'); });
+  }
+
+  /* --- tambahkan ke entitas yang sudah ada (Silver atau Bronze) --- */
+  function openInto(ids) {
+    const L = ids.map(findItem).filter(Boolean); if (!L.length || new Set(L.map(i => i.kind)).size > 1) return;
+    HB = { mode: 'pick', flow: 'into', ids: [...ids], q: '', kind: L[0].kind }; drawPick(true);
+  }
+  function drawPick(first) {
+    const q = rvKey(HB.q), set = new Set(HB.ids);
+    const hit = it => !q || [hbName(it), ...((it.enrichment || {}).alias || [])].some(t => rvKey(t).includes(q));
+    const L = [...S.items.filter(i => i.tier !== 'bronze'), ...S.bronze].filter(i => i.kind === HB.kind && !set.has(i.id) && hit(i)).slice(0, 30);
+    const body = `<div class="hb-b"><p class="hb-hint">Alias ${num(HB.ids.length)} entitas akan masuk ke entitas yang Anda pilih. Nama dan jumlah entitas tujuan tetap.</p>
+      <label class="hb-search"><i class="ph-fill ph-magnifying-glass"></i><input id="hb-q" type="search" placeholder="Cari nama atau alias…" value="${esc(HB.q)}" aria-label="Cari entitas tujuan" autocomplete="off"></label>
+      <div class="hb-pick">${L.map(x => `<button type="button" data-hb="pick" data-id="${esc(x.id)}"><b>${esc(hbName(x))}</b><span>${esc(((x.enrichment || {}).alias || []).filter(a => a !== hbName(x)).slice(0, 4).join(', '))}</span><em class="rv-tier rv-tier--${x.tier}">${TIERS[x.tier].l}</em></button>`).join('') || '<p class="hb-hint">Tidak ada yang cocok.</p>'}</div></div>`;
+    if (first) hbShow(`<div class="hb-h"><h3 id="hb-t">Tambahkan ke ${hbKind[HB.kind] || 'entitas'} yang sudah ada</h3></div><div id="hb-body">${body}</div><div class="hb-f"><button class="btn btn-outline" type="button" data-hb="close">Batal</button></div>`);
+    else $('hb-body').innerHTML = body;
+    if (first) $('hb-q').focus();
+  }
+  function drawInto() {
+    const T = findItem(HB.target), srcs = HB.ids.map(findItem).filter(Boolean), have = new Set(((T.enrichment || {}).alias || []).map(rvKey));
+    const all = combinedAliases([T.id, ...HB.ids]), fresh = new Set(all.map(rvKey).filter(k => !have.has(k)));
+    hbShow(`<div class="hb-h"><h3 id="hb-t">Tambahkan ke “${esc(hbName(T))}”</h3></div>
+      <div class="hb-b"><p class="hb-hint">${srcs.map(s => `<b>${esc(hbName(s))}</b>`).join(', ')} ${T.tier === 'bronze' ? 'akan menjadi bagian dari entitas Bronze ini.' : `akan masuk ke entitas ${TIERS[T.tier].l} ini. Data mentahnya tetap di Bronze.`}</p>
+      <div class="hb-lab">Alias setelah digabung (${num(all.length)}, ${num(fresh.size)} baru)</div><div class="rv-chips">${all.slice(0, 40).map(a => `<span class="rv-c${fresh.has(rvKey(a)) ? ' is-new' : ''}">${esc(a)}</span>`).join('')}${all.length > 40 ? `<span class="rv-c is-more">+${num(all.length - 40)}</span>` : ''}</div></div>
+      <div class="hb-f"><button class="btn btn-outline hb-spacer" type="button" data-hb="back">Kembali</button><button class="btn btn-dark" type="button" data-hb="doinfo">Tambahkan</button></div>`);
+  }
+  function hbDoInto() {
+    const T = findItem(HB.target), ids = HB.ids;
+    if (!T) return;
+    hubDlg().close();
+    if (T.tier === 'bronze') {
+      const r = mergeCore([T.id, ...ids], null, 'human', false); if (!r) return;
+      if (r.twin) { showUndo(mergeMsg(r), r.undo); openReview([r.tid], 'silver'); return; }
+      showUndo(mergeMsg(r), () => { r.undo(); toast('Penggabungan dibatalkan'); });
+      return;
+    }
+    const recs = [], ops = [];
+    ids.forEach(id => { const x = applyInto(id, T.id); if (x) { recs.push({ t: 'into', bid: id, tid: T.id, prev: x.prev, added: x.added }); ops.push({ id, into: T.id }); } });
+    logOps(ops); S.sel.clear(); S.selMode = false; S.selAnchor = null; hbRefresh();
+    const skip = ids.length - recs.length;
+    showUndo(`${num(recs.length)} entitas ditambahkan ke “${hbName(T)}” di ${TIERS[T.tier].l}${skip ? ` · ${num(skip)} dilewati (sudah di Silver)` : ''}. Data mentah tetap di Bronze`, () => { undoPromote(recs); hbRefresh(); toast(`${num(recs.length)} entitas dikembalikan`); });
+  }
+
+  /* --- activity log --- */
+  function openLog(id) {
+    const it = findItem(id); if (!it) return;
+    const H = [...(it.history || [])].reverse();
+    HB = { mode: 'log' };
+    hbShow(`<div class="hb-h"><div><h3 id="hb-t">${esc(hbName(it))}</h3><p class="hb-hint" style="margin:2px 0 0">Activity log</p></div><button class="rv-exp" type="button" data-hb="close" aria-label="Tutup"><i class="ph-fill ph-x"></i></button></div>
+      <div class="hb-b"><ol class="hb-log">${H.map(h => `<li><i class="ph-fill ph-${/Digabung|digabung/.test(h.act) ? 'git-merge' : /→/.test(h.act) ? 'arrow-up' : 'clock-counter-clockwise'}"></i><div>${esc(h.act)}<small>${esc(h.at || '')}</small></div></li>`).join('')}
+      <li><i class="ph-fill ph-clock-counter-clockwise"></i><div>${it.tier === 'bronze' ? 'Diimpor dari database' : 'Entitas dibuat'}<small>${esc(S.snapshot || 'snapshot 2026-12-18')}</small></div></li></ol></div>`);
+  }
+
+  /* --- cek duplikat dengan LLM (simulasi): rule menyaring 5 entri termirip, skor LLM >= 75% digabung & naik otomatis --- */
+  function llmCheck(id) {
+    const it = findItem(id); if (!it) return;
+    const nk = rvKey(hbName(it)), mine = rvNames(it), nd = S.nd || new Set(), c = [];
+    S.bronze.forEach(o => {
+      if (o.id === id || o.kind !== it.kind || (it.inS && it.inS === o.inS) || nd.has(ndKey(id, o.id))) return;
+      const s = simPct(nk, rvKey(hbName(o))), theirs = rvNames(o);
+      const al = [...rvMains(o)].some(k => mine.has(k)) || [...rvMains(it)].some(k => theirs.has(k));
+      if (s >= 35 || al) c.push({ a: id, b: o.id, s: Math.max(5, Math.min(99, Math.round(s * 0.55 + (al ? 25 : 0) + 30))), llm: true });
+    });
+    c.sort((x, y) => y.s - x.s); const top = c.slice(0, 5);
+    if (!top.length) { toast('Tidak ada entri mirip di Bronze'); return; }
+    if (top[0].s >= 75) {
+      const o = findItem(top[0].b), name = hbName(o).length > hbName(it).length ? hbName(o) : hbName(it);   // LLM wajib memakai nama lengkap formal
+      const r = mergeCore([id, o.id], name, 'llm', true); if (!r) return;
+      if (r.twin) { showUndo(mergeMsg(r), r.undo); openReview([r.tid], 'silver'); return; }
+      showUndo(`Ditambahkan ke Silver sebagai “${r.final}” · LLM ${top[0].s}% (simulasi)`, () => { r.undo(); toast('Dibatalkan'); });
+      return;
+    }
+    openPair(null, top);
+  }
+
+  const HBH = {
+    close: () => hubDlg().close(),
+    diff: () => { const p = HB.p; markNd(p.a, p.b); logOps([{ id: p.a, nd: p.b }]); HB.last = { undo: () => { markNd(p.a, p.b, false); unlogOp(o => o.id === p.a && o.nd === p.b); } }; hbRefresh(); drawPair(); },
+    unsure: () => { const k = HB.cur; HB.skip.add(k); HB.last = { undo: () => HB.skip.delete(k) }; drawPair(); },
+    same: () => { HB.mode = 'name'; HB.ids = [HB.p.a, HB.p.b]; HB.by = HB.p.llm ? 'llm' : 'human'; drawName(); },
+    undo: () => { const l = HB.last; HB.last = null; if (l) { l.undo(); HB.skip.clear(); HB.cur = null; hbRefresh(); } drawPair(); },
+    back: () => { if (HB.mode === 'name' && HB.flow === 'pair') { HB.mode = 'pair'; drawPair(); } else if (HB.flow === 'into') { HB.mode = 'pick'; drawPick(true); } },
+    merge: () => hbDoMerge(false), mergesilver: () => hbDoMerge(true),
+    pick: b => { HB.target = b.dataset.id; HB.mode = 'into'; drawInto(); },
+    doinfo: () => hbDoInto(),
+    tolist: () => openDup(),
+    dupk: b => { DUP.k = b.dataset.dpk; DUP.n = 30; drawDupBody(); },
+    dupmore: () => { DUP.n += 30; drawDupBody(); const l = document.querySelectorAll('#dp-body .dp-row'); if (l.length > 30) l[l.length - 30].scrollIntoView({ block: 'start' }); },
+    duprev: b => openPair(b.dataset.a, dupList().list, true),
+    dupall: () => { const L = dupList().list; if (L.length) openPair(null, L, true); }
+  };
+
+  /* --- lonceng Bronze: daftar kemungkinan duplikat --- */
+  function bellSync() {
+    const b = $('bell-btn'); if (!b) return;
+    const on = S.tier === 'bronze'; b.hidden = !on; if (!on) return;
+    const n = bronzePairs().list.length, c = b.querySelector('.bell-n');
+    c.textContent = n > 99 ? '99+' : n; c.hidden = !n;
+  }
+  /* --- modal "Data duplikasi" (Bronze): daftar semua kemungkinan duplikat --- */
+  const DUP = { q: '', k: 'all', n: 30 };
+  const dupKind = p => (findItem(p.a) || {}).kind;
+  function dupList() {
+    const all = bronzePairs().list.filter(p => findItem(p.a) && findItem(p.b));
+    const cnt = { all: all.length, person: 0, organization: 0, location: 0 };
+    all.forEach(p => { const k = dupKind(p); if (cnt[k] !== undefined) cnt[k]++; });
+    const q = rvKey(DUP.q || '');
+    const list = all.filter(p => (DUP.k === 'all' || dupKind(p) === DUP.k) && (!q || rvKey(hbName(findItem(p.a))).includes(q) || rvKey(hbName(findItem(p.b))).includes(q)));
+    return { all, list, cnt };
+  }
+  function dupEnt(it) {
+    const n = ((it.enrichment || {}).alias || []).length;
+    return `<div class="dp-e"><span class="hb-av hb-av--${it.kind} hb-av--sm"><i class="ph-fill ph-${hbIcon[it.kind] || 'user'}"></i></span><span class="dp-t"><b>${esc(hbName(it))}</b><small>${n ? num(n) + ' alias' : 'Belum ada alias'}</small></span></div>`;
+  }
+  function dupRow(p) {
+    const A = findItem(p.a), B = findItem(p.b), hi = !p.al && p.s >= 90;
+    return `<li class="dp-row" data-hb="duprev" data-a="${esc(p.a)}" tabindex="0" role="button" aria-label="Tinjau ${esc(hbName(A))} dan ${esc(hbName(B))}">${dupEnt(A)}<span class="dp-sw" aria-hidden="true"><i class="ph-fill ph-arrows-left-right"></i></span>${dupEnt(B)}
+      <span class="dp-sc ${p.al ? 'dp-sc--al' : hi ? 'dp-sc--hi' : ''}" title="${p.al ? 'Nama cocok dengan alias lain' : p.s + '% mirip'}">${p.al ? 'Cocok alias' : p.s + '%'}</span>
+      <span class="dp-ac"><button class="btn btn-outline dp-b" type="button" data-hb="duprev" data-a="${esc(p.a)}">Tinjau</button></span></li>`;
+  }
+  function drawDupBody() {
+    const { all, list, cnt } = dupList(), box = $('dp-body'); if (!box) return;
+    const shown = list.slice(0, DUP.n);
+    box.innerHTML = list.length
+      ? `<ul class="dp-list">${shown.map(dupRow).join('')}</ul>${list.length > shown.length ? `<button class="btn btn-outline dp-more" type="button" data-hb="dupmore">Tampilkan lainnya (${num(list.length - shown.length)})</button>` : ''}`
+      : `<div class="dp-empty"><i class="ph-fill ph-${all.length ? 'magnifying-glass' : 'check-circle'}"></i><b>${all.length ? 'Tidak ada pasangan yang cocok' : 'Semua sudah ditinjau'}</b><span>${all.length ? 'Coba ubah kata kunci atau filter jenis.' : 'Tidak ada kemungkinan duplikat yang tersisa di Bronze.'}</span></div>`;
+    $('dp-sub').textContent = all.length ? `${num(all.length)} pasangan, diurut dari skor tertinggi` : 'Tidak ada yang perlu ditinjau';
+    const info = $('dp-info'); if (info) info.textContent = list.length === all.length ? '' : `Menampilkan ${num(list.length)} dari ${num(all.length)}`;
+    const go = $('dp-go'); if (go) { go.disabled = !list.length; go.lastChild.textContent = ' Tinjau satu per satu' + (list.length ? ` (${num(list.length)})` : ''); }
+    document.querySelectorAll('#hub-dlg [data-dpk]').forEach(b => { const on = b.dataset.dpk === DUP.k; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); b.querySelector('span').textContent = num(cnt[b.dataset.dpk]); });
+  }
+  function openDup() {
+    HB = { mode: 'dup', flow: 'dup' };
+    const kb = (k, t) => `<button class="seg" type="button" role="tab" data-hb="dupk" data-dpk="${k}">${t} <span></span></button>`;
+    hbShow(`<div class="hb-h"><div><h3 id="hb-t">Data duplikasi</h3><p class="dp-sub" id="dp-sub"></p></div><button class="dp-close" type="button" data-hb="close" aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="dp-tools"><label class="hb-search"><i class="ph-fill ph-magnifying-glass"></i><input id="dp-q" type="search" placeholder="Cari nama dalam pasangan…" autocomplete="off" value="${esc(DUP.q)}" aria-label="Cari pasangan"></label>
+        <div class="segmented" role="tablist" aria-label="Filter jenis">${kb('all', 'Semua')}${kb('person', 'orang')}${kb('organization', 'organisasi')}${kb('location', 'lokasi')}</div></div>
+      <div class="hb-b dp-scroll" id="dp-body"></div>
+      <div class="hb-f"><span class="dp-info" id="dp-info"></span>
+        <button class="btn btn-outline" type="button" data-hb="close">Tutup</button><button class="btn btn-dark" type="button" id="dp-go" data-hb="dupall"><i class="ph-fill ph-play"></i> Tinjau satu per satu</button></div>`);
+    drawDupBody();
+  }
+
+  /* --- menu ⋮ per kartu --- */
+  function closeCardMenu() { const m = $('cmenu'); if (m) { m.hidden = true; document.querySelectorAll('.ecard-more[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false')); } }
+  function openCardMenu(id, btn) {
+    const it = findItem(id); if (!it) return;
+    let m = $('cmenu');
+    if (!m) { m = document.createElement('div'); m.id = 'cmenu'; m.className = 'cmenu'; m.setAttribute('role', 'menu'); m.hidden = true; document.body.appendChild(m); }
+    const was = !m.hidden && m.dataset.id === id; closeCardMenu(); if (was) return;
+    const items = it.tier === 'bronze'
+      ? [it.inS ? ['seeS', 'arrow-square-out', 'Lihat di Silver'] : ['toS', 'arrow-up', 'Tambah ke Silver'], ['merge', 'git-merge', 'Gabungkan (Merge)'], ['llm', 'sparkle', 'Cek duplikat dengan LLM'], ['detail', 'file-text', 'Lihat detail'], ['log', 'clock-counter-clockwise', 'Activity log']]
+      : [['detail', 'file-text', 'Lihat detail'], ['log', 'clock-counter-clockwise', 'Activity log']];
+    m.innerHTML = items.map(([a, i, t]) => `<button type="button" role="menuitem" data-m="${a}"><i class="ph-fill ph-${i}"></i>${t}</button>`).join('');
+    m.dataset.id = id; m.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect(), h = m.offsetHeight, w = m.offsetWidth;
+    m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+    m.style.top = (r.bottom + h + 12 > innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+    m.firstChild.focus({ preventScroll: true });
+  }
+  const MENU = {
+    toS: id => openReview([id], 'silver'),
+    seeS: id => { location.href = './katalog-topnav.html?tier=silver&focus=' + encodeURIComponent(findItem(id).inS); },
+    merge: id => { S.selMode = true; S.sel = new Set([id]); S.selAnchor = id; selSync(); },
+    llm: id => llmCheck(id),
+    detail: id => { stashEntity(id); location.href = './entity-detail.html?id=' + encodeURIComponent(id); },
+    log: id => openLog(id)
+  };
+  document.addEventListener('click', ev => {
+    const t = ev.target, q = s => t.closest && t.closest(s);
+    const mb = q('[data-more]'); if (mb) { openCardMenu(mb.dataset.more, mb); return; }
+    const mi = q('#cmenu [data-m]'); if (mi) { const id = $('cmenu').dataset.id; closeCardMenu(); MENU[mi.dataset.m](id); return; }
+    if (!q('#cmenu')) closeCardMenu();
+    const pb = q('[data-pair]'); if (pb) { openPair(pb.dataset.pair); return; }
+    const tb = q('[data-twin]'); if (tb) { openReview([tb.dataset.twin], 'silver'); return; }
+    if (q('#bell-btn')) { openDup(); return; }
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const m = $('cmenu'); if (m && !m.hidden) closeCardMenu(); } }, true);
+  addEventListener('scroll', () => closeCardMenu(), true);
+  addEventListener('resize', () => closeCardMenu());
+
+  function askBulkMove(to) {
+    const ids = [...S.sel], n = ids.length, from = S.tier;
+    if (!n || !TIERS[to]) return;
+    if (TIER_ORDER[to] > TIER_ORDER[from]) { openReview(ids, to); return; }   // naik tier: tinjau kesiapan + bentrokan dulu
+    let title, yes, note = '';
+    if (from === 'gold') { title = `Cabut validasi ${num(n)} entitas?`; yes = 'Cabut validasi'; note = ' Status validasi Gold akan dihapus.'; }
+    else if (to === 'gold') { title = `Validasi ${num(n)} entitas ke Gold?`; yes = 'Validasi ke Gold'; }
+    else if (TIER_ORDER[to] > TIER_ORDER[from]) { title = `Naikkan ${num(n)} entitas ke ${TIERS[to].l}?`; yes = `Naikkan ke ${TIERS[to].l}`; }
+    else { title = `Turunkan ${num(n)} entitas ke ${TIERS[to].l}?`; yes = `Turunkan ke ${TIERS[to].l}`; }
+    bulkConfirm(title, `${num(n)} entitas akan dipindahkan dari ${TIERS[from].l} ke ${TIERS[to].l}.${note}`, yes, false, () => {
+      const ops = []; ids.forEach(id => { if (applyMove(id, to)) ops.push({ id, to }); });
+      logOps(ops);
+      S.sel.clear(); S.selMode = false; S.selAnchor = null;
+      refreshChrome(); renderCatalog();
+      toast(`${num(ops.length)} entitas dipindah ke ${TIERS[to].l}`);
+    });
+  }
+  function askBulkDelete() {
+    const ids = [...S.sel], n = ids.length;
+    if (!n) return;
+    bulkConfirm(`Hapus ${num(n)} entitas?`, `${num(n)} entitas akan dihapus dari ${TIERS[S.tier].l}. Anda bisa mengurungkannya beberapa detik setelah ini.`, `Hapus ${num(n)} entitas`, true, () => {
+      const recs = []; ids.forEach(id => { const rc = applyDel(id); if (rc) recs.push(rc); });
+      logOps(recs.map(rc => ({ id: rc.it.id, del: 1 })));
+      S.sel.clear(); S.selMode = false; S.selAnchor = null;
+      refreshChrome(); renderCatalog();
+      const one = recs.length === 1 ? (recs[0].it.enrichment || {}).name || 'Entitas' : '';
+      showUndo(one ? `${one} dihapus` : `${num(recs.length)} entitas dihapus`, () => {
+        restoreDeleted(recs);
+        refreshChrome(); renderCatalog();
+        toast(`${num(recs.length)} entitas dikembalikan`);
+      });
+    });
+  }
+
+  /* Snackbar "Urungkan" setelah hapus. */
+  let undoTimer = 0;
+  function showUndo(msg, fn) {
+    let t = $('undo-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'undo-toast'; t.className = 'undo-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.hidden = true;
+      t.innerHTML = '<span id="undo-msg"></span><button type="button" id="undo-btn"><i class="ph-fill ph-arrow-counter-clockwise"></i>Urungkan</button>';
+      document.body.appendChild(t);
+      t.querySelector('#undo-btn').addEventListener('click', () => { const f = t._fn; t._fn = null; clearTimeout(undoTimer); t.hidden = true; if (f) f(); });
+    }
+    $('undo-msg').textContent = msg; t._fn = fn; t.hidden = false;
+    clearTimeout(undoTimer); undoTimer = setTimeout(() => { t.hidden = true; t._fn = null; }, 8000);
+  }
+
+  document.addEventListener('click', ev => {
+    const cb = ev.target.closest && ev.target.closest('input[data-sel]');
+    if (cb) { selSet(cb.dataset.sel, cb.checked, ev.shiftKey); return; }
+    if (!(S.selMode || S.sel.size)) return;
+    const card = ev.target.closest && ev.target.closest('.ecard');
+    if (!card || ev.target.closest('.ecard-sel, .ecard-more, [data-pair], [data-twin]')) return;
+    ev.preventDefault();   // saat memilih, klik kartu = pilih / lepas pilihan, bukan buka detail
+    selSet(card.dataset.id, !S.sel.has(card.dataset.id), ev.shiftKey);
+  }, true);
+  document.addEventListener('keydown', ev => {
+    if (document.querySelector('dialog[open]')) return;
+    if (ev.key === 'Escape' && (S.sel.size || S.selMode)) { selClear(); return; }
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'a') {
+      const a = document.activeElement, tag = a && a.tagName;
+      if (a && (tag === 'INPUT' && a.type !== 'checkbox' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable)) return;
+      const cards = [...document.querySelectorAll('.ecard')]; if (!cards.length) return;
+      ev.preventDefault(); cards.forEach(c => S.sel.add(c.dataset.id)); selSync();
+    }
+  });
+
   (function () {
     const P = new URLSearchParams(location.search);
     const t = P.get('tier'); if (t && TIERS[t]) { S.tier = t; S.kind = 'all'; }
     const q = P.get('q'); if (q) { S.q = q; $('q').value = q; }
     const op = P.get('open'), it = op && findItem(op);
-    if (it) { S.tier = it.tier; S.kind = 'all'; S.q = ''; if ($('q')) $('q').value = ''; S.page = Math.floor(Math.max(0, currentList().findIndex(x => x.id === op)) / S.rows) + 1; }
+    if (it) {   // tautan lama / hasil pencarian dari halaman lain: langsung ke halaman detail
+      stashEntity(it.id);
+      location.replace('./entity-detail.html?id=' + encodeURIComponent(it.id) + (P.get('action') === 'edit' ? '&action=edit' : ''));
+      return;
+    }
+    const pm = P.get('promote'), pit = pm && findItem(pm), doPromote = !!(pit && pit.tier === 'bronze');   // dari halaman detail: tinjau satu entitas sebelum naik ke Silver
+    if (doPromote) { S.tier = 'bronze'; S.kind = 'all'; history.replaceState(null, '', location.pathname); }
+    const fo = P.get('focus'), fit = fo && findItem(fo);   // kembali dari halaman detail: buka halaman daftar yang memuat kartunya
+    if (fit) S.page = Math.floor(Math.max(0, currentList().findIndex(x => x.id === fo)) / S.rows) + 1;
     render();
-    if (it) { const row = rowEl(op); if (row) { openRow(row); row.scrollIntoView({ block: 'center' }); if (P.get('action') === 'edit') startEdit(row); } }
+    if (doPromote) openReview([pm], 'silver');
+    if (fit) { const c = [...document.querySelectorAll('.ecard')].find(a => a.dataset.id === fo); if (c) { c.scrollIntoView({ block: 'center' }); const lk = c.querySelector('.ecard-link'); if (lk) lk.focus({ preventScroll: true }); } }
     const act = P.get('action'); if (act === 'export') doExport(); else if (act === 'import') doImport();
   })();
+
+  /* ---------- Pencarian umum (modal, semua tier) ---------- */
+  function searchIndex() {
+    return [...S.items, ...S.bronze].map(it => {
+      const e = it.enrichment || {}, n = e.name || '', f = e.real_formal_name || '';
+      return { id: it.id, t: it.tier, k: it.kind, n, f: f === n ? '' : f, ka: e.known_as || '', a: e.alias || [] };
+    });
+  }
+  /* Disimpan ke localStorage supaya halaman Overview mencari dengan tier terbaru (data katalog hanya hidup di halaman ini). */
+  function writeSearchIndex() {
+    try { localStorage.setItem('katalog-search-index', JSON.stringify({ ts: Date.now(), bronzeTotal: tierCount('bronze'), items: searchIndex() })); } catch (e) {}
+  }
+  window.__gsHost = {
+    getIndex: searchIndex, detail: false,
+    get bronzeTotal() { return tierCount('bronze'); },
+    open(en) {
+      const it = findItem(en.id); if (!it) return;
+      stashEntity(it.id);
+      location.href = './entity-detail.html?id=' + encodeURIComponent(it.id);
+    },
+    openList(o) {
+      guard(() => {
+        S.view = 'catalog'; S.tier = o.tier; S.kind = o.kind || 'all'; S.q = o.q || ''; S.page = 1; $('q').value = S.q;
+        render(); window.scrollTo(0, 0);
+      });
+    }
+  };
+  window.addEventListener('pagehide', writeSearchIndex);
+  writeSearchIndex();
 })();
 
 </script>
@@ -20095,11 +21623,242 @@
       b.setAttribute('aria-pressed', String(on));
     });
     try { localStorage.setItem('katalog-layout', l); } catch (e) {}
+    window.dispatchEvent(new Event('resize'));
   }
   applyLayout(document.documentElement.dataset.layout || 'top');
   layoutBtns.forEach(function (b) {
     b.addEventListener('click', function () { applyLayout(b.dataset.layout); });
   });
+})();
+</script>
+<script>
+/* Pencarian umum: modal untuk mencari entitas di semua tier (Gold, Silver, Bronze).
+   Halaman memanggil GS.init({ getIndex, open, openList, detail, bronzeTotal }).
+   getIndex() -> [{ id, t: tier, k: jenis, n: nama, f: nama resmi, ka: dikenal sebagai, a: [alias] }] */
+(function () {
+  'use strict';
+  var TIERS = ['gold', 'silver', 'bronze'], TIER_L = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
+  var KIND_IC = { person: 'user', organization: 'buildings', location: 'map-pin' };
+  var SVG_SEARCH = '<svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+  var PER_GROUP = 5, PER_EXPANDED = 40, RK = 'katalog-gs-recent';
+  var host = null, dlg, inp, bodyEl, entries = [], st = { q: '', exp: {}, flat: [], active: 0 };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function fmt(n) { return Number(n).toLocaleString('id-ID'); }
+  function isMac() { return /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent); }
+  function prep(e) {
+    if (e._p) return e;
+    e._p = 1; e._n = norm(e.n); e._f = norm(e.f); e._k = norm(e.ka); e._a = (e.a || []).map(norm);
+    return e;
+  }
+  /* 0 sama persis, 1 awalan, 2 awal kata, 3 mengandung, null tidak cocok */
+  function sc(h, t) {
+    if (!h) return null;
+    if (h === t) return 0;
+    var i = h.indexOf(t);
+    if (i < 0) return null;
+    if (i === 0) return 1;
+    return /[\s\-.,()\/]/.test(h.charAt(i - 1)) ? 2 : 3;
+  }
+  function plus(a, b) { return a == null ? null : a + b; }
+  function best(a, b) { return a == null ? b : (b == null ? a : Math.min(a, b)); }
+
+  /* Semua kata kunci harus cocok (di nama / nama resmi / dikenal sebagai / alias). Nama utama diutamakan di atas alias. */
+  function match(e, toks) {
+    var total = 0, primaryAll = true, i, j, s, p;
+    for (i = 0; i < toks.length; i++) {
+      p = best(best(sc(e._n, toks[i]), sc(e._f, toks[i])), plus(sc(e._k, toks[i]), 1));
+      s = p;
+      if (p == null) {
+        primaryAll = false;
+        for (j = 0; j < e._a.length; j++) s = best(s, plus(sc(e._a[j], toks[i]), 4));
+      }
+      if (s == null) return null;
+      total += s;
+    }
+    var ai = -1;
+    if (!primaryAll) {
+      var bestN = -1, bestS = 1e9;
+      for (j = 0; j < e._a.length; j++) {
+        var n = 0, ss = 0;
+        for (i = 0; i < toks.length; i++) { var x = sc(e._a[j], toks[i]); if (x != null) { n++; ss += x; } }
+        if (n > bestN || (n === bestN && ss < bestS)) { bestN = n; bestS = ss; ai = j; }
+      }
+    }
+    return { e: e, s: total + Math.min((e._f || e._n).length, 90) / 1000, ai: ai };
+  }
+
+  function hl(text, toks) {
+    text = String(text == null ? '' : text);
+    if (!toks.length) return esc(text);
+    var re = new RegExp('(' + toks.slice().sort(function (a, b) { return b.length - a.length; }).map(reEsc).join('|') + ')', 'gi');
+    return text.split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+  }
+
+  function recents() { try { return JSON.parse(localStorage.getItem(RK) || '[]'); } catch (e) { return []; } }
+  function pushRecent(q) {
+    q = String(q || '').trim(); if (!q) return;
+    var r = recents().filter(function (x) { return x !== q; }); r.unshift(q);
+    try { localStorage.setItem(RK, JSON.stringify(r.slice(0, 6))); } catch (e) {}
+  }
+
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'gs'; dlg.id = 'gs-dlg'; dlg.setAttribute('aria-label', 'Pencarian umum');
+    dlg.innerHTML =
+      '<div class="gs-head">' + SVG_SEARCH +
+      '<input class="gs-q" id="gs-q" type="text" role="combobox" aria-expanded="true" aria-controls="gs-body" aria-autocomplete="list" placeholder="Cari nama atau alias di semua tier…" aria-label="Cari entitas di semua tier" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<button class="gs-kbd gs-x" type="button" data-gs-close aria-label="Tutup pencarian">esc</button></div>' +
+      '<div class="gs-body" id="gs-body" role="listbox" aria-label="Hasil pencarian"></div>';
+    document.body.appendChild(dlg);
+    inp = dlg.querySelector('#gs-q'); bodyEl = dlg.querySelector('#gs-body');
+
+    inp.addEventListener('input', function () { st.q = inp.value; st.active = 0; st.exp = {}; render(); });
+    inp.addEventListener('keydown', onKey);
+    dlg.addEventListener('click', function (ev) {
+      if (ev.target === dlg || ev.target.closest('[data-gs-close]')) { dlg.close(); return; }
+      var rc = ev.target.closest('[data-gs-recent]');
+      if (rc) { inp.value = st.q = rc.dataset.gsRecent; st.active = 0; st.exp = {}; render(); inp.focus(); return; }
+      var det = ev.target.closest('[data-gs-det]');
+      var it = ev.target.closest('[data-gs-i]');
+      if (it) choose(Number(it.dataset.gsI), !!det);
+    });
+    dlg.addEventListener('mousemove', function (ev) {
+      var it = ev.target.closest('[data-gs-i]'); if (!it) return;
+      var i = Number(it.dataset.gsI); if (i !== st.active) setActive(i, false);
+    });
+  }
+
+  function setActive(i, scroll) {
+    var nodes = bodyEl.querySelectorAll('[data-gs-i]'); if (!nodes.length) return;
+    i = (i + nodes.length) % nodes.length; st.active = i;
+    nodes.forEach(function (n) {
+      var on = Number(n.dataset.gsI) === i;
+      n.classList.toggle('is-active', on); n.setAttribute('aria-selected', String(on));
+      if (on) { inp.setAttribute('aria-activedescendant', n.id); if (scroll) n.scrollIntoView({ block: 'nearest' }); }
+    });
+  }
+
+  function onKey(ev) {
+    var n = st.flat.length;
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (n) setActive(st.active + 1, true); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (n) setActive(st.active - 1, true); }
+    else if (ev.key === 'Enter') { ev.preventDefault(); if (n) choose(st.active, (ev.metaKey || ev.ctrlKey) && !!host.detail); }
+  }
+
+  function choose(i, detail) {
+    var f = st.flat[i]; if (!f) return;
+    if (f.more) { st.exp[f.more] = true; st.active = i; render(); inp.focus(); return; }   /* perluas satu tier di tempat */
+    if (f.list) { var q = st.q.trim(); pushRecent(q); dlg.close(); host.openList({ tier: f.list, kind: 'all', q: q }); return; }
+    pushRecent(st.q);
+    dlg.close();
+    host.open(f.e, !!detail);
+  }
+
+  function toks() { return norm(st.q).split(' ').filter(Boolean); }
+
+  function render() {
+    var tk = toks(), res = [], i;
+    if (tk.length) {
+      for (i = 0; i < entries.length; i++) { var m = match(entries[i], tk); if (m) res.push(m); }
+      res.sort(function (a, b) { return a.s - b.s || (a.e._f || a.e._n).localeCompare(b.e._f || b.e._n, 'id'); });
+    }
+    var html = '', flat = [], hasBronze = false;
+    var item = function (m) {
+      var e = m.e, idx = flat.length; flat.push({ e: e });
+      var title = e.f || e.n, subs = [];
+      if (e.n && e.f && e.n !== e.f) subs.push('<span>' + hl(e.n, tk) + '</span>');
+      subs.push('<span>' + esc((e.k || '').replace(/_/g, ' ')) + '</span>');
+      if (m.ai >= 0 && e.a[m.ai] != null) subs.push('<span class="gs-al" title="Cocok lewat alias">' + hl(e.a[m.ai], tk) + '</span>');
+      return '<div class="gs-item" role="option" id="gs-o' + idx + '" data-gs-i="' + idx + '" aria-selected="false">' +
+        '<span class="gs-ic gs-ic--' + esc(e.k) + '"><i class="ph-fill ph-' + (KIND_IC[e.k] || 'user') + '"></i></span>' +
+        '<div class="gs-main"><div class="gs-name">' + hl(title, tk) + '</div><div class="gs-sub">' + subs.join('<span aria-hidden="true">·</span>') + '</div></div>' +
+        '<span class="gs-tier gs-tier--' + esc(e.t) + '">' + esc(TIER_L[e.t] || e.t) + '</span>' +
+        (host.detail ? '<button class="gs-det" type="button" data-gs-det title="Detail lengkap" aria-label="Buka detail lengkap"><i class="ph-fill ph-arrow-square-out"></i></button>' : '') + '</div>';
+    };
+    var more = function (kind, label) {
+      var idx = flat.length; flat.push(kind);
+      return '<button class="gs-more" type="button" role="option" id="gs-o' + idx + '" data-gs-i="' + idx + '" aria-selected="false">' + label + '</button>';
+    };
+
+    if (!tk.length) {
+      var r = recents();
+      if (r.length) html += '<div class="gs-recent">' + r.map(function (q) { return '<button class="gs-chip" type="button" data-gs-recent="' + esc(q) + '"><i class="ph-fill ph-clock-counter-clockwise" aria-hidden="true"></i>' + esc(q) + '</button>'; }).join('') + '</div>';
+      html += '<div class="gs-empty">' + SVG_SEARCH + 'Ketik nama atau alias untuk mencari di <strong>Gold, Silver, dan Bronze</strong> sekaligus.</div>';
+      hasBronze = true;
+    } else if (!res.length) {
+      html += '<div class="gs-empty">' + SVG_SEARCH + 'Tidak ada entitas yang cocok dengan <strong>“' + esc(st.q.trim()) + '”</strong>.<br>Coba kata kunci lain atau ejaan alias.</div>';
+    } else {
+      TIERS.forEach(function (t) {
+        var g = res.filter(function (m) { return m.e.t === t; }); if (!g.length) return;
+        if (t === 'bronze') hasBronze = true;
+        var ex = !!st.exp[t];
+        html += '<div class="gs-grp" role="presentation">' + TIER_L[t] + ' <em>· ' + fmt(g.length) + '</em></div>';
+        g.slice(0, ex ? PER_EXPANDED : PER_GROUP).forEach(function (m) { html += item(m); });
+        if (!ex && g.length > PER_GROUP) html += more({ more: t }, 'Lihat ' + fmt(g.length - PER_GROUP) + ' lainnya di ' + TIER_L[t] + ' →');
+        else if (ex) html += more({ list: t }, 'Buka ' + (g.length > PER_EXPANDED ? 'semua ' + fmt(g.length) + ' hasil ' : 'hasil ') + TIER_L[t] + ' di Katalog →');
+      });
+    }
+    if (hasBronze && host.bronzeTotal) {
+      var loaded = entries.filter(function (e) { return e.t === 'bronze'; }).length;
+      if (loaded && loaded < host.bronzeTotal) html += '<div class="gs-note">Bronze: menelusuri ' + fmt(loaded) + ' dari ' + fmt(host.bronzeTotal) + ' entitas yang dimuat di mockup ini.</div>';
+    }
+    var keep = st.active;
+    bodyEl.innerHTML = html; st.flat = flat;
+    inp.removeAttribute('aria-activedescendant');
+    if (flat.length) setActive(Math.min(keep, flat.length - 1), false);
+    var act = bodyEl.querySelector('.is-active');
+    if (!Object.keys(st.exp).length || !act) bodyEl.scrollTop = 0; else act.scrollIntoView({ block: 'nearest' });
+  }
+
+  function open(prefill) {
+    if (!host) return;
+    if (!dlg) build();
+    if (dlg.open) { inp.focus(); return; }
+    entries = (host.getIndex() || []).map(prep);
+    st.exp = {}; st.active = 0; st.q = prefill == null ? '' : String(prefill);
+    inp.value = st.q;
+    dlg.showModal(); render(); inp.focus(); inp.select();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-gs-open]');
+    if (t) { ev.preventDefault(); open(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!host) return;
+    var k = ev.key && ev.key.toLowerCase();
+    if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && !ev.shiftKey && k === 'k') {
+      ev.preventDefault();
+      if (dlg && dlg.open) dlg.close(); else if (!document.querySelector('dialog[open]')) open();
+      return;
+    }
+    if (k === '/' && !ev.metaKey && !ev.ctrlKey && !ev.altKey && !document.querySelector('dialog[open]')) {
+      var a = document.activeElement, tag = a && a.tagName;
+      if (a && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable)) return;
+      ev.preventDefault(); open();
+    }
+  });
+
+  window.GS = {
+    init: function (h) {
+      host = h;
+      document.querySelectorAll('[data-gs-kbd]').forEach(function (k) { k.textContent = isMac() ? '⌘K' : 'Ctrl K'; });
+    },
+    open: open
+  };
+})();
+if (window.__gsHost) window.GS.init(window.__gsHost);
+</script>
+<script>
+(function () {
+  var tb = document.querySelector('.topbar');
+  if (!tb) return;
+  function sync() { tb.classList.toggle('is-scrolled', window.scrollY >= 1); }
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
 })();
 </script>
 
